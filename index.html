@@ -8,10 +8,10 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Malayalam', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: #fdf8f9;
       color: #1f1623;
     }
@@ -47,38 +47,55 @@
 <body class="min-h-screen antialiased">
   <!-- Top Navigation -->
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-rose-100 no-print">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 to-pink-500 flex items-center justify-center text-white shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 to-pink-500 flex items-center justify-center text-white shadow-sm shrink-0">
           <i data-lucide="calendar-heart" class="w-5 h-5"></i>
         </div>
-        <div>
+        <div class="min-w-0 truncate">
           <span class="font-bold text-lg tracking-tight text-slate-900">LunaCycle</span>
-          <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-100">Cycle &amp; Period Predictor</span>
+          <span data-i18n="appBadge" class="hidden md:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-100">Cycle &amp; Period Predictor</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="btn-auth" type="button" class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 bg-rose-50 hover:bg-rose-100 transition flex items-center gap-1.5">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Language Selector -->
+        <div class="relative flex items-center">
+          <i data-lucide="languages" class="w-3.5 h-3.5 text-rose-600 absolute left-2.5 pointer-events-none"></i>
+          <select id="lang-select" aria-label="Language" class="pl-7 pr-2 py-1.5 rounded-lg border border-rose-200 bg-white text-xs sm:text-sm font-medium text-slate-700 hover:border-rose-300 focus:outline-none focus:ring-2 focus:ring-rose-500/30 cursor-pointer max-w-[115px] sm:max-w-[165px] truncate">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          </select>
+        </div>
+
+        <button id="btn-auth" type="button" class="text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 bg-rose-50 hover:bg-rose-100 transition flex items-center gap-1.5">
           <i data-lucide="user-circle" class="w-4 h-4"></i>
-          <span>Sign In</span>
+          <span data-i18n="signIn" class="hidden sm:inline">Sign In</span>
         </button>
         <div id="user-pill" class="hidden items-center gap-2 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-900">
           <i data-lucide="mail-check" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
-          <span id="user-email-label" class="max-w-[130px] sm:max-w-[180px] truncate"></span>
-          <button id="btn-sign-out" type="button" class="ml-1 text-slate-500 hover:text-rose-700 font-semibold" title="Sign out">Sign Out</button>
+          <span id="user-email-label" class="max-w-[100px] sm:max-w-[160px] truncate"></span>
+          <button id="btn-sign-out" type="button" data-i18n="signOut" class="ml-1 text-slate-500 hover:text-rose-700 font-semibold" title="Sign out">Sign Out</button>
         </div>
-        <button id="btn-sample" type="button" class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition flex items-center gap-1.5">
+        <button id="btn-sample" type="button" class="text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition flex items-center gap-1.5">
           <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Reset Sample</span>
+          <span data-i18n="resetSample" class="hidden lg:inline">Reset Sample</span>
         </button>
-        <button id="btn-save" type="button" class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg text-slate-700 bg-slate-100 hover:bg-slate-200 transition flex items-center gap-1.5">
+        <button id="btn-save" type="button" class="text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 rounded-lg text-slate-700 bg-slate-100 hover:bg-slate-200 transition flex items-center gap-1.5">
           <i data-lucide="bookmark-check" class="w-4 h-4 text-rose-600"></i>
-          <span>Save</span>
+          <span data-i18n="save" class="hidden sm:inline">Save</span>
         </button>
-        <button id="btn-copy-summary" type="button" class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition flex items-center gap-1.5 shadow-sm">
+        <button id="btn-copy-summary" type="button" class="text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition flex items-center gap-1.5 shadow-sm">
           <i data-lucide="share-2" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Copy Summary</span>
+          <span data-i18n="copySummary" class="hidden lg:inline">Copy Summary</span>
         </button>
       </div>
     </div>
@@ -96,27 +113,27 @@
           <i data-lucide="mail" class="w-5 h-5"></i>
         </div>
         <div>
-          <h2 id="auth-modal-title" class="text-lg font-bold text-slate-900">Save Your Cycle History</h2>
-          <p class="text-xs text-slate-500">Sign in with your email to store profiles &amp; past periods</p>
+          <h2 id="auth-modal-title" data-i18n="authTitle" class="text-lg font-bold text-slate-900">Save Your Cycle History</h2>
+          <p data-i18n="authSubtitle" class="text-xs text-slate-500">Sign in with your email to store profiles &amp; past periods</p>
         </div>
       </div>
 
       <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 mb-4 text-xs font-semibold">
-        <button id="tab-signin" type="button" class="py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">Sign In</button>
-        <button id="tab-signup" type="button" class="py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Create Account</button>
+        <button id="tab-signin" type="button" data-i18n="tabSignIn" class="py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">Sign In</button>
+        <button id="tab-signup" type="button" data-i18n="tabCreateAccount" class="py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Create Account</button>
       </div>
 
       <form id="auth-form" class="space-y-3.5">
         <div id="auth-name-wrap" class="hidden">
-          <label for="auth-name" class="block text-xs font-medium text-slate-700 mb-1">Full Name (Optional)</label>
+          <label for="auth-name" data-i18n="fullNameLabel" class="block text-xs font-medium text-slate-700 mb-1">Full Name (Optional)</label>
           <input id="auth-name" type="text" placeholder="e.g., Maya Patel" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500" />
         </div>
         <div>
-          <label for="auth-email" class="block text-xs font-medium text-slate-700 mb-1">Email Address</label>
+          <label for="auth-email" data-i18n="emailLabel" class="block text-xs font-medium text-slate-700 mb-1">Email Address</label>
           <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500" />
         </div>
         <div>
-          <label for="auth-password" class="block text-xs font-medium text-slate-700 mb-1">Password</label>
+          <label for="auth-password" data-i18n="passwordLabel" class="block text-xs font-medium text-slate-700 mb-1">Password</label>
           <input id="auth-password" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500" />
         </div>
 
@@ -124,7 +141,9 @@
           <label class="flex items-start gap-2.5 cursor-pointer text-xs text-slate-700 leading-relaxed">
             <input id="auth-consent" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 shrink-0" />
             <span>
-              I agree to the <button id="btn-open-privacy" type="button" class="font-semibold text-rose-700 hover:text-rose-800 underline underline-offset-2">Privacy Policy</button> and to LunaCycle saving my age, height, weight, and period dates to give me predictions.
+              <span data-i18n="consentTextPrefix">I agree to the</span>
+              <button id="btn-open-privacy" type="button" data-i18n="privacyPolicy" class="font-semibold text-rose-700 hover:text-rose-800 underline underline-offset-2">Privacy Policy</button>
+              <span data-i18n="consentTextSuffix">and to LunaCycle saving my age, height, weight, and period dates to give me predictions.</span>
             </span>
           </label>
         </div>
@@ -137,8 +156,8 @@
       </form>
 
       <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-        <span class="text-slate-500">Want to test offline?</span>
-        <button id="btn-demo-login" type="button" class="font-semibold text-rose-700 hover:text-rose-800 underline underline-offset-2">
+        <span data-i18n="offlinePrompt" class="text-slate-500">Want to test offline?</span>
+        <button id="btn-demo-login" type="button" data-i18n="useLocalDemo" class="font-semibold text-rose-700 hover:text-rose-800 underline underline-offset-2">
           Use Local Demo
         </button>
       </div>
@@ -157,32 +176,32 @@
           <i data-lucide="shield-check" class="w-5 h-5"></i>
         </div>
         <div>
-          <h2 id="privacy-modal-title" class="text-lg font-bold text-slate-900">LunaCycle Privacy Policy</h2>
-          <p class="text-xs text-slate-500">How we handle your cycle and health information</p>
+          <h2 id="privacy-modal-title" data-i18n="privacyTitle" class="text-lg font-bold text-slate-900">LunaCycle Privacy Policy</h2>
+          <p data-i18n="privacySubtitle" class="text-xs text-slate-500">How we handle your cycle and health information</p>
         </div>
       </div>
 
       <div class="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
         <div>
-          <h3 class="font-semibold text-slate-900 mb-1">1. What We Store</h3>
-          <p>When you create an account, we store your email address, optional display name, age, height, weight, cycle regularity/health factor selections, and the period start dates and durations you log.</p>
+          <h3 data-i18n="privacySec1Title" class="font-semibold text-slate-900 mb-1">1. What We Store</h3>
+          <p data-i18n="privacySec1Body">When you create an account, we store your email address, optional display name, age, height, weight, cycle regularity/health factor selections, and the period start dates and durations you log.</p>
         </div>
         <div>
-          <h3 class="font-semibold text-slate-900 mb-1">2. Why We Store It</h3>
-          <p>Your information is used solely to calculate your next period date, fertile window, ovulation estimate, and cycle phase timeline, and to sync your history across your devices. We never sell or share your data with advertisers or third parties.</p>
+          <h3 data-i18n="privacySec2Title" class="font-semibold text-slate-900 mb-1">2. Why We Store It</h3>
+          <p data-i18n="privacySec2Body">Your information is used solely to calculate your next period date, fertile window, ovulation estimate, and cycle phase timeline, and to sync your history across your devices. We never sell or share your data with advertisers or third parties.</p>
         </div>
         <div>
-          <h3 class="font-semibold text-slate-900 mb-1">3. Security &amp; Access</h3>
-          <p>Your records are stored securely in Firebase Authentication and Cloud Firestore, protected by user-scoped rules so only your signed-in account can read or update your profile and cycle history.</p>
+          <h3 data-i18n="privacySec3Title" class="font-semibold text-slate-900 mb-1">3. Security &amp; Access</h3>
+          <p data-i18n="privacySec3Body">Your records are stored securely in Firebase Authentication and Cloud Firestore, protected by user-scoped rules so only your signed-in account can read or update your profile and cycle history.</p>
         </div>
         <div>
-          <h3 class="font-semibold text-slate-900 mb-1">4. How to Delete Your Data</h3>
-          <p>You can delete any individual period entry at any time using the <strong>Delete</strong> button in <strong>Saved Cycle History</strong>. To request full deletion of your account and all stored records, sign out and contact the portal administrator or delete your account record in Firebase Authentication.</p>
+          <h3 data-i18n="privacySec4Title" class="font-semibold text-slate-900 mb-1">4. How to Delete Your Data</h3>
+          <p data-i18n="privacySec4Body">You can delete any individual period entry at any time using the Delete button in Saved Cycle History. To request full deletion of your account and all stored records, sign out and contact the portal administrator or delete your account record in Firebase Authentication.</p>
         </div>
       </div>
 
       <div class="mt-5 pt-3 border-t border-slate-100 flex justify-end">
-        <button id="btn-close-privacy-bottom" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">
+        <button id="btn-close-privacy-bottom" type="button" data-i18n="gotIt" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">
           Got It
         </button>
       </div>
@@ -199,14 +218,14 @@
     <!-- Hero Intro -->
     <div class="mb-6 sm:mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Personalized Period &amp; Cycle Predictor</h1>
-        <p class="mt-1 text-sm sm:text-base text-slate-600 max-w-2xl">
+        <h1 data-i18n="heroTitle" class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Personalized Period &amp; Cycle Predictor</h1>
+        <p data-i18n="heroSubtitle" class="mt-1 text-sm sm:text-base text-slate-600 max-w-2xl">
           Enter your age, height, weight, and recent cycle details to estimate your next period date, fertile window, and confidence range.
         </p>
       </div>
       <div class="flex items-center gap-2 text-xs text-slate-500 bg-white px-3 py-2 rounded-xl border border-rose-100 shrink-0">
         <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-        <span>Cloud sync enabled · private per account</span>
+        <span data-i18n="cloudSyncBadge">Cloud sync enabled · private per account</span>
       </div>
     </div>
 
@@ -219,20 +238,20 @@
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 text-xs font-bold flex items-center justify-center">1</span>
-              <h2 class="font-semibold text-slate-900">Body &amp; Profile</h2>
+              <h2 data-i18n="bodyProfile" class="font-semibold text-slate-900">Body &amp; Profile</h2>
             </div>
             <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-medium" role="group" aria-label="Unit system">
-              <button id="unit-metric" type="button" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition">cm / kg</button>
-              <button id="unit-imperial" type="button" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">ft-in / lbs</button>
+              <button id="unit-metric" type="button" data-i18n="unitMetric" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition">cm / kg</button>
+              <button id="unit-imperial" type="button" data-i18n="unitImperial" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">ft-in / lbs</button>
             </div>
           </div>
 
           <div class="space-y-4">
             <!-- Age -->
             <div>
-              <div class="flex justify-between items-center mb-1">
-                <label for="input-age" class="text-sm font-medium text-slate-700">Age (years)</label>
-                <span id="age-note" class="text-xs text-slate-500">Adult reproductive range</span>
+              <div class="flex justify-between items-center mb-1 gap-2">
+                <label for="input-age" data-i18n="ageLabel" class="text-sm font-medium text-slate-700">Age (years)</label>
+                <span id="age-note" class="text-xs text-slate-500 text-right">Adult reproductive range</span>
               </div>
               <input id="input-age" type="number" min="12" max="60" value="26" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500 text-sm font-medium" />
             </div>
@@ -240,11 +259,11 @@
             <!-- Metric Height & Weight -->
             <div id="metric-fields" class="grid grid-cols-2 gap-3">
               <div>
-                <label for="input-height-cm" class="block text-sm font-medium text-slate-700 mb-1">Height (cm)</label>
+                <label for="input-height-cm" data-i18n="heightCm" class="block text-sm font-medium text-slate-700 mb-1">Height (cm)</label>
                 <input id="input-height-cm" type="number" min="110" max="220" step="0.5" value="162" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500 text-sm font-medium" />
               </div>
               <div>
-                <label for="input-weight-kg" class="block text-sm font-medium text-slate-700 mb-1">Weight (kg)</label>
+                <label for="input-weight-kg" data-i18n="weightKg" class="block text-sm font-medium text-slate-700 mb-1">Weight (kg)</label>
                 <input id="input-weight-kg" type="number" min="30" max="200" step="0.5" value="58" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500 text-sm font-medium" />
               </div>
             </div>
@@ -252,15 +271,15 @@
             <!-- Imperial Height & Weight -->
             <div id="imperial-fields" class="hidden grid grid-cols-3 gap-2.5">
               <div>
-                <label for="input-height-ft" class="block text-sm font-medium text-slate-700 mb-1">Height (ft)</label>
+                <label for="input-height-ft" data-i18n="heightFt" class="block text-sm font-medium text-slate-700 mb-1">Height (ft)</label>
                 <input id="input-height-ft" type="number" min="3" max="7" value="5" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500 text-sm font-medium" />
               </div>
               <div>
-                <label for="input-height-in" class="block text-sm font-medium text-slate-700 mb-1">Inches (in)</label>
+                <label for="input-height-in" data-i18n="heightIn" class="block text-sm font-medium text-slate-700 mb-1">Inches (in)</label>
                 <input id="input-height-in" type="number" min="0" max="11" value="4" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500 text-sm font-medium" />
               </div>
               <div>
-                <label for="input-weight-lbs" class="block text-sm font-medium text-slate-700 mb-1">Weight (lbs)</label>
+                <label for="input-weight-lbs" data-i18n="weightLbs" class="block text-sm font-medium text-slate-700 mb-1">Weight (lbs)</label>
                 <input id="input-weight-lbs" type="number" min="65" max="440" value="128" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500 text-sm font-medium" />
               </div>
             </div>
@@ -268,7 +287,7 @@
             <!-- Live BMI Readout -->
             <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-rose-50/60 border border-rose-100">
               <div class="text-xs text-slate-600">
-                Calculated BMI: <strong id="bmi-value" class="text-slate-900 text-sm">22.1</strong>
+                <span data-i18n="calculatedBmi">Calculated BMI:</span> <strong id="bmi-value" class="text-slate-900 text-sm">22.1</strong>
               </div>
               <span id="bmi-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Normal Range</span>
             </div>
@@ -280,57 +299,57 @@
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 text-xs font-bold flex items-center justify-center">2</span>
-              <h2 class="font-semibold text-slate-900">Period History</h2>
+              <h2 data-i18n="periodHistory" class="font-semibold text-slate-900">Period History</h2>
             </div>
-            <span class="text-xs text-slate-500">Strongest predictor</span>
+            <span data-i18n="strongestPredictor" class="text-xs text-slate-500">Strongest predictor</span>
           </div>
 
           <div class="space-y-4">
             <div>
-              <label for="input-last-period" class="block text-sm font-medium text-slate-700 mb-1">First day of your last period</label>
+              <label for="input-last-period" data-i18n="lastPeriodLabel" class="block text-sm font-medium text-slate-700 mb-1">First day of your last period</label>
               <input id="input-last-period" type="date" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500 text-sm font-medium" />
             </div>
 
             <div>
               <div class="flex justify-between items-center mb-1">
-                <label for="input-period-duration" class="text-sm font-medium text-slate-700">Typical bleeding duration</label>
-                <span class="text-sm font-semibold text-rose-700"><span id="duration-val">5</span> days</span>
+                <label for="input-period-duration" data-i18n="bleedingDuration" class="text-sm font-medium text-slate-700">Typical bleeding duration</label>
+                <span class="text-sm font-semibold text-rose-700"><span id="duration-val">5</span> <span data-i18n="daysUnit">days</span></span>
               </div>
               <input id="input-period-duration" type="range" min="2" max="8" value="5" class="w-full cursor-pointer" />
               <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
-                <span>2 days</span><span>5 days</span><span>8 days</span>
+                <span data-i18n="min2Days">2 days</span><span data-i18n="mid5Days">5 days</span><span data-i18n="max8Days">8 days</span>
               </div>
             </div>
 
             <div>
               <div class="flex justify-between items-center mb-1">
-                <label for="input-cycle-length" class="text-sm font-medium text-slate-700">Usual cycle length</label>
-                <span class="text-sm font-semibold text-rose-700"><span id="cycle-len-val">28</span> days</span>
+                <label for="input-cycle-length" data-i18n="usualCycleLength" class="text-sm font-medium text-slate-700">Usual cycle length</label>
+                <span class="text-sm font-semibold text-rose-700"><span id="cycle-len-val">28</span> <span data-i18n="daysUnit">days</span></span>
               </div>
               <input id="input-cycle-length" type="range" min="21" max="45" value="28" class="w-full cursor-pointer" />
               <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
-                <span>21d (short)</span><span>28d (avg)</span><span>45d (long)</span>
+                <span data-i18n="short21d">21d (short)</span><span data-i18n="avg28d">28d (avg)</span><span data-i18n="long45d">45d (long)</span>
               </div>
             </div>
 
             <!-- Optional Prior Period Dates for Higher Accuracy -->
             <div class="pt-2 border-t border-slate-100">
-              <button id="toggle-prior-dates" type="button" class="w-full flex items-center justify-between text-xs font-semibold text-rose-700 hover:text-rose-800 py-1">
+              <button id="toggle-prior-dates" type="button" class="w-full flex items-center justify-between text-xs font-semibold text-rose-700 hover:text-rose-800 py-1 text-left">
                 <span class="flex items-center gap-1.5">
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                  Add previous period dates for higher accuracy
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span data-i18n="addPriorDates">Add previous period dates for higher accuracy</span>
                 </span>
-                <i id="prior-chevron" data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+                <i id="prior-chevron" data-lucide="chevron-down" class="w-4 h-4 transition-transform shrink-0"></i>
               </button>
               <div id="prior-dates-panel" class="hidden mt-3 space-y-2.5">
-                <p class="text-xs text-slate-500">Entering 1–3 earlier start dates lets us calculate your personal weighted average instead of relying on a single estimate.</p>
+                <p data-i18n="priorDatesHelp" class="text-xs text-slate-500">Entering 1–3 earlier start dates lets us calculate your personal weighted average instead of relying on a single estimate.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label for="input-prev-1" class="block text-xs font-medium text-slate-600 mb-1">2nd most recent start</label>
+                    <label for="input-prev-1" data-i18n="secondRecent" class="block text-xs font-medium text-slate-600 mb-1">2nd most recent start</label>
                     <input id="input-prev-1" type="date" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium" />
                   </div>
                   <div>
-                    <label for="input-prev-2" class="block text-xs font-medium text-slate-600 mb-1">3rd most recent start</label>
+                    <label for="input-prev-2" data-i18n="thirdRecent" class="block text-xs font-medium text-slate-600 mb-1">3rd most recent start</label>
                     <input id="input-prev-2" type="date" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium" />
                   </div>
                 </div>
@@ -344,27 +363,27 @@
         <div class="card-surface rounded-2xl p-5">
           <div class="flex items-center gap-2 mb-4">
             <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 text-xs font-bold flex items-center justify-center">3</span>
-            <h2 class="font-semibold text-slate-900">Regularity &amp; Health Factors</h2>
+            <h2 data-i18n="regularityTitle" class="font-semibold text-slate-900">Regularity &amp; Health Factors</h2>
           </div>
 
           <div class="space-y-4">
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1.5">How regular is your cycle?</label>
+              <label data-i18n="howRegular" class="block text-sm font-medium text-slate-700 mb-1.5">How regular is your cycle?</label>
               <div class="grid grid-cols-3 gap-2" id="regularity-group">
-                <button type="button" data-reg="regular" class="reg-btn px-2.5 py-2 rounded-xl border text-xs font-semibold transition border-rose-500 bg-rose-50 text-rose-800">Regular<span class="block font-normal text-[11px] opacity-80">±1–2 days</span></button>
-                <button type="button" data-reg="variable" class="reg-btn px-2.5 py-2 rounded-xl border text-xs font-semibold transition border-slate-200 bg-white text-slate-600 hover:bg-slate-50">Somewhat<span class="block font-normal text-[11px] opacity-80">±3–5 days</span></button>
-                <button type="button" data-reg="irregular" class="reg-btn px-2.5 py-2 rounded-xl border text-xs font-semibold transition border-slate-200 bg-white text-slate-600 hover:bg-slate-50">Irregular<span class="block font-normal text-[11px] opacity-80">PCOS / >7d</span></button>
+                <button type="button" data-reg="regular" class="reg-btn px-2.5 py-2 rounded-xl border text-xs font-semibold transition border-rose-500 bg-rose-50 text-rose-800"><span data-i18n="regRegular">Regular</span><span data-i18n="regRegularSub" class="block font-normal text-[11px] opacity-80">±1–2 days</span></button>
+                <button type="button" data-reg="variable" class="reg-btn px-2.5 py-2 rounded-xl border text-xs font-semibold transition border-slate-200 bg-white text-slate-600 hover:bg-slate-50"><span data-i18n="regVariable">Somewhat</span><span data-i18n="regVariableSub" class="block font-normal text-[11px] opacity-80">±3–5 days</span></button>
+                <button type="button" data-reg="irregular" class="reg-btn px-2.5 py-2 rounded-xl border text-xs font-semibold transition border-slate-200 bg-white text-slate-600 hover:bg-slate-50"><span data-i18n="regIrregular">Irregular</span><span data-i18n="regIrregularSub" class="block font-normal text-[11px] opacity-80">PCOS / >7d</span></button>
               </div>
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1.5">Any current factors? (Optional)</label>
+              <label data-i18n="currentFactors" class="block text-sm font-medium text-slate-700 mb-1.5">Any current factors? (Optional)</label>
               <div class="flex flex-wrap gap-2" id="factors-group">
-                <button type="button" data-factor="stress" class="factor-btn px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:border-rose-300 transition">High Stress</button>
-                <button type="button" data-factor="illness" class="factor-btn px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:border-rose-300 transition">Recent Illness / Travel</button>
-                <button type="button" data-factor="exercise" class="factor-btn px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:border-rose-300 transition">Intense Exercise / Weight Shift</button>
-                <button type="button" data-factor="birth_control" class="factor-btn px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:border-rose-300 transition">Hormonal Birth Control</button>
-                <button type="button" data-factor="postpartum" class="factor-btn px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:border-rose-300 transition">Postpartum / Breastfeeding</button>
+                <button type="button" data-factor="stress" data-i18n="factorStress" class="factor-btn px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:border-rose-300 transition">High Stress</button>
+                <button type="button" data-factor="illness" data-i18n="factorIllness" class="factor-btn px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:border-rose-300 transition">Recent Illness / Travel</button>
+                <button type="button" data-factor="exercise" data-i18n="factorExercise" class="factor-btn px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:border-rose-300 transition">Intense Exercise / Weight Shift</button>
+                <button type="button" data-factor="birth_control" data-i18n="factorBirthControl" class="factor-btn px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:border-rose-300 transition">Hormonal Birth Control</button>
+                <button type="button" data-factor="postpartum" data-i18n="factorPostpartum" class="factor-btn px-3 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:border-rose-300 transition">Postpartum / Breastfeeding</button>
               </div>
             </div>
           </div>
@@ -382,7 +401,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">
                 <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
-                Predicted Next Period
+                <span data-i18n="predictedNextPeriod">Predicted Next Period</span>
               </span>
               <span id="countdown-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-white text-rose-700 shadow-sm">
                 In 10 days
@@ -390,21 +409,21 @@
             </div>
 
             <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
-              <div id="next-period-date" class="text-3xl sm:text-4xl font-bold tracking-tight">—</div>
+              <div id="next-period-date" class="text-2xl sm:text-3xl font-bold tracking-tight">—</div>
               <div id="confidence-window" class="text-sm font-medium text-rose-100">Confidence window: ±2 days</div>
             </div>
 
             <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div class="rounded-xl bg-white/15 backdrop-blur-sm px-3.5 py-2.5">
-                <div class="text-[11px] uppercase tracking-wide text-rose-100">Expected Flow</div>
+                <div data-i18n="expectedFlow" class="text-[11px] uppercase tracking-wide text-rose-100">Expected Flow</div>
                 <div id="flow-range" class="text-sm font-semibold mt-0.5">—</div>
               </div>
               <div class="rounded-xl bg-white/15 backdrop-blur-sm px-3.5 py-2.5">
-                <div class="text-[11px] uppercase tracking-wide text-rose-100">Est. Ovulation Day</div>
+                <div data-i18n="estOvulation" class="text-[11px] uppercase tracking-wide text-rose-100">Est. Ovulation Day</div>
                 <div id="ovulation-date" class="text-sm font-semibold mt-0.5">—</div>
               </div>
               <div class="rounded-xl bg-white/15 backdrop-blur-sm px-3.5 py-2.5">
-                <div class="text-[11px] uppercase tracking-wide text-rose-100">Fertile Window</div>
+                <div data-i18n="fertileWindow" class="text-[11px] uppercase tracking-wide text-rose-100">Fertile Window</div>
                 <div id="fertile-window" class="text-sm font-semibold mt-0.5">—</div>
               </div>
             </div>
@@ -415,7 +434,7 @@
         <div class="card-surface rounded-2xl p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Where You Are Today</span>
+              <span data-i18n="whereYouAre" class="text-xs font-medium text-slate-500 uppercase tracking-wider">Where You Are Today</span>
               <h3 id="current-phase-title" class="text-lg font-bold text-slate-900 mt-0.5">Luteal Phase · Day 19 of 28</h3>
             </div>
             <span id="phase-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800">Pre-menstrual</span>
@@ -434,11 +453,11 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-4 gap-1 text-[11px] text-slate-500 mb-3">
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Menstrual</span>
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Follicular</span>
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Ovulation</span>
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Luteal</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 text-[11px] text-slate-500 mb-3">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span><span data-i18n="legendMenstrual">Menstrual</span></span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span><span data-i18n="legendFollicular">Follicular</span></span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><span data-i18n="legendOvulation">Ovulation</span></span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span><span data-i18n="legendLuteal">Luteal</span></span>
           </div>
 
           <p id="phase-description" class="text-sm text-slate-600 leading-relaxed bg-slate-50 rounded-xl p-3 border border-slate-100"></p>
@@ -449,7 +468,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div class="flex items-center gap-2">
               <i data-lucide="calendar-days" class="w-5 h-5 text-rose-600"></i>
-              <h3 class="font-semibold text-slate-900">Cycle Forecast Calendar</h3>
+              <h3 data-i18n="cycleForecastCal" class="font-semibold text-slate-900">Cycle Forecast Calendar</h3>
             </div>
             <div class="flex items-center gap-2">
               <button id="cal-prev" type="button" class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600" aria-label="Previous month">
@@ -463,7 +482,7 @@
           </div>
 
           <!-- Weekday Header -->
-          <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-medium text-slate-400 mb-2">
+          <div id="calendar-weekdays" class="grid grid-cols-7 gap-1.5 text-center text-xs font-medium text-slate-400 mb-2">
             <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
           </div>
 
@@ -472,11 +491,11 @@
 
           <!-- Legend -->
           <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-600">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span>Predicted Period</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-200 border border-rose-300 inline-block"></span>Window (±days)</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-400 inline-block"></span>Fertile Window</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span>Est. Ovulation</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-slate-900 inline-block"></span>Today</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span><span data-i18n="calLegendPeriod">Predicted Period</span></span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-200 border border-rose-300 inline-block"></span><span data-i18n="calLegendWindow">Window (±days)</span></span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-400 inline-block"></span><span data-i18n="calLegendFertile">Fertile Window</span></span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span><span data-i18n="calLegendOvulation">Est. Ovulation</span></span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-slate-900 inline-block"></span><span data-i18n="calLegendToday">Today</span></span>
           </div>
         </div>
 
@@ -486,7 +505,7 @@
           <div class="card-surface rounded-2xl p-5">
             <h3 class="font-semibold text-slate-900 mb-3 flex items-center gap-2">
               <i data-lucide="fast-forward" class="w-4 h-4 text-rose-600"></i>
-              Next 3 Cycles Forecast
+              <span data-i18n="next3Cycles">Next 3 Cycles Forecast</span>
             </h3>
             <div id="three-month-list" class="space-y-2.5"></div>
           </div>
@@ -495,7 +514,7 @@
           <div class="card-surface rounded-2xl p-5">
             <h3 class="font-semibold text-slate-900 mb-3 flex items-center gap-2">
               <i data-lucide="activity" class="w-4 h-4 text-rose-600"></i>
-              How Your Factors Shape This
+              <span data-i18n="howFactorsShape">How Your Factors Shape This</span>
             </h3>
             <ul id="insights-list" class="space-y-2 text-xs sm:text-sm text-slate-600"></ul>
           </div>
@@ -506,22 +525,22 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
             <div class="flex items-center gap-2">
               <i data-lucide="history" class="w-5 h-5 text-rose-600"></i>
-              <h3 class="font-semibold text-slate-900">Saved Cycle History</h3>
+              <h3 data-i18n="savedCycleHistory" class="font-semibold text-slate-900">Saved Cycle History</h3>
               <span id="history-count" class="hidden text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">0</span>
             </div>
             <button id="btn-log-cycle" type="button" class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition items-center gap-1.5 shadow-sm">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              <span>Log Current Period</span>
+              <span data-i18n="logCurrentPeriod">Log Current Period</span>
             </button>
           </div>
 
           <!-- Signed Out State -->
           <div id="history-signed-out" class="rounded-xl bg-rose-50/60 border border-rose-100 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="text-xs sm:text-sm text-slate-600">
-              <strong class="text-slate-900 block mb-0.5">Keep your period log across visits</strong>
-              Sign in with your email to save your body profile, cycle dates, and view your multi-month history.
+              <strong data-i18n="keepPeriodLog" class="text-slate-900 block mb-0.5">Keep your period log across visits</strong>
+              <span data-i18n="signInHistoryDesc">Sign in with your email to save your body profile, cycle dates, and view your multi-month history.</span>
             </div>
-            <button id="btn-open-auth-history" type="button" class="shrink-0 text-xs font-semibold px-3.5 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition">
+            <button id="btn-open-auth-history" type="button" data-i18n="signInWithEmail" class="shrink-0 text-xs font-semibold px-3.5 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition">
               Sign In with Email
             </button>
           </div>
@@ -536,7 +555,9 @@
         <div class="rounded-xl bg-slate-100/80 border border-slate-200 px-4 py-3 text-xs text-slate-600 leading-relaxed flex items-start gap-2.5">
           <i data-lucide="info" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>
           <p>
-            <strong>Medical Note:</strong> Predictions use standard clinical averages (ACOG/NHS/FIGO) adjusted for your age, BMI, cycle history, and lifestyle factors. Cycles naturally vary; this tool is for informational tracking only and should not be used as a medical diagnosis or contraception method. Consult a healthcare provider if cycles are consistently under 21 days, over 35–38 days, or suddenly change. <button id="btn-footer-privacy" type="button" class="font-semibold text-rose-700 hover:text-rose-800 underline underline-offset-2 ml-1">Privacy Policy</button>
+            <strong data-i18n="medicalNoteTitle">Medical Note:</strong>
+            <span data-i18n="medicalNoteBody">Predictions use standard clinical averages (ACOG/NHS/FIGO) adjusted for your age, BMI, cycle history, and lifestyle factors. Cycles naturally vary; this tool is for informational tracking only and should not be used as a medical diagnosis or contraception method. Consult a healthcare provider if cycles are consistently under 21 days, over 35–38 days, or suddenly change.</span>
+            <button id="btn-footer-privacy" type="button" data-i18n="privacyPolicy" class="font-semibold text-rose-700 hover:text-rose-800 underline underline-offset-2 ml-1">Privacy Policy</button>
           </p>
         </div>
       </section>
@@ -548,6 +569,1772 @@
       const STORAGE_KEY = 'lunacycle_state_v1';
       const USERS_KEY = 'lunacycle_users_v1';
       const SESSION_KEY = 'lunacycle_session_v1';
+
+      const LOCALE_MAP = {
+        en: 'en-IN',
+        hi: 'hi-IN',
+        ta: 'ta-IN',
+        ml: 'ml-IN',
+        te: 'te-IN',
+        kn: 'kn-IN',
+        bn: 'bn-IN',
+        mr: 'mr-IN',
+        gu: 'gu-IN',
+        pa: 'pa-IN'
+      };
+
+      const I18N = {
+        en: {
+          pageTitle: 'LunaCycle — Menstrual Cycle & Next Period Predictor',
+          appBadge: 'Cycle & Period Predictor',
+          signIn: 'Sign In',
+          signOut: 'Sign Out',
+          resetSample: 'Reset Sample',
+          save: 'Save',
+          copySummary: 'Copy Summary',
+          authTitle: 'Save Your Cycle History',
+          authSubtitle: 'Sign in with your email to store profiles & past periods',
+          tabSignIn: 'Sign In',
+          tabCreateAccount: 'Create Account',
+          fullNameLabel: 'Full Name (Optional)',
+          fullNamePlaceholder: 'e.g., Maya Patel',
+          emailLabel: 'Email Address',
+          passwordLabel: 'Password',
+          passwordPlaceholder: 'At least 6 characters',
+          consentTextPrefix: 'I agree to the',
+          privacyPolicy: 'Privacy Policy',
+          consentTextSuffix: 'and to LunaCycle saving my age, height, weight, and period dates to give me predictions.',
+          offlinePrompt: 'Want to test offline?',
+          useLocalDemo: 'Use Local Demo',
+          privacyTitle: 'LunaCycle Privacy Policy',
+          privacySubtitle: 'How we handle your cycle and health information',
+          privacySec1Title: '1. What We Store',
+          privacySec1Body: 'When you create an account, we store your email address, optional display name, age, height, weight, cycle regularity/health factor selections, and the period start dates and durations you log.',
+          privacySec2Title: '2. Why We Store It',
+          privacySec2Body: 'Your information is used solely to calculate your next period date, fertile window, ovulation estimate, and cycle phase timeline, and to sync your history across your devices. We never sell or share your data with advertisers or third parties.',
+          privacySec3Title: '3. Security & Access',
+          privacySec3Body: 'Your records are stored securely in Firebase Authentication and Cloud Firestore, protected by user-scoped rules so only your signed-in account can read or update your profile and cycle history.',
+          privacySec4Title: '4. How to Delete Your Data',
+          privacySec4Body: 'You can delete any individual period entry at any time using the Delete button in Saved Cycle History. To request full deletion of your account and all stored records, sign out and contact the portal administrator or delete your account record in Firebase Authentication.',
+          gotIt: 'Got It',
+          heroTitle: 'Personalized Period & Cycle Predictor',
+          heroSubtitle: 'Enter your age, height, weight, and recent cycle details to estimate your next period date, fertile window, and confidence range.',
+          cloudSyncBadge: 'Cloud sync enabled · private per account',
+          bodyProfile: 'Body & Profile',
+          unitMetric: 'cm / kg',
+          unitImperial: 'ft-in / lbs',
+          ageLabel: 'Age (years)',
+          ageNoteAdult: 'Adult range (21–35d typical)',
+          ageNoteTeen: 'Adolescent range (21–45d typical)',
+          ageNotePeri: 'Perimenopause range (more variable)',
+          heightCm: 'Height (cm)',
+          weightKg: 'Weight (kg)',
+          heightFt: 'Height (ft)',
+          heightIn: 'Inches (in)',
+          weightLbs: 'Weight (lbs)',
+          calculatedBmi: 'Calculated BMI:',
+          bmiUnder: 'Underweight',
+          bmiNormal: 'Normal Range',
+          bmiOver: 'Overweight',
+          bmiObese: 'Higher BMI (≥30)',
+          periodHistory: 'Period History',
+          strongestPredictor: 'Strongest predictor',
+          lastPeriodLabel: 'First day of your last period',
+          bleedingDuration: 'Typical bleeding duration',
+          daysUnit: 'days',
+          min2Days: '2 days',
+          mid5Days: '5 days',
+          max8Days: '8 days',
+          usualCycleLength: 'Usual cycle length',
+          short21d: '21d (short)',
+          avg28d: '28d (avg)',
+          long45d: '45d (long)',
+          addPriorDates: 'Add previous period dates for higher accuracy',
+          priorDatesHelp: 'Entering 1–3 earlier start dates lets us calculate your personal weighted average instead of relying on a single estimate.',
+          secondRecent: '2nd most recent start',
+          thirdRecent: '3rd most recent start',
+          computedHistoryNote: 'Using your logged cycle lengths ({lengths}) → weighted estimate: {days} days.',
+          regularityTitle: 'Regularity & Health Factors',
+          howRegular: 'How regular is your cycle?',
+          regRegular: 'Regular',
+          regRegularSub: '±1–2 days',
+          regVariable: 'Somewhat',
+          regVariableSub: '±3–5 days',
+          regIrregular: 'Irregular',
+          regIrregularSub: 'PCOS / >7d',
+          currentFactors: 'Any current factors? (Optional)',
+          factorStress: 'High Stress',
+          factorIllness: 'Recent Illness / Travel',
+          factorExercise: 'Intense Exercise / Weight Shift',
+          factorBirthControl: 'Hormonal Birth Control',
+          factorPostpartum: 'Postpartum / Breastfeeding',
+          predictedNextPeriod: 'Predicted Next Period',
+          inXDays: 'In {n} days',
+          tomorrow: 'Tomorrow',
+          expectedToday: 'Expected Today',
+          daysPastEst: '{n} day(s) past est.',
+          confidenceWindow: 'Confidence window: ±{n} day(s) ({start} – {end})',
+          expectedFlow: 'Expected Flow',
+          estOvulation: 'Est. Ovulation Day',
+          fertileWindow: 'Fertile Window',
+          whereYouAre: 'Where You Are Today',
+          phaseDayOf: '{phase} · Day {day} of {total}',
+          phaseMenstrual: 'Menstrual Phase',
+          badgeMenstrual: 'Period Days',
+          descMenstrual: 'The uterine lining sheds. Iron-rich foods, hydration, and gentle movement can help ease cramping and fatigue.',
+          phaseFollicular: 'Follicular Phase',
+          badgeFollicular: 'Rising Estrogen',
+          descFollicular: 'Estrogen steadily climbs as a follicle matures. Many people notice higher energy, clearer focus, and lighter mood during this phase.',
+          phaseOvulatory: 'Ovulatory Phase',
+          badgeOvulatory: 'Peak Fertility',
+          descOvulatory: 'An LH surge triggers egg release. Cervical mucus often becomes clear and stretchy (like egg whites) around these peak fertile days.',
+          phaseLuteal: 'Luteal Phase',
+          badgeLuteal: 'Pre-menstrual',
+          descLuteal: 'Progesterone rises and then dips if pregnancy does not occur. Common signs include mild bloating, breast tenderness, or lower energy before your period starts.',
+          phaseOverdue: 'Late Luteal / Overdue',
+          badgeOverdue: 'Check-in',
+          descOverdue: 'You are past your estimated cycle day. Stress, travel, illness, or weight shifts can delay ovulation and push your period back by several days.',
+          legendMenstrual: 'Menstrual',
+          legendFollicular: 'Follicular',
+          legendOvulation: 'Ovulation',
+          legendLuteal: 'Luteal',
+          cycleForecastCal: 'Cycle Forecast Calendar',
+          calLegendPeriod: 'Predicted Period',
+          calLegendWindow: 'Window (±days)',
+          calLegendFertile: 'Fertile Window',
+          calLegendOvulation: 'Est. Ovulation',
+          calLegendToday: 'Today',
+          next3Cycles: 'Next 3 Cycles Forecast',
+          cycleNum: 'Cycle {n}',
+          ovulationShort: 'Ovulation',
+          howFactorsShape: 'How Your Factors Shape This',
+          insightUsedHistory: 'Your prediction uses your actual logged cycle history ({days}-day weighted average), tightening accuracy.',
+          insightDefaultCycle: 'Based on a {days}-day cycle. Adding 1–2 previous period dates above narrows the window.',
+          insightAgeTeen: 'At age {age}, cycles commonly range 21–45 days as hormone rhythms mature, so a wider window (±{w}d) is normal.',
+          insightAgePeri: 'At age {age}, perimenopausal hormone shifts can lengthen or shorten cycles unpredictably.',
+          insightAgeAdult: 'Age {age} typically falls in the most consistent adult cycle phase (21–35 days).',
+          insightBmiUnder: 'BMI {bmi} (Underweight) can occasionally delay ovulation due to lower energy reserves.',
+          insightBmiHigh: 'Higher BMI ({bmi}) is linked in studies to slightly longer or more variable cycles.',
+          insightBmiNormal: 'BMI {bmi} is in the normal range, supporting steady ovulatory timing.',
+          insightBirthControl: 'Hormonal birth control regulates withdrawal bleeds (or suppresses periods), so natural ovulation estimates may not apply.',
+          insightLifestyle: 'High stress, illness, travel, or intense exercise can temporarily delay ovulation by several days.',
+          savedCycleHistory: 'Saved Cycle History',
+          logCurrentPeriod: 'Log Current Period',
+          keepPeriodLog: 'Keep your period log across visits',
+          signInHistoryDesc: 'Sign in with your email to save your body profile, cycle dates, and view your multi-month history.',
+          signInWithEmail: 'Sign In with Email',
+          noPeriodsLogged: 'No periods logged yet. Click "Log Current Period" above to save your first entry.',
+          flowLabel: 'Flow',
+          cycleLabel: 'Cycle',
+          bmiLabel: 'BMI',
+          loadBtn: 'Load',
+          deleteBtn: 'Delete',
+          medicalNoteTitle: 'Medical Note:',
+          medicalNoteBody: 'Predictions use standard clinical averages (ACOG/NHS/FIGO) adjusted for your age, BMI, cycle history, and lifestyle factors. Cycles naturally vary; this tool is for informational tracking only and should not be used as a medical diagnosis or contraception method. Consult a healthcare provider if cycles are consistently under 21 days, over 35–38 days, or suddenly change.',
+          toastReset: 'Reset to sample profile',
+          toastSignedInDemo: 'Signed in to local demo account',
+          toastSignedOut: 'Signed out',
+          toastLoaded: 'Loaded period date into predictor',
+          toastRemovedCloud: 'Removed from Firebase cloud',
+          toastRemovedHistory: 'Removed entry from history',
+          toastFirebaseCreated: 'Firebase account created!',
+          toastWelcomeBack: 'Welcome back, {name}',
+          toastAccountCreated: 'Account created & signed in',
+          toastPeriodSavedCloud: 'Period saved to Firebase cloud!',
+          toastPeriodLogged: 'Period logged to your email history',
+          toastSyncedFirebase: 'Synced to Firebase ({email})',
+          toastProfileSaved: 'Profile saved to {email}',
+          toastSavedLocally: 'Saved locally — sign in to sync across devices',
+          toastCopied: 'Summary copied to clipboard',
+          toastCopyFailed: 'Unable to copy automatically',
+          toastLangChanged: 'Language updated',
+          errConsent: 'Please agree to the Privacy Policy and data consent before creating an account.',
+          errInvalidCreds: 'Please enter a valid email and a password of at least 6 characters.',
+          errEmailExists: 'An account with this email already exists. Please sign in.',
+          errWrongLogin: 'Invalid email or password. Try creating an account or use Local Demo.',
+          summaryTitle: 'LunaCycle Period Prediction Summary',
+          summaryNextPeriod: 'Next Period: {date} (±{w} days)',
+          summaryExpectedFlow: 'Expected Flow: {start} – {end}',
+          summaryEstOvulation: 'Est. Ovulation: {date}',
+          summaryFertileWindow: 'Fertile Window: {start} – {end}',
+          summaryDetails: 'Cycle Length: {days} days | Age: {age} | BMI: {bmi}'
+        },
+        hi: {
+          pageTitle: 'LunaCycle — मासिक धर्म चक्र और अगली माहवारी का अनुमान',
+          appBadge: 'मासिक धर्म और चक्र अनुमानक',
+          signIn: 'साइन इन',
+          signOut: 'साइन आउट',
+          resetSample: 'रीसेट करें',
+          save: 'सहेजें',
+          copySummary: 'सारांश कॉपी करें',
+          authTitle: 'अपना चक्र इतिहास सहेजें',
+          authSubtitle: 'प्रोफ़ाइल और पिछली माहवारी सहेजने के लिए ईमेल से साइन इन करें',
+          tabSignIn: 'साइन इन',
+          tabCreateAccount: 'खाता बनाएँ',
+          fullNameLabel: 'पूरा नाम (वैकल्पिक)',
+          fullNamePlaceholder: 'उदा., माया पटेल',
+          emailLabel: 'ईमेल पता',
+          passwordLabel: 'पासवर्ड',
+          passwordPlaceholder: 'कम से कम 6 अक्षर',
+          consentTextPrefix: 'मैं',
+          privacyPolicy: 'गोपनीयता नीति',
+          consentTextSuffix: 'और अनुमान देने के लिए LunaCycle द्वारा मेरी उम्र, लंबाई, वजन और माहवारी की तारीखें सहेजने से सहमत हूँ।',
+          offlinePrompt: 'ऑफ़लाइन टेस्ट करना चाहते हैं?',
+          useLocalDemo: 'लोकल डेमो उपयोग करें',
+          privacyTitle: 'LunaCycle गोपनीयता नीति',
+          privacySubtitle: 'हम आपकी माहवारी और स्वास्थ्य जानकारी को कैसे संभालते हैं',
+          privacySec1Title: '1. हम क्या सहेजते हैं',
+          privacySec1Body: 'जब आप खाता बनाते हैं, तो हम आपका ईमेल पता, वैकल्पिक नाम, उम्र, लंबाई, वजन, चक्र की नियमितता/स्वास्थ्य कारक और आपके द्वारा दर्ज माहवारी की तारीखें सहेजते हैं।',
+          privacySec2Title: '2. हम इसे क्यों सहेजते हैं',
+          privacySec2Body: 'आपकी जानकारी का उपयोग केवल आपकी अगली माहवारी की तारीख, फर्टाइल विंडो, ओव्यूलेशन अनुमान और चक्र चरण की गणना करने तथा आपके डिवाइस पर सिंक करने के लिए किया जाता है। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।',
+          privacySec3Title: '3. सुरक्षा और पहुंच',
+          privacySec3Body: 'आपका डेटा Firebase Authentication और Cloud Firestore में सुरक्षित रूप से संग्रहीत है, ताकि केवल आपका लॉग-इन खाता ही इसे देख या अपडेट कर सके।',
+          privacySec4Title: '4. अपना डेटा कैसे हटाएँ',
+          privacySec4Body: 'आप सहेजे गए चक्र इतिहास में Delete बटन का उपयोग करके किसी भी प्रविष्टि को कभी भी हटा सकते हैं।',
+          gotIt: 'समझ गया',
+          heroTitle: 'व्यक्तिगत माहवारी और चक्र अनुमानक',
+          heroSubtitle: 'अपनी अगली माहवारी की तारीख, फर्टाइल विंडो और संभावित समय सीमा का अनुमान लगाने के लिए अपनी उम्र, लंबाई, वजन और हाल के चक्र विवरण दर्ज करें।',
+          cloudSyncBadge: 'क्लाउड सिंक सक्रिय · प्रति खाता निजी',
+          bodyProfile: 'शरीर और प्रोफ़ाइल',
+          unitMetric: 'सेमी / किग्रा',
+          unitImperial: 'फीट-इंच / पाउंड',
+          ageLabel: 'उम्र (वर्ष)',
+          ageNoteAdult: 'वयस्क सीमा (21–35 दिन सामान्य)',
+          ageNoteTeen: 'किशोर सीमा (21–45 दिन सामान्य)',
+          ageNotePeri: 'पेरिमेनोपॉज़ सीमा (अधिक परिवर्तनशील)',
+          heightCm: 'लंबाई (सेमी)',
+          weightKg: 'वजन (किग्रा)',
+          heightFt: 'लंबाई (फीट)',
+          heightIn: 'इंच (in)',
+          weightLbs: 'वजन (पाउंड)',
+          calculatedBmi: 'गणित BMI:',
+          bmiUnder: 'कम वजन',
+          bmiNormal: 'सामान्य श्रेणी',
+          bmiOver: 'अधिक वजन',
+          bmiObese: 'उच्च BMI (≥30)',
+          periodHistory: 'माहवारी इतिहास',
+          strongestPredictor: 'सबसे सटीक आधार',
+          lastPeriodLabel: 'आपकी पिछली माहवारी का पहला दिन',
+          bleedingDuration: 'सामान्य रक्तस्राव अवधि',
+          daysUnit: 'दिन',
+          min2Days: '2 दिन',
+          mid5Days: '5 दिन',
+          max8Days: '8 दिन',
+          usualCycleLength: 'सामान्य चक्र की लंबाई',
+          short21d: '21 दिन (छोटा)',
+          avg28d: '28 दिन (औसत)',
+          long45d: '45 दिन (लंबा)',
+          addPriorDates: 'अधिक सटीकता के लिए पिछली माहवारी की तारीखें जोड़ें',
+          priorDatesHelp: '1–3 पिछली तारीखें दर्ज करने से हम एक अनुमान के बजाय आपका व्यक्तिगत औसत निकाल सकते हैं।',
+          secondRecent: 'दूसरी सबसे हाल की शुरुआत',
+          thirdRecent: 'तीसरी सबसे हाल की शुरुआत',
+          computedHistoryNote: 'आपके दर्ज चक्र ({lengths}) के आधार पर → भारित अनुमान: {days} दिन।',
+          regularityTitle: 'नियमितता और स्वास्थ्य कारक',
+          howRegular: 'आपका चक्र कितना नियमित है?',
+          regRegular: 'नियमित',
+          regRegularSub: '±1–2 दिन',
+          regVariable: 'कुछ बदलता है',
+          regVariableSub: '±3–5 दिन',
+          regIrregular: 'अनियमित',
+          regIrregularSub: 'PCOS / >7 दिन',
+          currentFactors: 'कोई वर्तमान कारक? (वैकल्पिक)',
+          factorStress: 'अधिक तनाव',
+          factorIllness: 'हाल की बीमारी / यात्रा',
+          factorExercise: 'तीव्र व्यायाम / वजन बदलाव',
+          factorBirthControl: 'हार्मोनल गर्भनिरोधक',
+          factorPostpartum: 'प्रसवोत्तर / स्तनपान',
+          predictedNextPeriod: 'अनुमानित अगली माहवारी',
+          inXDays: '{n} दिनों में',
+          tomorrow: 'कल',
+          expectedToday: 'आज संभावित',
+          daysPastEst: 'अनुमान से {n} दिन अधिक',
+          confidenceWindow: 'संभावित अंतराल: ±{n} दिन ({start} – {end})',
+          expectedFlow: 'संभावित अवधि',
+          estOvulation: 'अनुमानित ओव्यूलेशन दिन',
+          fertileWindow: 'फर्टाइल विंडो',
+          whereYouAre: 'आज आप किस चरण में हैं',
+          phaseDayOf: '{phase} · दिन {day} / {total}',
+          phaseMenstrual: 'मासिक धर्म चरण',
+          badgeMenstrual: 'माहवारी के दिन',
+          descMenstrual: 'गर्भाशय की परत झड़ती है। आयरन युक्त भोजन, पर्याप्त पानी और हल्का व्यायाम ऐंठन और थकान कम करने में मदद कर सकता है।',
+          phaseFollicular: 'फॉलिक्युलर चरण',
+          badgeFollicular: 'बढ़ता एस्ट्रोजन',
+          descFollicular: 'एस्ट्रोजन धीरे-धीरे बढ़ता है। इस चरण में कई लोगों को अधिक ऊर्जा, बेहतर एकाग्रता और हल्का मूड महसूस होता है।',
+          phaseOvulatory: 'ओव्यूलेटरी चरण',
+          badgeOvulatory: 'सर्वोच्च उर्वरता',
+          descOvulatory: 'LH वृद्धि से अंडाणु निकलता है। इन दिनों में सर्वाइकल म्यूकस साफ और लचीला हो सकता है।',
+          phaseLuteal: 'ल्यूटियल चरण',
+          badgeLuteal: 'माहवारी से पहले',
+          descLuteal: 'प्रोजेस्टेरोन बढ़ता है और फिर कम होता है। माहवारी शुरू होने से पहले हल्की सूजन, स्तनों में संवेदनशीलता या कम ऊर्जा महसूस हो सकती है।',
+          phaseOverdue: 'विलंबित ल्यूटियल / देरी',
+          badgeOverdue: 'जाँच',
+          descOverdue: 'आप अपनी अनुमानित चक्र तिथि से आगे हैं। तनाव, यात्रा, बीमारी या वजन में बदलाव ओव्यूलेशन को कुछ दिनों के लिए टाल सकते हैं।',
+          legendMenstrual: 'मासिक धर्म',
+          legendFollicular: 'फॉलिक्युलर',
+          legendOvulation: 'ओव्यूलेशन',
+          legendLuteal: 'ल्यूटियल',
+          cycleForecastCal: 'चक्र पूर्वानुमान कैलेंडर',
+          calLegendPeriod: 'अनुमानित माहवारी',
+          calLegendWindow: 'संभावित दिन (±)',
+          calLegendFertile: 'फर्टाइल विंडो',
+          calLegendOvulation: 'अनुमानित ओव्यूलेशन',
+          calLegendToday: 'आज',
+          next3Cycles: 'अगले 3 चक्रों का अनुमान',
+          cycleNum: 'चक्र {n}',
+          ovulationShort: 'ओव्यूलेशन',
+          howFactorsShape: 'आपके कारक इसे कैसे प्रभावित करते हैं',
+          insightUsedHistory: 'आपका अनुमान आपके दर्ज चक्र इतिहास ({days}-दिन के औसत) पर आधारित है, जिससे सटीकता बढ़ती है।',
+          insightDefaultCycle: '{days}-दिन के चक्र पर आधारित। ऊपर 1–2 पिछली तारीखें जोड़ने से अंतराल कम होता है।',
+          insightAgeTeen: '{age} वर्ष की उम्र में हार्मोनल लय विकसित होने के कारण 21–45 दिन का चक्र और ±{w} दिन का अंतराल सामान्य है।',
+          insightAgePeri: '{age} वर्ष की उम्र में पेरिमेनोपॉज़ के कारण चक्र की लंबाई बदल सकती है।',
+          insightAgeAdult: '{age} वर्ष की उम्र आमतौर पर सबसे नियमित वयस्क चक्र चरण (21–35 दिन) में आती है।',
+          insightBmiUnder: 'BMI {bmi} (कम वजन) कभी-कभी कम ऊर्जा भंडार के कारण ओव्यूलेशन में देरी कर सकता है।',
+          insightBmiHigh: 'उच्च BMI ({bmi}) कुछ मामलों में थोड़े लंबे या परिवर्तनशील चक्र से जुड़ा हो सकता है।',
+          insightBmiNormal: 'BMI {bmi} सामान्य श्रेणी में है, जो नियमित ओव्यूलेशन समय का समर्थन करता है।',
+          insightBirthControl: 'हार्मोनल गर्भनिरोधक रक्तस्राव को नियंत्रित करते हैं, इसलिए प्राकृतिक ओव्यूलेशन अनुमान लागू नहीं हो सकते।',
+          insightLifestyle: 'अधिक तनाव, बीमारी, यात्रा या तीव्र व्यायाम अस्थायी रूप से ओव्यूलेशन को कई दिनों तक टाल सकते हैं।',
+          savedCycleHistory: 'सहेजा गया चक्र इतिहास',
+          logCurrentPeriod: 'वर्तमान माहवारी दर्ज करें',
+          keepPeriodLog: 'अपना माहवारी लॉग सुरक्षित रखें',
+          signInHistoryDesc: 'अपनी प्रोफ़ाइल और पिछली तारीखें सहेजने के लिए ईमेल से साइन इन करें।',
+          signInWithEmail: 'ईमेल से साइन इन करें',
+          noPeriodsLogged: 'अभी तक कोई माहवारी दर्ज नहीं है। पहली प्रविष्टि सहेजने के लिए ऊपर क्लिक करें।',
+          flowLabel: 'अवधि',
+          cycleLabel: 'चक्र',
+          bmiLabel: 'BMI',
+          loadBtn: 'लोड करें',
+          deleteBtn: 'हटाएँ',
+          medicalNoteTitle: 'चिकित्सीय नोट:',
+          medicalNoteBody: 'अनुमान आपकी उम्र, BMI, चक्र इतिहास और जीवनशैली कारकों के अनुसार मानक चिकित्सीय औसत (ACOG/NHS/FIGO) पर आधारित हैं। चक्र स्वाभाविक रूप से बदल सकते हैं; यह केवल जानकारी के लिए है, चिकित्सीय निदान या गर्भनिरोधक विधि नहीं है। यदि चक्र लगातार 21 दिन से कम या 35–38 दिन से अधिक हों तो डॉक्टर से परामर्श लें।',
+          toastReset: 'सैंपल प्रोफ़ाइल पर रीसेट किया गया',
+          toastSignedInDemo: 'लोकल डेमो खाते में साइन इन किया गया',
+          toastSignedOut: 'साइन आउट हो गया',
+          toastLoaded: 'माहवारी की तारीख लोड की गई',
+          toastRemovedCloud: 'क्लाउड से हटाया गया',
+          toastRemovedHistory: 'इतिहास से हटाया गया',
+          toastFirebaseCreated: 'खाता बन गया!',
+          toastWelcomeBack: 'वापसी पर स्वागत है, {name}',
+          toastAccountCreated: 'खाता बनाया गया और साइन इन हो गया',
+          toastPeriodSavedCloud: 'माहवारी क्लाउड में सहेजी गई!',
+          toastPeriodLogged: 'माहवारी इतिहास में दर्ज की गई',
+          toastSyncedFirebase: 'क्लाउड से सिंक किया गया ({email})',
+          toastProfileSaved: 'प्रोफ़ाइल {email} में सहेजी गई',
+          toastSavedLocally: 'लोकल में सहेजा गया — सिंक करने के लिए साइन इन करें',
+          toastCopied: 'सारांश क्लिपबोर्ड पर कॉपी हो गया',
+          toastCopyFailed: 'स्वचालित रूप से कॉपी नहीं हो सका',
+          toastLangChanged: 'भाषा बदल दी गई',
+          errConsent: 'खाता बनाने से पहले कृपया गोपनीयता नीति और डेटा सहमति स्वीकार करें।',
+          errInvalidCreds: 'कृपया मान्य ईमेल और कम से कम 6 अक्षरों का पासवर्ड दर्ज करें।',
+          errEmailExists: 'इस ईमेल से खाता पहले से मौजूद है। कृपया साइन इन करें।',
+          errWrongLogin: 'अमान्य ईमेल या पासवर्ड। खाता बनाएँ या लोकल डेमो उपयोग करें।',
+          summaryTitle: 'LunaCycle माहवारी अनुमान सारांश',
+          summaryNextPeriod: 'अगली माहवारी: {date} (±{w} दिन)',
+          summaryExpectedFlow: 'संभावित अवधि: {start} – {end}',
+          summaryEstOvulation: 'अनुमानित ओव्यूलेशन: {date}',
+          summaryFertileWindow: 'फर्टाइल विंडो: {start} – {end}',
+          summaryDetails: 'चक्र लंबाई: {days} दिन | उम्र: {age} | BMI: {bmi}'
+        },
+        ta: {
+          pageTitle: 'LunaCycle — மாதவிடாய் சுழற்சி மற்றும் அடுத்த மாதவிடாய் கணிப்பான்',
+          appBadge: 'மாதவிடாய் சுழற்சி கணிப்பான்',
+          signIn: 'உள்நுழைக',
+          signOut: 'வெளியேறு',
+          resetSample: 'மீட்டமை',
+          save: 'சேமி',
+          copySummary: 'சுருக்கத்தை நகலெடு',
+          authTitle: 'உங்கள் சுழற்சி வரலாற்றைச் சேமிக்கவும்',
+          authSubtitle: 'சுயவிவரம் மற்றும் முந்தைய தேதிகளைச் சேமிக்க மின்னஞ்சலில் உள்நுழையவும்',
+          tabSignIn: 'உள்நுழைக',
+          tabCreateAccount: 'கணக்கை உருவாக்கு',
+          fullNameLabel: 'முழுப் பெயர் (விருப்பம்)',
+          fullNamePlaceholder: 'எ.கா., மாயா',
+          emailLabel: 'மின்னஞ்சல் முகவரி',
+          passwordLabel: 'கடவுச்சொல்',
+          passwordPlaceholder: 'குறைந்தது 6 எழுத்துகள்',
+          consentTextPrefix: 'நான்',
+          privacyPolicy: 'தனியுரிமைக் கொள்கை',
+          consentTextSuffix: 'மற்றும் கணிப்புகளை வழங்க LunaCycle எனது வயது, உயரம், எடை மற்றும் மாதவிடாய் தேதிகளைச் சேமிக்க ஒப்புக்கொள்கிறேன்.',
+          offlinePrompt: 'ஆஃப்லைனில் சோதிக்க வேண்டுமா?',
+          useLocalDemo: 'லோக்கல் டெமோவைப் பயன்படுத்து',
+          privacyTitle: 'LunaCycle தனியுரிமைக் கொள்கை',
+          privacySubtitle: 'உங்கள் சுழற்சி மற்றும் சுகாதாரத் தகவலை நாங்கள் எவ்வாறு கையாள்கிறோம்',
+          privacySec1Title: '1. நாங்கள் சேமிப்பவை',
+          privacySec1Body: 'நீங்கள் கணக்கை உருவாக்கும்போது, உங்கள் மின்னஞ்சல், விருப்பப் பெயர், வயது, உயரம், எடை, சுழற்சி ஒழுங்கு மற்றும் நீங்கள் பதிவு செய்யும் மாதவிடாய் தேதிகளைச் சேமிக்கிறோம்.',
+          privacySec2Title: '2. ஏன் சேமிக்கிறோம்',
+          privacySec2Body: 'அடுத்த மாதவிடாய் தேதி, கருவுறுதல் காலம், அண்டவிடுப்பின் கணிப்பு மற்றும் சுழற்சி நிலையை கணக்கிட மட்டுமே உங்கள் தகவல் பயன்படுத்தப்படுகிறது. நாங்கள் உங்கள் தரவை விற்பதில்லை.',
+          privacySec3Title: '3. பாதுகாப்பு',
+          privacySec3Body: 'உங்கள் பதிவுகள் Firebase Authentication மற்றும் Cloud Firestore-இல் பாதுகாப்பாக சேமிக்கப்படுகின்றன.',
+          privacySec4Title: '4. தரவை நீக்குவது எப்படி',
+          privacySec4Body: 'சேமிக்கப்பட்ட சுழற்சி வரலாற்றில் உள்ள Delete பொத்தான் மூலம் எந்தப் பதிவையும் எப்போது வேண்டுமானாலும் நீக்கலாம்.',
+          gotIt: 'புரிந்தது',
+          heroTitle: 'தனிப்பயனாக்கப்பட்ட மாதவிடாய் சுழற்சி கணிப்பான்',
+          heroSubtitle: 'உங்கள் அடுத்த மாதவிடாய் தேதி, கருவுறுதல் காலம் மற்றும் நம்பகத்தன்மை வரம்பைக் கணிக்க வயது, உயரம், எடை மற்றும் சுழற்சி விவரங்களை உள்ளிடவும்.',
+          cloudSyncBadge: 'கிளவுட் ஒத்திசைவு இயக்கப்பட்டது · தனிப்பட்ட கணக்கு',
+          bodyProfile: 'உடல் மற்றும் சுயவிவரம்',
+          unitMetric: 'செ.மீ / கி.கி',
+          unitImperial: 'அடி-அங்குலம் / பவுண்ட்',
+          ageLabel: 'வயது (ஆண்டுகள்)',
+          ageNoteAdult: 'வயது வந்தோர் வரம்பு (21–35 நாட்கள்)',
+          ageNoteTeen: 'இளம்பருவ வரம்பு (21–45 நாட்கள்)',
+          ageNotePeri: 'மாதவிடாய் நிறுத்தத்திற்கு முந்தைய வரம்பு',
+          heightCm: 'உயரம் (செ.மீ)',
+          weightKg: 'எடை (கி.கி)',
+          heightFt: 'உயரம் (அடி)',
+          heightIn: 'அங்குலம் (in)',
+          weightLbs: 'எடை (பவுண்ட்)',
+          calculatedBmi: 'கணக்கிடப்பட்ட BMI:',
+          bmiUnder: 'குறைந்த எடை',
+          bmiNormal: 'சாதாரண வரம்பு',
+          bmiOver: 'அதிக எடை',
+          bmiObese: 'அதிக BMI (≥30)',
+          periodHistory: 'மாதவிடாய் வரலாறு',
+          strongestPredictor: 'முக்கிய கணிப்பான்',
+          lastPeriodLabel: 'கடைசி மாதவிடாயின் முதல் நாள்',
+          bleedingDuration: 'வழக்கமான உதிரப்போக்கு நாட்கள்',
+          daysUnit: 'நாட்கள்',
+          min2Days: '2 நாட்கள்',
+          mid5Days: '5 நாட்கள்',
+          max8Days: '8 நாட்கள்',
+          usualCycleLength: 'வழக்கமான சுழற்சி நீளம்',
+          short21d: '21நா (குறுகிய)',
+          avg28d: '28நா (சராசரி)',
+          long45d: '45நா (நீண்ட)',
+          addPriorDates: 'அதிக துல்லியத்திற்கு முந்தைய மாதவிடாய் தேதிகளைச் சேர்க்கவும்',
+          priorDatesHelp: '1–3 முந்தைய தொடக்க தேதிகளை உள்ளிடுவதால் உங்கள் தனிப்பட்ட சராசரியைக் கணக்கிட முடியும்.',
+          secondRecent: '2-வது சமீபத்திய தொடக்கம்',
+          thirdRecent: '3-வது சமீபத்திய தொடக்கம்',
+          computedHistoryNote: 'உங்கள் பதிவு செய்த சுழற்சிகள் ({lengths}) → கணிக்கப்பட்ட சராசரி: {days} நாட்கள்.',
+          regularityTitle: 'ஒழுங்குமுறை மற்றும் சுகாதார காரணிகள்',
+          howRegular: 'உங்கள் சுழற்சி எவ்வளவு சீரானது?',
+          regRegular: 'சீரானது',
+          regRegularSub: '±1–2 நாட்கள்',
+          regVariable: 'சற்று மாறும்',
+          regVariableSub: '±3–5 நாட்கள்',
+          regIrregular: 'சீரற்றது',
+          regIrregularSub: 'PCOS / >7நா',
+          currentFactors: 'தற்போதைய காரணிகள் ஏதேனும்? (விருப்பம்)',
+          factorStress: 'அதிக மன அழுத்தம்',
+          factorIllness: 'சமீபத்திய உடல்நலக்குறைவு / பயணம்',
+          factorExercise: 'கடும் உடற்பயிற்சி / எடை மாற்றம்',
+          factorBirthControl: 'ஹார்மோன் கருத்தடை',
+          factorPostpartum: 'பிரசவத்திற்குப் பின் / தாய்ப்பால்',
+          predictedNextPeriod: 'கணிக்கப்பட்ட அடுத்த மாதவிடாய்',
+          inXDays: '{n} நாட்களில்',
+          tomorrow: 'நாளை',
+          expectedToday: 'இன்று எதிர்பார்க்கப்படுகிறது',
+          daysPastEst: 'கணிப்பை விட {n} நாள் அதிகம்',
+          confidenceWindow: 'நம்பகத்தன்மை வரம்பு: ±{n} நாள் ({start} – {end})',
+          expectedFlow: 'எதிர்பார்க்கப்படும் நாட்கள்',
+          estOvulation: 'கணிக்கப்பட்ட அண்டவிடுப்பு',
+          fertileWindow: 'கருவுறுதல் காலம்',
+          whereYouAre: 'இன்று நீங்கள் இருக்கும் நிலை',
+          phaseDayOf: '{phase} · நாள் {day} / {total}',
+          phaseMenstrual: 'மாதவிடாய் நிலை',
+          badgeMenstrual: 'மாதவிடாய் நாட்கள்',
+          descMenstrual: 'கருப்பை உள்படலம் வெளியேறுகிறது. இரும்புச்சத்து நிறைந்த உணவு, தண்ணீர் மற்றும் லேசான ஓய்வு வலியைக் குறைக்கும்.',
+          phaseFollicular: 'ஃபோலிகுலர் நிலை',
+          badgeFollicular: 'ஈஸ்ட்ரோஜன் உயர்வு',
+          descFollicular: 'ஈஸ்ட்ரோஜன் படிப்படியாக அதிகரிக்கிறது. இந்த நிலையில் பலர் அதிக ஆற்றலும் தெளிவான மனநிலையும் உணர்வார்கள்.',
+          phaseOvulatory: 'அண்டவிடுப்பு நிலை',
+          badgeOvulatory: 'உச்ச கருவுறுதல்',
+          descOvulatory: 'LH ஹார்மோன் உயர்வால் கருமுட்டை வெளியாகிறது. இந்த நாட்களில் கருவுறுதல் வாய்ப்பு அதிகம்.',
+          phaseLuteal: 'லூட்டியல் நிலை',
+          badgeLuteal: 'மாதவிடாய்க்கு முன்',
+          descLuteal: 'புரோஜெஸ்ட்டிரோன் உயர்ந்து பின்னர் குறையும். மாதவிடாய்க்கு முன் லேசான வயிறு உப்புசம் அல்லது சோர்வு ஏற்படலாம்.',
+          phaseOverdue: 'தாமதமான லூட்டியல் நிலை',
+          badgeOverdue: 'சரிபார்ப்பு',
+          descOverdue: 'கணிக்கப்பட்ட நாளைத் தாண்டிவிட்டது. மன அழுத்தம், பயணம் அல்லது உடல்நல மாற்றங்கள் தாமதத்தை ஏற்படுத்தலாம்.',
+          legendMenstrual: 'மாதவிடாய்',
+          legendFollicular: 'ஃபோலிகுலர்',
+          legendOvulation: 'அண்டவிடுப்பு',
+          legendLuteal: 'லூட்டியல்',
+          cycleForecastCal: 'சுழற்சி முன்னறிவிப்பு நாட்காட்டி',
+          calLegendPeriod: 'கணிக்கப்பட்ட மாதவிடாய்',
+          calLegendWindow: 'வரம்பு (±நாட்கள்)',
+          calLegendFertile: 'கருவுறுதல் காலம்',
+          calLegendOvulation: 'அண்டவிடுப்பு நாள்',
+          calLegendToday: 'இன்று',
+          next3Cycles: 'அடுத்த 3 சுழற்சி கணிப்பு',
+          cycleNum: 'சுழற்சி {n}',
+          ovulationShort: 'அண்டவிடுப்பு',
+          howFactorsShape: 'உங்கள் காரணிகளின் தாக்கம்',
+          insightUsedHistory: 'உங்கள் பதிவு செய்த வரலாற்றின் ({days}-நாள் சராசரி) அடிப்படையில் துல்லியமாக கணிக்கப்பட்டுள்ளது.',
+          insightDefaultCycle: '{days}-நாள் சுழற்சியின் அடிப்படையில். மேலே 1–2 முந்தைய தேதிகளைச் சேர்த்தால் துல்லியம் கூடும்.',
+          insightAgeTeen: '{age} வயதில் ஹார்மோன் மாற்றங்களால் 21–45 நாட்கள் சுழற்சியும் ±{w} நாள் மாறுபாடும் இயல்பானது.',
+          insightAgePeri: '{age} வயதில் மாதவிடாய் சுழற்சி நீளம் மாறுபடுவது இயல்பானது.',
+          insightAgeAdult: '{age} வயது வழக்கமாக நிலையான சுழற்சி காலமாகும் (21–35 நாட்கள்).',
+          insightBmiUnder: 'குறைந்த BMI ({bmi}) சில சமயங்களில் அண்டவிடுப்பைத் தாமதப்படுத்தலாம்.',
+          insightBmiHigh: 'அதிக BMI ({bmi}) சற்று நீண்ட அல்லது மாறுபடும் சுழற்சிகளுடன் தொடர்புடையதாக இருக்கலாம்.',
+          insightBmiNormal: 'BMI {bmi} சாதாரண வரம்பில் உள்ளது, இது சீரான சுழற்சிக்கு உதவுகிறது.',
+          insightBirthControl: 'ஹார்மோன் கருத்தடை சுழற்சியைக் கட்டுப்படுத்துவதால் இயற்கையான அண்டவிடுப்பு கணிப்புகள் பொருந்தாமல் போகலாம்.',
+          insightLifestyle: 'அதிக மன அழுத்தம், உடல்நலக்குறைவு, பயணம் அல்லது கடும் உடற்பயிற்சி அண்டவிடுப்பைத் தாமதப்படுத்தலாம்.',
+          savedCycleHistory: 'சேமிக்கப்பட்ட சுழற்சி வரலாறு',
+          logCurrentPeriod: 'தற்போதைய மாதவிடாயைப் பதிவு செய்',
+          keepPeriodLog: 'உங்கள் மாதவிடாய் பதிவைத் தொடர்ந்து வைத்திருங்கள்',
+          signInHistoryDesc: 'உங்கள் சுயவிவரம் மற்றும் மாதவிடாய் தேதிகளைச் சேமிக்க மின்னஞ்சலில் உள்நுழையவும்.',
+          signInWithEmail: 'மின்னஞ்சலில் உள்நுழைக',
+          noPeriodsLogged: 'இன்னும் பதிவுகள் இல்லை. முதல் பதிவைச் சேமிக்க மேலே கிளிக் செய்யவும்.',
+          flowLabel: 'நாட்கள்',
+          cycleLabel: 'சுழற்சி',
+          bmiLabel: 'BMI',
+          loadBtn: 'ஏற்று',
+          deleteBtn: 'நீக்கு',
+          medicalNoteTitle: 'மருத்துவக் குறிப்பு:',
+          medicalNoteBody: 'இந்த கணிப்புகள் உங்கள் வயது, BMI, சுழற்சி வரலாறு மற்றும் வாழ்க்கை முறை காரணிகளுக்கு ஏற்ப நிலையான மருத்துவ சராசரிகளைப் (ACOG/NHS/FIGO) பயன்படுத்துகின்றன. இது தகவல் நோக்கத்திற்காக மட்டுமே; மருத்துவ ஆலோசனைக்கோ கருத்தடைக்கோ மாற்றாகாது. சுழற்சி தொடர்ந்து 21 நாட்களுக்குக் குறைவாகவோ 35–38 நாட்களுக்கு அதிகமாகவோ இருந்தால் மருத்துவரை அணுகவும்.',
+          toastReset: 'மாதிரி சுயவிவரத்திற்கு மீட்டமைக்கப்பட்டது',
+          toastSignedInDemo: 'லோக்கல் டெமோ கணக்கில் உள்நுழைந்தது',
+          toastSignedOut: 'வெளியேறியது',
+          toastLoaded: 'மாதவிடாய் தேதி ஏற்றப்பட்டது',
+          toastRemovedCloud: 'கிளவுட்டிலிருந்து நீக்கப்பட்டது',
+          toastRemovedHistory: 'வரலாற்றிலிருந்து நீக்கப்பட்டது',
+          toastFirebaseCreated: 'கணக்கு உருவாக்கப்பட்டது!',
+          toastWelcomeBack: 'நல்வரவு, {name}',
+          toastAccountCreated: 'கணக்கு உருவாக்கப்பட்டு உள்நுழைந்தது',
+          toastPeriodSavedCloud: 'கிளவுட்டில் சேமிக்கப்பட்டது!',
+          toastPeriodLogged: 'மாதவிடாய் வரலாற்றில் சேமிக்கப்பட்டது',
+          toastSyncedFirebase: 'கிளவுட்டில் ஒத்திசைக்கப்பட்டது ({email})',
+          toastProfileSaved: '{email}-க்கு சேமிக்கப்பட்டது',
+          toastSavedLocally: 'உள்ளூரில் சேமிக்கப்பட்டது — ஒத்திசைக்க உள்நுழையவும்',
+          toastCopied: 'சுருக்கம் நகலெடுக்கப்பட்டது',
+          toastCopyFailed: 'தானாக நகலெடுக்க முடியவில்லை',
+          toastLangChanged: 'மொழி மாற்றப்பட்டது',
+          errConsent: 'கணக்கை உருவாக்குவதற்கு முன் தனியுரிமைக் கொள்கைக்கு ஒப்புக்கொள்ளவும்.',
+          errInvalidCreds: 'சரியான மின்னஞ்சல் மற்றும் குறைந்தது 6 எழுத்துகள் கொண்ட கடவுச்சொல்லை உள்ளிடவும்.',
+          errEmailExists: 'இந்த மின்னஞ்சலில் ஏற்கனவே கணக்கு உள்ளது. உள்நுழையவும்.',
+          errWrongLogin: 'தவறான மின்னஞ்சல் அல்லது கடவுச்சொல்.',
+          summaryTitle: 'LunaCycle மாதவிடாய் கணிப்பு சுருக்கம்',
+          summaryNextPeriod: 'அடுத்த மாதவிடாய்: {date} (±{w} நாட்கள்)',
+          summaryExpectedFlow: 'எதிர்பார்க்கப்படும் நாட்கள்: {start} – {end}',
+          summaryEstOvulation: 'அண்டவிடுப்பு: {date}',
+          summaryFertileWindow: 'கருவுறுதல் காலம்: {start} – {end}',
+          summaryDetails: 'சுழற்சி நீளம்: {days} நாட்கள் | வயது: {age} | BMI: {bmi}'
+        },
+        ml: {
+          pageTitle: 'LunaCycle — ആർത്തവ ചക്രവും അടുത്ത ആർത്തവ പ്രവചനവും',
+          appBadge: 'ആർത്തവ ചക്ര പ്രവചനം',
+          signIn: 'സൈൻ ഇൻ',
+          signOut: 'സൈൻ ഔട്ട്',
+          resetSample: 'റീസെറ്റ്',
+          save: 'സേവ് ചെയ്യുക',
+          copySummary: 'സംഗ്രഹം പകർത്തുക',
+          authTitle: 'നിങ്ങളുടെ ആർത്തവ ചരിത്രം സംരക്ഷിക്കുക',
+          authSubtitle: 'പ്രൊഫൈലും പഴയ തീയതികളും സൂക്ഷിക്കാൻ ഇമെയിൽ വഴി സൈൻ ഇൻ ചെയ്യുക',
+          tabSignIn: 'സൈൻ ഇൻ',
+          tabCreateAccount: 'അക്കൗണ്ട് തുടങ്ങുക',
+          fullNameLabel: 'പൂർണ്ണമായ പേര് (ഐച്ഛികം)',
+          fullNamePlaceholder: 'ഉദാ., മായ',
+          emailLabel: 'ഇമെയിൽ വിലാസം',
+          passwordLabel: 'പാസ്‌വേഡ്',
+          passwordPlaceholder: 'കുറഞ്ഞത് 6 അക്ഷരങ്ങൾ',
+          consentTextPrefix: 'ഞാൻ',
+          privacyPolicy: 'സ്വകാര്യതാ നയം',
+          consentTextSuffix: 'അംഗീകരിക്കുന്നു, കൂടാതെ പ്രവചനങ്ങൾക്കായി എന്റെ പ്രായം, ഉയരം, ഭാരം, ആർത്തവ തീയതികൾ എന്നിവ LunaCycle സംരക്ഷിക്കുന്നതിനും സമ്മതിക്കുന്നു.',
+          offlinePrompt: 'ഓഫ്‌ലൈനായി പരീക്ഷിക്കണോ?',
+          useLocalDemo: 'ലോക്കൽ ഡെമോ ഉപയോഗിക്കുക',
+          privacyTitle: 'LunaCycle സ്വകാര്യതാ നയം',
+          privacySubtitle: 'നിങ്ങളുടെ ആർത്തവ വിവരങ്ങൾ ഞങ്ങൾ എങ്ങനെ കൈകാര്യം ചെയ്യുന്നു',
+          privacySec1Title: '1. ഞങ്ങൾ സംരക്ഷിക്കുന്നവ',
+          privacySec1Body: 'അക്കൗണ്ട് തുടങ്ങുമ്പോൾ നിങ്ങളുടെ ഇമെയിൽ, പേര്, പ്രായം, ഉയരം, ഭാരം, ആർത്തവ തീയതികൾ എന്നിവ സംരക്ഷിക്കുന്നു.',
+          privacySec2Title: '2. എന്തിനാണ് സംരക്ഷിക്കുന്നത്',
+          privacySec2Body: 'അടുത്ത ആർത്തവ തീയതി, ഫെർട്ടൈൽ വിൻഡോ, ഓവുലേഷൻ എന്നിവ കണക്കാക്കാൻ മാത്രമാണ് ഈ വിവരങ്ങൾ ഉപയോഗിക്കുന്നത്. ഞങ്ങൾ വിവരങ്ങൾ വിൽക്കില്ല.',
+          privacySec3Title: '3. സുരക്ഷ',
+          privacySec3Body: 'നിങ്ങളുടെ വിവരങ്ങൾ Firebase-ൽ സുരക്ഷിതമായി സൂക്ഷിച്ചിരിക്കുന്നു.',
+          privacySec4Title: '4. വിവരങ്ങൾ എങ്ങനെ നീക്കം ചെയ്യാം',
+          privacySec4Body: 'സേവ് ചെയ്ത ചരിത്രത്തിലെ Delete ബട്ടൺ ഉപയോഗിച്ച് എപ്പോൾ വേണമെങ്കിലും വിവരങ്ങൾ നീക്കം ചെയ്യാം.',
+          gotIt: 'മനസ്സിലായി',
+          heroTitle: 'വ്യക്തിഗത ആർത്തവ ചക്ര പ്രവചനം',
+          heroSubtitle: 'അടുത്ത ആർത്തവ തീയതി, ഫെർട്ടൈൽ വിൻഡോ എന്നിവ കണക്കാക്കാൻ പ്രായം, ഉയരം, ഭാരം, ആർത്തവ വിവരങ്ങൾ എന്നിവ നൽകുക.',
+          cloudSyncBadge: 'ക്ലൗഡ് സിങ്ക് സജീവം · സ്വകാര്യ അക്കൗണ്ട്',
+          bodyProfile: 'ശരീര വിവരങ്ങൾ',
+          unitMetric: 'സെ.മീ / കി.ഗ്രാം',
+          unitImperial: 'അടി-ഇഞ്ച് / പൗണ്ട്',
+          ageLabel: 'പ്രായം (വർഷം)',
+          ageNoteAdult: 'മുതിർന്നവർക്കുള്ള നിരക്ക് (21–35 ദിവസം)',
+          ageNoteTeen: 'കൗമാര നിരക്ക് (21–45 ദിവസം)',
+          ageNotePeri: 'പെരിമെനോപോസ് നിരക്ക്',
+          heightCm: 'ഉയരം (സെ.മീ)',
+          weightKg: 'ഭാരം (കി.ഗ്രാം)',
+          heightFt: 'ഉയരം (അടി)',
+          heightIn: 'ഇഞ്ച് (in)',
+          weightLbs: 'ഭാരം (പൗണ്ട്)',
+          calculatedBmi: 'കണക്കാക്കിയ BMI:',
+          bmiUnder: 'ഭാരക്കുറവ്',
+          bmiNormal: 'സാധാരണ നിരക്ക്',
+          bmiOver: 'അമിതഭാരം',
+          bmiObese: 'ഉയർന്ന BMI (≥30)',
+          periodHistory: 'ആർത്തവ ചരിത്രം',
+          strongestPredictor: 'പ്രധാന ഘടകം',
+          lastPeriodLabel: 'അവസാന ആർത്തവം തുടങ്ങിയ ദിവസം',
+          bleedingDuration: 'സാധാരണ ആർത്തവ ദൈർഘ്യം',
+          daysUnit: 'ദിവസം',
+          min2Days: '2 ദിവസം',
+          mid5Days: '5 ദിവസം',
+          max8Days: '8 ദിവസം',
+          usualCycleLength: 'സാധാരണ ചക്ര ദൈർഘ്യം',
+          short21d: '21ദി (ഹ്രസ്വം)',
+          avg28d: '28ദി (ശരാശരി)',
+          long45d: '45ദി (ദീർഘം)',
+          addPriorDates: 'കൂടുതൽ കൃത്യതയ്ക്കായി പഴയ ആർത്തവ തീയതികൾ ചേർക്കുക',
+          priorDatesHelp: '1–3 പഴയ തീയതികൾ നൽകുന്നത് നിങ്ങളുടെ കൃത്യമായ ശരാശരി കണക്കാക്കാൻ സഹായിക്കും.',
+          secondRecent: 'രണ്ടാമത്തെ സമീപകാല തീയതി',
+          thirdRecent: 'മൂന്നാമത്തെ സമീപകാല തീയതി',
+          computedHistoryNote: 'നിങ്ങളുടെ ചക്രങ്ങൾ ({lengths}) → കണക്കാക്കിയ ശരാശരി: {days} ദിവസം.',
+          regularityTitle: 'കൃത്യതയും ആരോഗ്യ ഘടകങ്ങളും',
+          howRegular: 'നിങ്ങളുടെ ആർത്തവം എത്രത്തോളം കൃത്യമാണ്?',
+          regRegular: 'കൃത്യം',
+          regRegularSub: '±1–2 ദിവസം',
+          regVariable: 'ചെറിയ മാറ്റം',
+          regVariableSub: '±3–5 ദിവസം',
+          regIrregular: 'ക്രമരഹിതം',
+          regIrregularSub: 'PCOS / >7ദി',
+          currentFactors: 'നിലവിലെ മറ്റ് ഘടകങ്ങൾ? (ഐച്ഛികം)',
+          factorStress: 'അമിത സമ്മർദ്ദം',
+          factorIllness: 'അസുഖം / യാത്ര',
+          factorExercise: 'കഠിന വ്യായാമം / ഭാരമാറ്റം',
+          factorBirthControl: 'ഹോർമോൺ ഗുളികകൾ',
+          factorPostpartum: 'പ്രസവാനന്തരം / മുലയൂട്ടൽ',
+          predictedNextPeriod: 'പ്രവചിച്ച അടുത്ത ആർത്തവം',
+          inXDays: '{n} ദിവസത്തിനുള്ളിൽ',
+          tomorrow: 'നാളെ',
+          expectedToday: 'ഇന്ന് പ്രതീക്ഷിക്കുന്നു',
+          daysPastEst: '{n} ദിവസം വൈകി',
+          confidenceWindow: 'സാധ്യതാ കാലയളവ്: ±{n} ദിവസം ({start} – {end})',
+          expectedFlow: 'പ്രതീക്ഷിക്കുന്ന ദിനങ്ങൾ',
+          estOvulation: 'ഓവുലേഷൻ ദിവസം',
+          fertileWindow: 'ഫെർട്ടൈൽ വിൻഡോ',
+          whereYouAre: 'ഇന്നത്തെ ഘട്ടം',
+          phaseDayOf: '{phase} · ദിവസം {day} / {total}',
+          phaseMenstrual: 'ആർത്തവ ഘട്ടം',
+          badgeMenstrual: 'ആർത്തവ ദിനങ്ങൾ',
+          descMenstrual: 'ഗർഭാശയ പാളി പുറന്തള്ളപ്പെടുന്നു. ഇരുമ്പ് അടങ്ങിയ ഭക്ഷണവും ധാരാളം വെള്ളവും വിശ്രമവും സഹായകമാകും.',
+          phaseFollicular: 'ഫോളിക്കുലാർ ഘട്ടം',
+          badgeFollicular: 'ഈസ്ട്രജൻ വർദ്ധനവ്',
+          descFollicular: 'ഈസ്ട്രജൻ അളവ് ഉയരുന്നു. ഈ ഘട്ടത്തിൽ കൂടുതൽ ഉന്മേഷവും ഊർജ്ജവും അനുഭവപ്പെടാം.',
+          phaseOvulatory: 'ഓവുലേഷൻ ഘട്ടം',
+          badgeOvulatory: 'ഉയർന്ന ഫെർട്ടിലിറ്റി',
+          descOvulatory: 'അണ്ഡവിസർജനം നടക്കുന്ന സമയമാണിത്. ഗർഭധാരണ സാധ്യത ഏറ്റവും കൂടുതലുള്ള ദിനങ്ങൾ.',
+          phaseLuteal: 'ലൂട്ടിയൽ ഘട്ടം',
+          badgeLuteal: 'ആർത്തവത്തിന് മുമ്പ്',
+          descLuteal: 'പ്രൊജസ്റ്ററോൺ ഉയരുകയും പിന്നീട് കുറയുകയും ചെയ്യുന്നു. ആർത്തവത്തിന് മുമ്പ് ചെറിയ ക്ഷീണമോ വയറുവീർപ്പോ ഉണ്ടാകാം.',
+          phaseOverdue: 'വൈകിയ ലൂട്ടിയൽ ഘട്ടം',
+          badgeOverdue: 'പരിശോധന',
+          descOverdue: 'കണക്കാക്കിയ ദിവസം കഴിഞ്ഞിരിക്കുന്നു. സമ്മർദ്ദം, യാത്ര അല്ലെങ്കിൽ അസുഖം കാരണം ആർത്തവം വൈകാം.',
+          legendMenstrual: 'ആർത്തവം',
+          legendFollicular: 'ഫോളിക്കുലാർ',
+          legendOvulation: 'ഓവുലേഷൻ',
+          legendLuteal: 'ലൂട്ടിയൽ',
+          cycleForecastCal: 'ആർത്തവ പ്രവചന കലണ്ടർ',
+          calLegendPeriod: 'പ്രവചിച്ച ആർത്തവം',
+          calLegendWindow: 'സാധ്യതാ ദിനങ്ങൾ (±)',
+          calLegendFertile: 'ഫെർട്ടൈൽ വിൻഡോ',
+          calLegendOvulation: 'ഓവുലേഷൻ',
+          calLegendToday: 'ഇന്ന്',
+          next3Cycles: 'അടുത്ത 3 ചക്ര പ്രവചനം',
+          cycleNum: 'ചക്രം {n}',
+          ovulationShort: 'ഓവുലേഷൻ',
+          howFactorsShape: 'നിങ്ങളുടെ ഘടകങ്ങളുടെ സ്വാധീനം',
+          insightUsedHistory: 'നിങ്ങളുടെ പഴയ ചരിത്രത്തിന്റെ ({days}-ദിവസത്തെ ശരാശരി) അടിസ്ഥാനത്തിലാണ് കൃത്യമായ പ്രവചനം.',
+          insightDefaultCycle: '{days}-ദിവസത്തെ ചക്രം അടിസ്ഥാനമാക്കി. 1–2 പഴയ തീയതികൾ ചേർത്താൽ കൃത്യത കൂടും.',
+          insightAgeTeen: '{age} വയസ്സിൽ 21–45 ദിവസത്തെ ചക്രവും ±{w} ദിവസത്തെ വ്യത്യാസവും സാധാരണമാണ്.',
+          insightAgePeri: '{age} വയസ്സിൽ ഹോർമോൺ മാറ്റങ്ങൾ കാരണം ആർത്തവ ദൈർഘ്യം മാറാം.',
+          insightAgeAdult: '{age} വയസ്സ് സാധാരണയായി കൃത്യമായ ആർത്തവ ചക്ര കാലയളവാണ് (21–35 ദിവസം).',
+          insightBmiUnder: 'കുറഞ്ഞ BMI ({bmi}) ചിലപ്പോൾ ഓവുലേഷൻ വൈകിപ്പിക്കാം.',
+          insightBmiHigh: 'ഉയർന്ന BMI ({bmi}) അല്പം ദൈർഘ്യമുള്ള ചക്രങ്ങളുമായി ബന്ധപ്പെട്ടിരിക്കാം.',
+          insightBmiNormal: 'BMI {bmi} സാധാരണ നിരക്കിലാണ്, ഇത് കൃത്യമായ ഓവുലേഷനെ സഹായിക്കുന്നു.',
+          insightBirthControl: 'ഹോർമോൺ ഗർഭനിരോധന മാർഗ്ഗങ്ങൾ ഉപയോഗിക്കുമ്പോൾ സ്വാഭാവിക ഓവുലേഷൻ പ്രവചനങ്ങൾ ബാധകമാകണമെന്നില്ല.',
+          insightLifestyle: 'സമ്മർദ്ദം, അസുഖം, യാത്ര അല്ലെങ്കിൽ കഠിന വ്യായാമം ഓവുലേഷൻ വൈകിപ്പിക്കാം.',
+          savedCycleHistory: 'സംരക്ഷിച്ച ആർത്തവ ചരിത്രം',
+          logCurrentPeriod: 'ഇപ്പോഴത്തെ ആർത്തവം രേഖപ്പെടുത്തുക',
+          keepPeriodLog: 'നിങ്ങളുടെ ആർത്തവ വിവരങ്ങൾ സൂക്ഷിക്കുക',
+          signInHistoryDesc: 'നിങ്ങളുടെ പ്രൊഫൈലും തീയതികളും സേവ് ചെയ്യാൻ ഇമെയിൽ വഴി സൈൻ ഇൻ ചെയ്യുക.',
+          signInWithEmail: 'ഇമെയിൽ വഴി സൈൻ ഇൻ ചെയ്യുക',
+          noPeriodsLogged: 'ഇതുവരെ വിവരങ്ങൾ രേഖപ്പെടുത്തിയിട്ടില്ല. മുകളിൽ ക്ലിക്ക് ചെയ്യുക.',
+          flowLabel: 'ദിനങ്ങൾ',
+          cycleLabel: 'ചക്രം',
+          bmiLabel: 'BMI',
+          loadBtn: 'ലോഡ്',
+          deleteBtn: 'നീക്കം ചെയ്യുക',
+          medicalNoteTitle: 'മെഡിക്കൽ കുറിപ്പ്:',
+          medicalNoteBody: 'പ്രായം, BMI, ആർത്തവ ചരിത്രം എന്നിവ അടിസ്ഥാനമാക്കിയുള്ള ക്ലിനിക്കൽ ശരാശരികളാണ് (ACOG/NHS/FIGO) ഇത്. ഇത് വിവരങ്ങൾക്കായി മാത്രമുള്ളതാണ്; വൈദ്യപരിശോധനയ്ക്കോ ഗർഭനിരോധനത്തിനോ പകരമല്ല. ചക്രം 21 ദിവസത്തിൽ കുറവോ 35–38 ദിവസത്തിൽ കൂടുതലോ ആണെങ്കിൽ ഡോക്ടറെ സമീപിക്കുക.',
+          toastReset: 'സാമ്പിൾ പ്രൊഫൈലിലേക്ക് മാറ്റി',
+          toastSignedInDemo: 'ലോക്കൽ ഡെമോ അക്കൗണ്ടിൽ പ്രവേശിച്ചു',
+          toastSignedOut: 'സൈൻ ഔട്ട് ചെയ്തു',
+          toastLoaded: 'തീയതി ലോഡ് ചെയ്തു',
+          toastRemovedCloud: 'ക്ലൗഡിൽ നിന്ന് നീക്കം ചെയ്തു',
+          toastRemovedHistory: 'ചരിത്രത്തിൽ നിന്ന് നീക്കം ചെയ്തു',
+          toastFirebaseCreated: 'അക്കൗണ്ട് സൃഷ്ടിച്ചു!',
+          toastWelcomeBack: 'സ്വാഗതം, {name}',
+          toastAccountCreated: 'അക്കൗണ്ട് സൃഷ്ടിച്ചു',
+          toastPeriodSavedCloud: 'ക്ലൗഡിൽ സേവ് ചെയ്തു!',
+          toastPeriodLogged: 'ചരിത്രത്തിൽ രേഖപ്പെടുത്തി',
+          toastSyncedFirebase: 'ക്ലൗഡുമായി സിങ്ക് ചെയ്തു ({email})',
+          toastProfileSaved: '{email}-ൽ സേവ് ചെയ്തു',
+          toastSavedLocally: 'ലോക്കലിൽ സേവ് ചെയ്തു — സിങ്ക് ചെയ്യാൻ സൈൻ ഇൻ ചെയ്യുക',
+          toastCopied: 'സംഗ്രഹം പകർത്തി',
+          toastCopyFailed: 'പകർത്താൻ കഴിഞ്ഞില്ല',
+          toastLangChanged: 'ഭാഷ മാറ്റി',
+          errConsent: 'അക്കൗണ്ട് തുടങ്ങുന്നതിന് മുമ്പ് സ്വകാര്യതാ നയം അംഗീകരിക്കുക.',
+          errInvalidCreds: 'ശരിയായ ഇമെയിലും 6 അക്ഷരങ്ങളിൽ കുറയാത്ത പാസ്‌വേഡും നൽകുക.',
+          errEmailExists: 'ഈ ഇമെയിലിൽ അക്കൗണ്ട് നിലവിലുണ്ട്. സൈൻ ഇൻ ചെയ്യുക.',
+          errWrongLogin: 'തെറ്റായ ഇമെയിൽ അല്ലെങ്കിൽ പാസ്‌വേഡ്.',
+          summaryTitle: 'LunaCycle ആർത്തവ പ്രവചന സംഗ്രഹം',
+          summaryNextPeriod: 'അടുത്ത ആർത്തവം: {date} (±{w} ദിവസം)',
+          summaryExpectedFlow: 'പ്രതീക്ഷിക്കുന്ന ദിനങ്ങൾ: {start} – {end}',
+          summaryEstOvulation: 'ഓവുലേഷൻ: {date}',
+          summaryFertileWindow: 'ഫെർട്ടൈൽ വിൻഡോ: {start} – {end}',
+          summaryDetails: 'ചക്ര ദൈർഘ്യം: {days} ദിവസം | പ്രായം: {age} | BMI: {bmi}'
+        },
+        te: {
+          pageTitle: 'LunaCycle — రుతుచక్రం మరియు తదుపరి పీరియడ్ అంచనా',
+          appBadge: 'రుతుచక్ర అంచనా సాధనం',
+          signIn: 'సైన్ ఇన్',
+          signOut: 'సైన్ అవుట్',
+          resetSample: 'రీసెట్',
+          save: 'సేవ్',
+          copySummary: 'సారాంశం కాపీ',
+          authTitle: 'మీ రుతుచక్ర చరిత్రను సేవ్ చేయండి',
+          authSubtitle: 'ప్రొఫైల్ & గత తేదీలను సేవ్ చేయడానికి ఇమెయిల్‌తో సైన్ ఇన్ చేయండి',
+          tabSignIn: 'సైన్ ఇన్',
+          tabCreateAccount: 'ఖాతా సృష్టించండి',
+          fullNameLabel: 'పూర్తి పేరు (ఐచ్ఛికం)',
+          fullNamePlaceholder: 'ఉదా., మాయ',
+          emailLabel: 'ఇమెయిల్ చిరునామా',
+          passwordLabel: 'పాస్‌వర్డ్',
+          passwordPlaceholder: 'కనీసం 6 అక్షరాలు',
+          consentTextPrefix: 'నేను',
+          privacyPolicy: 'గోప్యతా విధానం',
+          consentTextSuffix: 'మరియు నా వయస్సు, ఎత్తు, బరువు, పీరియడ్ తేదీలను సేవ్ చేయడానికి అంగీకరిస్తున్నాను.',
+          offlinePrompt: 'ఆఫ్‌లైన్‌లో పరీక్షించాలా?',
+          useLocalDemo: 'లోకల్ డెమో వాడండి',
+          privacyTitle: 'LunaCycle గోప్యతా విధానం',
+          privacySubtitle: 'మీ ఆరోగ్య సమాచారాన్ని మేము ఎలా నిర్వహిస్తాము',
+          privacySec1Title: '1. మేము సేవ్ చేసేవి',
+          privacySec1Body: 'మీ ఇమెయిల్, పేరు, వయస్సు, ఎత్తు, బరువు మరియు మీరు నమోదు చేసే పీరియడ్ తేదీలను మేము సేవ్ చేస్తాము.',
+          privacySec2Title: '2. ఎందుకు సేవ్ చేస్తాము',
+          privacySec2Body: 'మీ తదుపరి పీరియడ్ తేదీ, ఫెర్టైల్ విండో మరియు అండోత్పత్తి అంచనా కోసం మాత్రమే ఈ సమాచారం ఉపయోగించబడుతుంది.',
+          privacySec3Title: '3. భద్రత',
+          privacySec3Body: 'మీ వివరాలు Firebase లో సురక్షితంగా ఉంటాయి.',
+          privacySec4Title: '4. డేటా తొలగింపు',
+          privacySec4Body: 'సేవ్ చేసిన చరిత్రలో Delete బటన్ ద్వారా ఎప్పుడైనా తొలగించవచ్చు.',
+          gotIt: 'అర్థమైంది',
+          heroTitle: 'వ్యక్తిగత పీరియడ్ & రుతుచక్ర అంచనా',
+          heroSubtitle: 'మీ తదుపరి పీరియడ్ తేదీ మరియు ఫెర్టైల్ విండోను అంచనా వేయడానికి మీ వయస్సు, ఎత్తు, బరువు మరియు చక్ర వివరాలను నమోదు చేయండి.',
+          cloudSyncBadge: 'క్లౌడ్ సింక్ ఆన్ · వ్యక్తిగత ఖాతా',
+          bodyProfile: 'శరీర వివరాలు',
+          unitMetric: 'సెం.మీ / కి.గ్రా',
+          unitImperial: 'అడుగులు / పౌండ్లు',
+          ageLabel: 'వయస్సు (సంవత్సరాలు)',
+          ageNoteAdult: 'పెద్దల పరిధి (21–35 రోజులు)',
+          ageNoteTeen: 'కౌమార పరిధి (21–45 రోజులు)',
+          ageNotePeri: 'పెరిమెనోపాజ్ పరిధి',
+          heightCm: 'ఎత్తు (సెం.మీ)',
+          weightKg: 'బరువు (కి.గ్రా)',
+          heightFt: 'ఎత్తు (అడుగులు)',
+          heightIn: 'అంగుళాలు (in)',
+          weightLbs: 'బరువు (పౌండ్లు)',
+          calculatedBmi: 'లెక్కించిన BMI:',
+          bmiUnder: 'తక్కువ బరువు',
+          bmiNormal: 'సాధారణ పరిధి',
+          bmiOver: 'అధిక బరువు',
+          bmiObese: 'ఎక్కువ BMI (≥30)',
+          periodHistory: 'పీరియడ్ చరిత్ర',
+          strongestPredictor: 'ప్రధాన ఆధారం',
+          lastPeriodLabel: 'మీ చివరి పీరియడ్ మొదటి రోజు',
+          bleedingDuration: 'సాధారణ రక్తస్రావ రోజులు',
+          daysUnit: 'రోజులు',
+          min2Days: '2 రోజులు',
+          mid5Days: '5 రోజులు',
+          max8Days: '8 రోజులు',
+          usualCycleLength: 'సాధారణ చక్రం నిడివి',
+          short21d: '21రో (తక్కువ)',
+          avg28d: '28రో (సగటు)',
+          long45d: '45రో (ఎక్కువ)',
+          addPriorDates: 'మెరుగైన ఖచ్చితత్వం కోసం మునుపటి తేదీలను జోడించండి',
+          priorDatesHelp: '1–3 మునుపటి తేదీలను నమోదు చేయడం వల్ల మీ వ్యక్తిగత సగటును లెక్కించవచ్చు.',
+          secondRecent: '2వ ఇటీవలి ప్రారంభం',
+          thirdRecent: '3వ ఇటీవలి ప్రారంభం',
+          computedHistoryNote: 'మీ నమోదు చేసిన చక్రాలు ({lengths}) → సగటు అంచనా: {days} రోజులు.',
+          regularityTitle: 'క్రమబద్ధత & ఆరోగ్య అంశాలు',
+          howRegular: 'మీ రుతుచక్రం ఎంత క్రమంగా ఉంటుంది?',
+          regRegular: 'క్రమం',
+          regRegularSub: '±1–2 రోజులు',
+          regVariable: 'కొంత మార్పు',
+          regVariableSub: '±3–5 రోజులు',
+          regIrregular: 'అక్రమం',
+          regIrregularSub: 'PCOS / >7రో',
+          currentFactors: 'ప్రస్తుత కారణాలు ఏవైనా? (ఐచ్ఛికం)',
+          factorStress: 'అధిక ఒత్తిడి',
+          factorIllness: 'అనారోగ్యం / ప్రయాణం',
+          factorExercise: 'తీవ్ర వ్యాయామం / బరువు మార్పు',
+          factorBirthControl: 'హార్మోన్ల గర్భనిరోధకం',
+          factorPostpartum: 'ప్రసవానంతరం / పాలివ్వడం',
+          predictedNextPeriod: 'అంచనా వేసిన తదుపరి పీరియడ్',
+          inXDays: '{n} రోజుల్లో',
+          tomorrow: 'రేపు',
+          expectedToday: 'ఈరోజు అంచనా',
+          daysPastEst: '{n} రోజులు దాటింది',
+          confidenceWindow: 'అంచనా పరిధి: ±{n} రోజులు ({start} – {end})',
+          expectedFlow: 'అంచనా రోజులు',
+          estOvulation: 'అండోత్పత్తి రోజు',
+          fertileWindow: 'ఫెర్టైల్ విండో',
+          whereYouAre: 'ఈరోజు మీరు ఉన్న దశ',
+          phaseDayOf: '{phase} · రోజు {day} / {total}',
+          phaseMenstrual: 'రుతుస్రావ దశ',
+          badgeMenstrual: 'పీరియడ్ రోజులు',
+          descMenstrual: 'గర్భాశయ పొర తొలగిపోతుంది. ఐరన్ అధికంగా ఉండే ఆహారం, నీరు మరియు విశ్రాంతి ఉపశమనం ఇస్తాయి.',
+          phaseFollicular: 'ఫోలిక్యులర్ దశ',
+          badgeFollicular: 'ఈస్ట్రోజెన్ పెరుగుదల',
+          descFollicular: 'ఈస్ట్రోజెన్ క్రమంగా పెరుగుతుంది. ఈ దశలో చాలామందికి ఎక్కువ శక్తి మరియు ఉత్సాహం ఉంటుంది.',
+          phaseOvulatory: 'అండోత్పత్తి దశ',
+          badgeOvulatory: 'అధిక ఫెర్టిలిటీ',
+          descOvulatory: 'LH హార్మోన్ పెరుగుదలతో అండం విడుదల అవుతుంది. ఈ రోజుల్లో గర్భధారణ అవకాశం ఎక్కువ.',
+          phaseLuteal: 'లూటియల్ దశ',
+          badgeLuteal: 'పీరియడ్ ముందు దశ',
+          descLuteal: 'ప్రొజెస్టెరాన్ పెరిగి తగ్గుతుంది. పీరియడ్ ముందు స్వల్ప అలసట లేదా కడుపు ఉబ్బరం ఉండవచ్చు.',
+          phaseOverdue: 'ఆలస్యమైన లూటియల్ దశ',
+          badgeOverdue: 'తనిఖీ',
+          descOverdue: 'అంచనా రోజు దాటింది. ఒత్తిడి, ప్రయాణం లేదా అనారోగ్యం వల్ల పీరియడ్ ఆలస్యం కావచ్చు.',
+          legendMenstrual: 'రుతుస్రావం',
+          legendFollicular: 'ఫోలిక్యులర్',
+          legendOvulation: 'అండోత్పత్తి',
+          legendLuteal: 'లూటియల్',
+          cycleForecastCal: 'రుతుచక్ర అంచనా క్యాలెండర్',
+          calLegendPeriod: 'అంచనా పీరియడ్',
+          calLegendWindow: 'పరిధి (±రోజులు)',
+          calLegendFertile: 'ఫెర్టైల్ విండో',
+          calLegendOvulation: 'అండోత్పత్తి',
+          calLegendToday: 'ఈరోజు',
+          next3Cycles: 'తదుపరి 3 చక్రాల అంచనా',
+          cycleNum: 'చక్రం {n}',
+          ovulationShort: 'అండోత్పత్తి',
+          howFactorsShape: 'మీ అంశాల ప్రభావం',
+          insightUsedHistory: 'మీ నమోదు చేసిన చరిత్ర ({days}-రోజుల సగటు) ఆధారంగా ఖచ్చితమైన అంచనా.',
+          insightDefaultCycle: '{days}-రోజుల చక్రం ఆధారంగా. 1–2 పాత తేదీలను జోడిస్తే ఖచ్చితత్వం పెరుగుతుంది.',
+          insightAgeTeen: '{age} ఏళ్ల వయసులో 21–45 రోజుల చక్రం మరియు ±{w} రోజుల తేడా సాధారణం.',
+          insightAgePeri: '{age} ఏళ్ల వయసులో హార్మోన్ల మార్పుల వల్ల చక్రం మారవచ్చు.',
+          insightAgeAdult: '{age} ఏళ్ల వయసు సాధారణంగా స్థిరమైన చక్ర దశ (21–35 రోజులు).',
+          insightBmiUnder: 'తక్కువ BMI ({bmi}) కొన్నిసార్లు అండోత్పత్తిని ఆలస్యం చేయవచ్చు.',
+          insightBmiHigh: 'అధిక BMI ({bmi}) కొంచెం పొడవైన చక్రాలతో ముడిపడి ఉండవచ్చు.',
+          insightBmiNormal: 'BMI {bmi} సాధారణ పరిధిలో ఉంది, ఇది స్థిరమైన చక్రానికి తోడ్పడుతుంది.',
+          insightBirthControl: 'హార్మోన్ల గర్భనిరోధకం వాడుతుంటే సహజ అండోత్పత్తి అంచనాలు వర్తించకపోవచ్చు.',
+          insightLifestyle: 'ఒత్తిడి, అనారోగ్యం, ప్రయాణం లేదా తీవ్ర వ్యాయామం అండోత్పత్తిని ఆలస్యం చేయవచ్చు.',
+          savedCycleHistory: 'సేవ్ చేసిన చక్ర చరిత్ర',
+          logCurrentPeriod: 'ప్రస్తుత పీరియడ్ నమోదు చేయండి',
+          keepPeriodLog: 'మీ పీరియడ్ చరిత్రను భద్రపరచండి',
+          signInHistoryDesc: 'మీ ప్రొఫైల్ మరియు తేదీలను సేవ్ చేయడానికి ఇమెయిల్‌తో సైన్ ఇన్ చేయండి.',
+          signInWithEmail: 'ఇమెయిల్‌తో సైన్ ఇన్',
+          noPeriodsLogged: 'ఇంకా నమోదులు లేవు. మొదటి నమోదు కోసం పైన క్లిక్ చేయండి.',
+          flowLabel: 'రోజులు',
+          cycleLabel: 'చక్రం',
+          bmiLabel: 'BMI',
+          loadBtn: 'లోడ్',
+          deleteBtn: 'తొలగించు',
+          medicalNoteTitle: 'వైద్య గమనిక:',
+          medicalNoteBody: 'అంచనాలు మీ వయస్సు, BMI మరియు చక్ర చరిత్ర ఆధారంగా క్లినికల్ సగటులను (ACOG/NHS/FIGO) ఉపయోగిస్తాయి. ఇది సమాచారం కోసం మాత్రమే; వైద్య నిర్ధారణకు కాదు. చక్రం 21 రోజుల కంటే తక్కువ లేదా 35–38 రోజుల కంటే ఎక్కువ ఉంటే వైద్యుడిని సంప్రదించండి.',
+          toastReset: 'నమూనా ప్రొఫైల్‌కు రీసెట్ చేయబడింది',
+          toastSignedInDemo: 'లోకల్ డెమోలో సైన్ ఇన్ అయ్యారు',
+          toastSignedOut: 'సైన్ అవుట్ అయ్యారు',
+          toastLoaded: 'పీరియడ్ తేదీ లోడ్ చేయబడింది',
+          toastRemovedCloud: 'క్లౌడ్ నుండి తొలగించబడింది',
+          toastRemovedHistory: 'చరిత్ర నుండి తొలగించబడింది',
+          toastFirebaseCreated: 'ఖాతా సృష్టించబడింది!',
+          toastWelcomeBack: 'స్వాగతం, {name}',
+          toastAccountCreated: 'ఖాతా సృష్టించబడింది',
+          toastPeriodSavedCloud: 'క్లౌడ్‌లో సేవ్ చేయబడింది!',
+          toastPeriodLogged: 'చరిత్రలో నమోదు చేయబడింది',
+          toastSyncedFirebase: 'క్లౌడ్‌తో సింక్ చేయబడింది ({email})',
+          toastProfileSaved: '{email} కు సేవ్ చేయబడింది',
+          toastSavedLocally: 'లోకల్‌లో సేవ్ అయింది — సింక్ కోసం సైన్ ఇన్ చేయండి',
+          toastCopied: 'సారాంశం కాపీ చేయబడింది',
+          toastCopyFailed: 'ఆటోమేటిక్‌గా కాపీ చేయలేకపోయాము',
+          toastLangChanged: 'భాష మార్చబడింది',
+          errConsent: 'ఖాతా సృష్టించే ముందు గోప్యతా విధానానికి అంగీకరించండి.',
+          errInvalidCreds: 'సరైన ఇమెయిల్ మరియు కనీసం 6 అక్షరాల పాస్‌వర్డ్ నమోదు చేయండి.',
+          errEmailExists: 'ఈ ఇమెయిల్‌తో ఖాతా ఇప్పటికే ఉంది.',
+          errWrongLogin: 'తప్పు ఇమెయిల్ లేదా పాస్‌వర్డ్.',
+          summaryTitle: 'LunaCycle పీరియడ్ అంచనా సారాంశం',
+          summaryNextPeriod: 'తదుపరి పీరియడ్: {date} (±{w} రోజులు)',
+          summaryExpectedFlow: 'అంచనా రోజులు: {start} – {end}',
+          summaryEstOvulation: 'అండోత్పత్తి: {date}',
+          summaryFertileWindow: 'ఫెర్టైల్ విండో: {start} – {end}',
+          summaryDetails: 'చక్రం నిడివి: {days} రోజులు | వయస్సు: {age} | BMI: {bmi}'
+        },
+        kn: {
+          pageTitle: 'LunaCycle — ಮುಟ್ಟಿನ ಚಕ್ರ ಮತ್ತು ಮುಂದಿನ ಮುಟ್ಟಿನ ಮುನ್ಸೂಚಕ',
+          appBadge: 'ಮುಟ್ಟಿನ ಚಕ್ರ ಮುನ್ಸೂಚಕ',
+          signIn: 'ಸೈನ್ ಇನ್',
+          signOut: 'ಸೈನ್ ಔಟ್',
+          resetSample: 'ರೀಸೆಟ್',
+          save: 'ಉಳಿಸಿ',
+          copySummary: 'ಸಾರಾಂಶ ನಕಲಿಸಿ',
+          authTitle: 'ನಿಮ್ಮ ಚಕ್ರದ ಇತಿಹಾಸವನ್ನು ಉಳಿಸಿ',
+          authSubtitle: 'ಪ್ರೊಫೈಲ್ ಮತ್ತು ಹಿಂದಿನ ದಿನಾಂಕಗಳನ್ನು ಉಳಿಸಲು ಇಮೇಲ್ ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ',
+          tabSignIn: 'ಸೈನ್ ಇನ್',
+          tabCreateAccount: 'ಖಾತೆ ರಚಿಸಿ',
+          fullNameLabel: 'ಪೂರ್ಣ ಹೆಸರು (ಐಚ್ಛಿಕ)',
+          fullNamePlaceholder: 'ಉದಾ., ಮಾಯಾ',
+          emailLabel: 'ಇಮೇಲ್ ವಿಳಾಸ',
+          passwordLabel: 'ಪಾಸ್‌ವರ್ಡ್',
+          passwordPlaceholder: 'ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು',
+          consentTextPrefix: 'ನಾನು',
+          privacyPolicy: 'ಗೌಪ್ಯತಾ ನೀತಿ',
+          consentTextSuffix: 'ಮತ್ತು ಮುನ್ಸೂಚನೆ ನೀಡಲು ನನ್ನ ವಯಸ್ಸು, ಎತ್ತರ, ತೂಕ ಮತ್ತು ಮುಟ್ಟಿನ ದಿನಾಂಕಗಳನ್ನು ಉಳಿಸಲು ಒಪ್ಪುತ್ತೇನೆ.',
+          offlinePrompt: 'ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಪರೀಕ್ಷಿಸಬೇಕೆ?',
+          useLocalDemo: 'ಲೋಕಲ್ ಡೆಮೊ ಬಳಸಿ',
+          privacyTitle: 'LunaCycle ಗೌಪ್ಯತಾ ನೀತಿ',
+          privacySubtitle: 'ನಿಮ್ಮ ಆರೋಗ್ಯ ಮಾಹಿತಿಯನ್ನು ನಾವು ಹೇಗೆ ನಿರ್ವಹಿಸುತ್ತೇವೆ',
+          privacySec1Title: '1. ನಾವು ಉಳಿಸುವ ಮಾಹಿತಿ',
+          privacySec1Body: 'ನಿಮ್ಮ ಇಮೇಲ್, ಹೆಸರು, ವಯಸ್ಸು, ಎತ್ತರ, ತೂಕ ಮತ್ತು ನೀವು ನಮೂದಿಸುವ ಮುಟ್ಟಿನ ದಿನಾಂಕಗಳನ್ನು ನಾವು ಉಳಿಸುತ್ತೇವೆ.',
+          privacySec2Title: '2. ಏಕೆ ಉಳಿಸುತ್ತೇವೆ',
+          privacySec2Body: 'ಮುಂದಿನ ಮುಟ್ಟಿನ ದಿನಾಂಕ, ಫಲವತ್ತಾದ ಅವಧಿ ಮತ್ತು ಅಂಡೋತ್ಪತ್ತಿ ಅಂದಾಜಿಗಾಗಿ ಮಾತ್ರ ಈ ಮಾಹಿತಿಯನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.',
+          privacySec3Title: '3. ಭದ್ರತೆ',
+          privacySec3Body: 'ನಿಮ್ಮ ದಾಖಲೆಗಳು Firebase ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ.',
+          privacySec4Title: '4. ಡೇಟಾ ಅಳಿಸುವಿಕೆ',
+          privacySec4Body: 'ಉಳಿಸಿದ ಇತಿಹಾಸದಲ್ಲಿ Delete ಬಟನ್ ಮೂಲಕ ಯಾವಾಗ ಬೇಕಾದರೂ ಅಳಿಸಬಹುದು.',
+          gotIt: 'ತಿಳಿಯಿತು',
+          heroTitle: 'ವೈಯಕ್ತಿಕ ಮುಟ್ಟಿನ ಚಕ್ರ ಮುನ್ಸೂಚಕ',
+          heroSubtitle: 'ಮುಂದಿನ ಮುಟ್ಟಿನ ದಿನಾಂಕ ಮತ್ತು ಫಲವತ್ತಾದ ಅವಧಿಯನ್ನು ಅಂದಾಜಿಸಲು ವಯಸ್ಸು, ಎತ್ತರ, ತೂಕ ಮತ್ತು ಚಕ್ರದ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.',
+          cloudSyncBadge: 'ಕ್ಲೌಡ್ ಸಿಂಕ್ ಸಕ್ರಿಯ · ಖಾಸಗಿ ಖಾತೆ',
+          bodyProfile: 'ದೇಹ ಮತ್ತು ಪ್ರೊಫೈಲ್',
+          unitMetric: 'ಸೆಂ.ಮೀ / ಕೆ.ಜಿ',
+          unitImperial: 'ಅಡಿ-ಇಂಚು / ಪೌಂಡ್',
+          ageLabel: 'ವಯಸ್ಸು (ವರ್ಷ)',
+          ageNoteAdult: 'ವಯಸ್ಕರ ಶ್ರೇಣಿ (21–35 ದಿನ)',
+          ageNoteTeen: 'ಹದಿಹರೆಯದ ಶ್ರೇಣಿ (21–45 ದಿನ)',
+          ageNotePeri: 'ಪೆರಿಮೆನೋಪಾಸ್ ಶ್ರೇಣಿ',
+          heightCm: 'ಎತ್ತರ (ಸೆಂ.ಮೀ)',
+          weightKg: 'ತೂಕ (ಕೆ.ಜಿ)',
+          heightFt: 'ಎತ್ತರ (ಅಡಿ)',
+          heightIn: 'ಇಂಚು (in)',
+          weightLbs: 'ತೂಕ (ಪೌಂಡ್)',
+          calculatedBmi: 'ಲೆಕ್ಕಾಚಾರದ BMI:',
+          bmiUnder: 'ಕಡಿಮೆ ತೂಕ',
+          bmiNormal: 'ಸಾಮಾನ್ಯ ಶ್ರೇಣಿ',
+          bmiOver: 'ಅಧಿಕ ತೂಕ',
+          bmiObese: 'ಹೆಚ್ಚಿನ BMI (≥30)',
+          periodHistory: 'ಮುಟ್ಟಿನ ಇತಿಹಾಸ',
+          strongestPredictor: 'ಪ್ರಮುಖ ಆಧಾರ',
+          lastPeriodLabel: 'ಕೊನೆಯ ಮುಟ್ಟಿನ ಮೊದಲ ದಿನ',
+          bleedingDuration: 'ಸಾಮಾನ್ಯ ರಕ್ತಸ್ರಾವದ ಅವಧಿ',
+          daysUnit: 'ದಿನಗಳು',
+          min2Days: '2 ದಿನ',
+          mid5Days: '5 ದಿನ',
+          max8Days: '8 ದಿನ',
+          usualCycleLength: 'ಸಾಮಾನ್ಯ ಚಕ್ರದ ಉದ್ದ',
+          short21d: '21ದಿ (ಚಿಕ್ಕದು)',
+          avg28d: '28ದಿ (ಸರಾಸರಿ)',
+          long45d: '45ದಿ (ಉದ್ದ)',
+          addPriorDates: 'ಹೆಚ್ಚಿನ ನಿಖರತೆಗಾಗಿ ಹಿಂದಿನ ಮುಟ್ಟಿನ ದಿನಾಂಕಗಳನ್ನು ಸೇರಿಸಿ',
+          priorDatesHelp: '1–3 ಹಿಂದಿನ ದಿನಾಂಕಗಳನ್ನು ನಮೂದಿಸುವುದರಿಂದ ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಸರಾಸರಿಯನ್ನು ಲೆಕ್ಕ ಹಾಕಬಹುದು.',
+          secondRecent: '2ನೇ ಇತ್ತೀಚಿನ ದಿನಾಂಕ',
+          thirdRecent: '3ನೇ ಇತ್ತೀಚಿನ ದಿನಾಂಕ',
+          computedHistoryNote: 'ನಿಮ್ಮ ದಾಖಲಿಸಿದ ಚಕ್ರಗಳು ({lengths}) → ಸರಾಸರಿ ಅಂದಾಜು: {days} ದಿನಗಳು.',
+          regularityTitle: 'ನಿಯಮಿತತೆ ಮತ್ತು ಆರೋಗ್ಯ ಅಂಶಗಳು',
+          howRegular: 'ನಿಮ್ಮ ಚಕ್ರ ಎಷ್ಟು ನಿಯಮಿತವಾಗಿದೆ?',
+          regRegular: 'ನಿಯಮಿತ',
+          regRegularSub: '±1–2 ದಿನ',
+          regVariable: 'ಸ್ವಲ್ಪ ಬದಲಾವಣೆ',
+          regVariableSub: '±3–5 ದಿನ',
+          regIrregular: 'ಅನಿಯಮಿತ',
+          regIrregularSub: 'PCOS / >7ದಿ',
+          currentFactors: 'ಪ್ರಸ್ತುತ ಅಂಶಗಳು? (ಐಚ್ಛಿಕ)',
+          factorStress: 'ಹೆಚ್ಚಿನ ಒತ್ತಡ',
+          factorIllness: 'ಅನಾರೋಗ್ಯ / ಪ್ರಯಾಣ',
+          factorExercise: 'ತೀವ್ರ ವ್ಯಾಯಾಮ / ತೂಕ ಬದಲಾವಣೆ',
+          factorBirthControl: 'ಹಾರ್ಮೋನ್ ಗರ್ಭನಿರೋಧಕ',
+          factorPostpartum: 'ಹೆರಿಗೆಯ ನಂತರ / ಸ್ತನ್ಯಪಾನ',
+          predictedNextPeriod: 'ಅಂದಾಜು ಮುಂದಿನ ಮುಟ್ಟು',
+          inXDays: '{n} ದಿನಗಳಲ್ಲಿ',
+          tomorrow: 'ನಾಳೆ',
+          expectedToday: 'ಇಂದು ನಿರೀಕ್ಷಿತ',
+          daysPastEst: '{n} ದಿನ ವಿಳಂಬ',
+          confidenceWindow: 'ಅಂದಾಜು ಅವಧಿ: ±{n} ದಿನ ({start} – {end})',
+          expectedFlow: 'ನಿರೀಕ್ಷಿತ ದಿನಗಳು',
+          estOvulation: 'ಅಂಡೋತ್ಪತ್ತಿ ದಿನ',
+          fertileWindow: 'ಫಲವತ್ತಾದ ಅವಧಿ',
+          whereYouAre: 'ಇಂದಿನ ಹಂತ',
+          phaseDayOf: '{phase} · ದಿನ {day} / {total}',
+          phaseMenstrual: 'ಮುಟ್ಟಿನ ಹಂತ',
+          badgeMenstrual: 'ಮುಟ್ಟಿನ ದಿನಗಳು',
+          descMenstrual: 'ಗರ್ಭಾಶಯದ ಒಳಪದರ ಹೊರಹೋಗುತ್ತದೆ. ಕಬ್ಬಿಣಾಂಶಯುಕ್ತ ಆಹಾರ, ನೀರು ಮತ್ತು ವಿಶ್ರಾಂತಿ ಸಹಾಯಕವಾಗಿದೆ.',
+          phaseFollicular: 'ಫಾಲಿಕ್ಯುಲರ್ ಹಂತ',
+          badgeFollicular: 'ಈಸ್ಟ್ರೊಜೆನ್ ಏರಿಕೆ',
+          descFollicular: 'ಈಸ್ಟ್ರೊಜೆನ್ ಕ್ರಮೇಣ ಹೆಚ್ಚಾಗುತ್ತದೆ. ಈ ಹಂತದಲ್ಲಿ ಹೆಚ್ಚಿನ ಶಕ್ತಿ ಮತ್ತು ಉತ್ಸಾಹವಿರುತ್ತದೆ.',
+          phaseOvulatory: 'ಅಂಡೋತ್ಪತ್ತಿ ಹಂತ',
+          badgeOvulatory: 'ಗರಿಷ್ಠ ಫಲವತ್ತತೆ',
+          descOvulatory: 'ಅಂಡಾಣು ಬಿಡುಗಡೆಯಾಗುವ ಸಮಯ. ಈ ದಿನಗಳಲ್ಲಿ ಫಲವತ್ತತೆ ಹೆಚ್ಚಿರುತ್ತದೆ.',
+          phaseLuteal: 'ಲೂಟಿಯಲ್ ಹಂತ',
+          badgeLuteal: 'ಮುಟ್ಟಿನ ಪೂರ್ವ ಹಂತ',
+          descLuteal: 'ಪ್ರೊಜೆಸ್ಟರಾನ್ ಏರಿ ಇಳಿಯುತ್ತದೆ. ಮುಟ್ಟಿನ ಮೊದಲು ಸಣ್ಣ ಆಯಾಸ ಅಥವಾ ಹೊಟ್ಟೆ ಉಬ್ಬರ ಕಾಣಿಸಬಹುದು.',
+          phaseOverdue: 'ವಿಳಂಬಿತ ಲೂಟಿಯಲ್ ಹಂತ',
+          badgeOverdue: 'ಪರಿಶೀಲನೆ',
+          descOverdue: 'ಅಂದಾಜು ದಿನಾಂಕ ದಾಟಿದೆ. ಒತ್ತಡ, ಪ್ರಯಾಣ ಅಥವಾ ಅನಾರೋಗ್ಯದಿಂದ ಮುಟ್ಟು ವಿಳಂಬವಾಗಬಹುದು.',
+          legendMenstrual: 'ಮುಟ್ಟು',
+          legendFollicular: 'ಫಾಲಿಕ್ಯುಲರ್',
+          legendOvulation: 'ಅಂಡೋತ್ಪತ್ತಿ',
+          legendLuteal: 'ಲೂಟಿಯಲ್',
+          cycleForecastCal: 'ಚಕ್ರ ಮುನ್ಸೂಚನೆ ಕ್ಯಾಲೆಂಡರ್',
+          calLegendPeriod: 'ಅಂದಾಜು ಮುಟ್ಟು',
+          calLegendWindow: 'ಅವಧಿ (±ದಿನಗಳು)',
+          calLegendFertile: 'ಫಲವತ್ತಾದ ಅವಧಿ',
+          calLegendOvulation: 'ಅಂಡೋತ್ಪತ್ತಿ',
+          calLegendToday: 'ಇಂದು',
+          next3Cycles: 'ಮುಂದಿನ 3 ಚಕ್ರಗಳ ಮುನ್ಸೂಚನೆ',
+          cycleNum: 'ಚಕ್ರ {n}',
+          ovulationShort: 'ಅಂಡೋತ್ಪತ್ತಿ',
+          howFactorsShape: 'ನಿಮ್ಮ ಅಂಶಗಳ ಪ್ರಭಾವ',
+          insightUsedHistory: 'ನಿಮ್ಮ ದಾಖಲಿಸಿದ ಇತಿಹಾಸದ ({days}-ದಿನದ ಸರಾಸರಿ) ಆಧಾರದ ಮೇಲೆ ನಿಖರ ಅಂದಾಜು.',
+          insightDefaultCycle: '{days}-ದಿನದ ಚಕ್ರದ ಆಧಾರದ ಮೇಲೆ. 1–2 ಹಿಂದಿನ ದಿನಾಂಕ ಸೇರಿಸಿದರೆ ನಿಖರತೆ ಹೆಚ್ಚುತ್ತದೆ.',
+          insightAgeTeen: '{age} ವಯಸ್ಸಿನಲ್ಲಿ 21–45 ದಿನಗಳ ಚಕ್ರ ಮತ್ತು ±{w} ದಿನಗಳ ವ್ಯತ್ಯಾಸ ಸಾಮಾನ್ಯ.',
+          insightAgePeri: '{age} ವಯಸ್ಸಿನಲ್ಲಿ ಹಾರ್ಮೋನ್ ಬದಲಾವಣೆಗಳಿಂದ ಚಕ್ರ ಬದಲಾಗಬಹುದು.',
+          insightAgeAdult: '{age} ವಯಸ್ಸು ಸಾಮಾನ್ಯವಾಗಿ ಸ್ಥಿರವಾದ ಚಕ್ರ ಅವಧಿಯಾಗಿದೆ (21–35 ದಿನಗಳು).',
+          insightBmiUnder: 'ಕಡಿಮೆ BMI ({bmi}) ಕೆಲವೊಮ್ಮೆ ಅಂಡೋತ್ಪತ್ತಿಯನ್ನು ವಿಳಂಬಗೊಳಿಸಬಹುದು.',
+          insightBmiHigh: 'ಹೆಚ್ಚಿನ BMI ({bmi}) ಸ್ವಲ್ಪ ದೀರ್ಘ ಚಕ್ರಗಳಿಗೆ ಕಾರಣವಾಗಬಹುದು.',
+          insightBmiNormal: 'BMI {bmi} ಸಾಮಾನ್ಯ ಶ್ರೇಣಿಯಲ್ಲಿದ್ದು, ನಿಯಮಿತ ಚಕ್ರಕ್ಕೆ ಪೂರಕವಾಗಿದೆ.',
+          insightBirthControl: 'ಹಾರ್ಮೋನ್ ಗರ್ಭನಿರೋಧಕ ಬಳಸುತ್ತಿದ್ದರೆ ನೈಸರ್ಗಿಕ ಅಂಡೋತ್ಪತ್ತಿ ಅಂದಾಜು ಅನ್ವಯವಾಗದಿರಬಹುದು.',
+          insightLifestyle: 'ಒತ್ತಡ, ಅನಾರೋಗ್ಯ, ಪ್ರಯಾಣ ಅಥವಾ ತೀವ್ರ ವ್ಯಾಯಾಮ ಅಂಡೋತ್ಪತ್ತಿಯನ್ನು ವಿಳಂಬಗೊಳಿಸಬಹುದು.',
+          savedCycleHistory: 'ಉಳಿಸಿದ ಚಕ್ರ ಇತಿಹಾಸ',
+          logCurrentPeriod: 'ಪ್ರಸ್ತುತ ಮುಟ್ಟು ದಾಖಲಿಸಿ',
+          keepPeriodLog: 'ನಿಮ್ಮ ಮುಟ್ಟಿನ ದಾಖಲೆಯನ್ನು ಉಳಿಸಿ',
+          signInHistoryDesc: 'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮತ್ತು ದಿನಾಂಕಗಳನ್ನು ಉಳಿಸಲು ಇಮೇಲ್ ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.',
+          signInWithEmail: 'ಇಮೇಲ್ ಮೂಲಕ ಸೈನ್ ಇನ್',
+          noPeriodsLogged: 'ಇನ್ನೂ ಯಾವುದೇ ದಾಖಲೆಗಳಿಲ್ಲ. ಮೊದಲ ದಾಖಲೆಗೆ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.',
+          flowLabel: 'ಅವಧಿ',
+          cycleLabel: 'ಚಕ್ರ',
+          bmiLabel: 'BMI',
+          loadBtn: 'ಲೋಡ್',
+          deleteBtn: 'ಅಳಿಸಿ',
+          medicalNoteTitle: 'ವೈದ್ಯಕೀಯ ಸೂಚನೆ:',
+          medicalNoteBody: 'ಮುನ್ಸೂಚನೆಗಳು ವಯಸ್ಸು, BMI ಮತ್ತು ಚಕ್ರ ಇತಿಹಾಸದ ಆಧಾರದ ಮೇಲೆ ವೈದ್ಯಕೀಯ ಸರಾಸರಿಗಳನ್ನು (ACOG/NHS/FIGO) ಬಳಸುತ್ತವೆ. ಇದು ಕೇವಲ ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ; ವೈದ್ಯಕೀಯ ರೋಗನಿರ್ಣಯವಲ್ಲ. ಚಕ್ರ 21 ದಿನಕ್ಕಿಂತ ಕಡಿಮೆ ಅಥವಾ 35–38 ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚಿದ್ದರೆ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+          toastReset: 'ಮಾದರಿ ಪ್ರೊಫೈಲ್‌ಗೆ ಮರುಹೊಂದಿಸಲಾಗಿದೆ',
+          toastSignedInDemo: 'ಲೋಕಲ್ ಡೆಮೊಗೆ ಸೈನ್ ಇನ್ ಆಗಿದೆ',
+          toastSignedOut: 'ಸೈನ್ ಔಟ್ ಆಗಿದೆ',
+          toastLoaded: 'ದಿನಾಂಕ ಲೋಡ್ ಆಗಿದೆ',
+          toastRemovedCloud: 'ಕ್ಲೌಡ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ',
+          toastRemovedHistory: 'ಇತಿಹಾಸದಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ',
+          toastFirebaseCreated: 'ಖಾತೆ ರಚಿಸಲಾಗಿದೆ!',
+          toastWelcomeBack: 'ಸ್ವಾಗತ, {name}',
+          toastAccountCreated: 'ಖಾತೆ ರಚಿಸಲಾಗಿದೆ',
+          toastPeriodSavedCloud: 'ಕ್ಲೌಡ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ!',
+          toastPeriodLogged: 'ಇತಿಹಾಸದಲ್ಲಿ ದಾಖಲಿಸಲಾಗಿದೆ',
+          toastSyncedFirebase: 'ಕ್ಲೌಡ್‌ಗೆ ಸಿಂಕ್ ಆಗಿದೆ ({email})',
+          toastProfileSaved: '{email} ಗೆ ಉಳಿಸಲಾಗಿದೆ',
+          toastSavedLocally: 'ಲೋಕಲ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ — ಸಿಂಕ್ ಮಾಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ',
+          toastCopied: 'ಸಾರಾಂಶ ನಕಲಿಸಲಾಗಿದೆ',
+          toastCopyFailed: 'ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
+          toastLangChanged: 'ಭಾಷೆ ಬದಲಾಗಿದೆ',
+          errConsent: 'ಖಾತೆ ರಚಿಸುವ ಮೊದಲು ಗೌಪ್ಯತಾ ನೀತಿಯನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಿ.',
+          errInvalidCreds: 'ಸರಿಯಾದ ಇಮೇಲ್ ಮತ್ತು ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.',
+          errEmailExists: 'ಈ ಇಮೇಲ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಖಾತೆ ಇದೆ.',
+          errWrongLogin: 'ತಪ್ಪು ಇಮೇಲ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್.',
+          summaryTitle: 'LunaCycle ಮುಟ್ಟಿನ ಮುನ್ಸೂಚನೆ ಸಾರಾಂಶ',
+          summaryNextPeriod: 'ಮುಂದಿನ ಮುಟ್ಟು: {date} (±{w} ದಿನಗಳು)',
+          summaryExpectedFlow: 'ನಿರೀಕ್ಷಿತ ಅವಧಿ: {start} – {end}',
+          summaryEstOvulation: 'ಅಂಡೋತ್ಪತ್ತಿ: {date}',
+          summaryFertileWindow: 'ಫಲವತ್ತಾದ ಅವಧಿ: {start} – {end}',
+          summaryDetails: 'ಚಕ್ರದ ಉದ್ದ: {days} ದಿನಗಳು | ವಯಸ್ಸು: {age} | BMI: {bmi}'
+        },
+        bn: {
+          pageTitle: 'LunaCycle — ঋতুচক্র ও পরবর্তী পিরিয়ডের পূর্বাভাস',
+          appBadge: 'পিরিয়ড ও চক্র পূর্বাভাসক',
+          signIn: 'সাইন ইন',
+          signOut: 'সাইন আউট',
+          resetSample: 'রিসেট',
+          save: 'সেভ করুন',
+          copySummary: 'সারাংশ কপি',
+          authTitle: 'আপনার চক্রের ইতিহাস সংরক্ষণ করুন',
+          authSubtitle: 'প্রোফাইল ও পূর্ববর্তী তারিখ সংরক্ষণ করতে ইমেইল দিয়ে সাইন ইন করুন',
+          tabSignIn: 'সাইন ইন',
+          tabCreateAccount: 'অ্যাকাউন্ট খুলুন',
+          fullNameLabel: 'পুরো নাম (ঐচ্ছিক)',
+          fullNamePlaceholder: 'যেমন, মায়া',
+          emailLabel: 'ইমেইল ঠিকানা',
+          passwordLabel: 'পাসওয়ার্ড',
+          passwordPlaceholder: 'কমপক্ষে ৬ অক্ষর',
+          consentTextPrefix: 'আমি',
+          privacyPolicy: 'গোপনীয়তা নীতি',
+          consentTextSuffix: 'এবং পূর্বাভাস দেওয়ার জন্য LunaCycle-কে আমার বয়স, উচ্চতা, ওজন ও পিরিয়ডের তারিখ সংরক্ষণের অনুমতি দিচ্ছি।',
+          offlinePrompt: 'অফলাইনে পরীক্ষা করতে চান?',
+          useLocalDemo: 'লোকাল ডেমো ব্যবহার করুন',
+          privacyTitle: 'LunaCycle গোপনীয়তা নীতি',
+          privacySubtitle: 'আমরা কীভাবে আপনার স্বাস্থ্য তথ্য পরিচালনা করি',
+          privacySec1Title: '১. আমরা কী সংরক্ষণ করি',
+          privacySec1Body: 'অ্যাকাউন্ট তৈরি করলে আপনার ইমেইল, নাম, বয়স, উচ্চতা, ওজন এবং পিরিয়ডের তারিখ সংরক্ষণ করা হয়।',
+          privacySec2Title: '২. কেন সংরক্ষণ করি',
+          privacySec2Body: 'শুধুমাত্র পরবর্তী পিরিয়ড, ফার্টাইল উইন্ডো ও ওভুলেশন অনুমানের জন্য এই তথ্য ব্যবহৃত হয়। আমরা তথ্য বিক্রি করি না।',
+          privacySec3Title: '৩. নিরাপত্তা',
+          privacySec3Body: 'আপনার তথ্য Firebase-এ সুরক্ষিতভাবে সংরক্ষিত থাকে।',
+          privacySec4Title: '৪. তথ্য মুছে ফেলা',
+          privacySec4Body: 'সংরক্ষিত ইতিহাসে Delete বোতামে ক্লিক করে যেকোনো সময় তথ্য মুছে ফেলতে পারেন।',
+          gotIt: 'বুঝেছি',
+          heroTitle: 'ব্যক্তিগত পিরিয়ড ও চক্র পূর্বাভাসক',
+          heroSubtitle: 'পরবর্তী পিরিয়ডের তারিখ এবং ফার্টাইল উইন্ডো অনুমান করতে আপনার বয়স, উচ্চতা, ওজন ও সাম্প্রতিক চক্রের তথ্য দিন।',
+          cloudSyncBadge: 'ক্লাউড সিঙ্ক চালু · ব্যক্তিগত অ্যাকাউন্ট',
+          bodyProfile: 'শরীর ও প্রোফাইল',
+          unitMetric: 'সেমি / কেজি',
+          unitImperial: 'ফুট-ইঞ্চি / পাউন্ড',
+          ageLabel: 'বয়স (বছর)',
+          ageNoteAdult: 'প্রাপ্তবয়স্ক পরিসর (২১–৩৫ দিন)',
+          ageNoteTeen: 'কিশোরী পরিসর (২১–৪৫ দিন)',
+          ageNotePeri: 'পেরিমেনোপজ পরিসর',
+          heightCm: 'উচ্চতা (সেমি)',
+          weightKg: 'ওজন (কেজি)',
+          heightFt: 'উচ্চতা (ফুট)',
+          heightIn: 'ইঞ্চি (in)',
+          weightLbs: 'ওজন (পাউন্ড)',
+          calculatedBmi: 'গণনাকৃত BMI:',
+          bmiUnder: 'কম ওজন',
+          bmiNormal: 'স্বাভাবিক',
+          bmiOver: 'অতিরিক্ত ওজন',
+          bmiObese: 'উচ্চ BMI (≥30)',
+          periodHistory: 'পিরিয়ডের ইতিহাস',
+          strongestPredictor: 'প্রধান ভিত্তি',
+          lastPeriodLabel: 'শেষ পিরিয়ডের প্রথম দিন',
+          bleedingDuration: 'সাধারণ রক্তস্রাবের সময়কাল',
+          daysUnit: 'দিন',
+          min2Days: '২ দিন',
+          mid5Days: '৫ দিন',
+          max8Days: '৮ দিন',
+          usualCycleLength: 'সাধারণ চক্রের দৈর্ঘ্য',
+          short21d: '২১দি (ছোট)',
+          avg28d: '২৮দি (গড়)',
+          long45d: '৪৫দি (দীর্ঘ)',
+          addPriorDates: 'আরও নির্ভুলতার জন্য পূর্ববর্তী পিরিয়ডের তারিখ যোগ করুন',
+          priorDatesHelp: '১–৩টি পূর্ববর্তী তারিখ দিলে আপনার ব্যক্তিগত গড় হিসাব করা সম্ভব হয়।',
+          secondRecent: '২য় সাম্প্রতিক শুরু',
+          thirdRecent: '৩য় সাম্প্রতিক শুরু',
+          computedHistoryNote: 'আপনার লগ করা চক্র ({lengths}) → গড় অনুমান: {days} দিন।',
+          regularityTitle: 'নিয়মিততা ও স্বাস্থ্য উপাদান',
+          howRegular: 'আপনার চক্র কতটা নিয়মিত?',
+          regRegular: 'নিয়মিত',
+          regRegularSub: '±১–২ দিন',
+          regVariable: 'কিছুটা পরিবর্তনশীল',
+          regVariableSub: '±৩–৫ দিন',
+          regIrregular: 'অনিয়মিত',
+          regIrregularSub: 'PCOS / >৭দি',
+          currentFactors: 'বর্তমান কোনো কারণ? (ঐচ্ছিক)',
+          factorStress: 'অতিরিক্ত মানসিক চাপ',
+          factorIllness: 'অসুস্থতা / ভ্রমণ',
+          factorExercise: 'কঠোর ব্যায়াম / ওজন পরিবর্তন',
+          factorBirthControl: 'হরমোনাল জন্মনিয়ন্ত্রণ',
+          factorPostpartum: 'প্রসবোত্তর / স্তন্যপান',
+          predictedNextPeriod: 'সম্ভাব্য পরবর্তী পিরিয়ড',
+          inXDays: '{n} দিনের মধ্যে',
+          tomorrow: 'আগামীকাল',
+          expectedToday: 'আজ সম্ভাব্য',
+          daysPastEst: 'অনুমান থেকে {n} দিন বেশি',
+          confidenceWindow: 'সম্ভাব্য সময়সীমা: ±{n} দিন ({start} – {end})',
+          expectedFlow: 'সম্ভাব্য সময়কাল',
+          estOvulation: 'সম্ভাব্য ওভুলেশন',
+          fertileWindow: 'ফার্টাইল উইন্ডো',
+          whereYouAre: 'আজ আপনি কোন ধাপে আছেন',
+          phaseDayOf: '{phase} · দিন {day} / {total}',
+          phaseMenstrual: 'মেনস্ট্রুয়াল ধাপ',
+          badgeMenstrual: 'পিরিয়ডের দিন',
+          descMenstrual: 'জরায়ুর আস্তরণ ঝরে যায়। আয়রনসমৃদ্ধ খাবার, পর্যাপ্ত জল এবং হালকা বিশ্রাম আরাম দেয়।',
+          phaseFollicular: 'ফলিকুলার ধাপ',
+          badgeFollicular: 'ইস্ট্রোজেন বৃদ্ধি',
+          descFollicular: 'ইস্ট্রোজেন ধীরে ধীরে বাড়ে। এই সময়ে অনেকেই বেশি শক্তি ও সতেজতা অনুভব করেন।',
+          phaseOvulatory: 'ওভুলেশন ধাপ',
+          badgeOvulatory: 'সর্বোচ্চ উর্বরতা',
+          descOvulatory: 'ডিম্বাণু নির্গত হয়। এই দিনগুলোতে গর্ভধারণের সম্ভাবনা সবচেয়ে বেশি।',
+          phaseLuteal: 'লুটিয়াল ধাপ',
+          badgeLuteal: 'পিরিয়ড-পূর্ব ধাপ',
+          descLuteal: 'প্রোজেস্টেরন বেড়ে পরে কমে যায়। পিরিয়ডের আগে হালকা ক্লান্তি বা পেট ফাঁপা হতে পারে।',
+          phaseOverdue: 'বিলম্বিত লুটিয়াল ধাপ',
+          badgeOverdue: 'যাচাই',
+          descOverdue: 'অনুমানিত দিন পার হয়েছে। মানসিক চাপ, ভ্রমণ বা অসুস্থতায় পিরিয়ড পিছিয়ে যেতে পারে।',
+          legendMenstrual: 'মেনস্ট্রুয়াল',
+          legendFollicular: 'ফলিকুলার',
+          legendOvulation: 'ওভুলেশন',
+          legendLuteal: 'লুটিয়াল',
+          cycleForecastCal: 'চক্র পূর্বাভাস ক্যালেন্ডার',
+          calLegendPeriod: 'সম্ভাব্য পিরিয়ড',
+          calLegendWindow: 'সময়সীমা (±দিন)',
+          calLegendFertile: 'ফার্টাইল উইন্ডো',
+          calLegendOvulation: 'ওভুলেশন',
+          calLegendToday: 'আজ',
+          next3Cycles: 'পরবর্তী ৩ চক্রের পূর্বাভাস',
+          cycleNum: 'চক্র {n}',
+          ovulationShort: 'ওভুলেশন',
+          howFactorsShape: 'আপনার উপাদানগুলোর প্রভাব',
+          insightUsedHistory: 'আপনার লগ করা ইতিহাসের ({days}-দিনের গড়) ওপর ভিত্তি করে নির্ভুল অনুমান।',
+          insightDefaultCycle: '{days}-দিনের চক্রের ওপর ভিত্তি করে। ১–২টি পূর্ববর্তী তারিখ যোগ করলে আরও নির্ভুল হবে।',
+          insightAgeTeen: '{age} বছর বয়সে ২১–৪৫ দিনের চক্র এবং ±{w} দিনের পার্থক্য স্বাভাবিক।',
+          insightAgePeri: '{age} বছর বয়সে হরমোনের পরিবর্তনে চক্রের দৈর্ঘ্য বদলাতে পারে।',
+          insightAgeAdult: '{age} বছর বয়স সাধারণত সবচেয়ে স্থিতিশীল চক্র পর্যায় (২১–৩৫ দিন)।',
+          insightBmiUnder: 'কম BMI ({bmi}) কখনো কখনো ওভুলেশন বিলম্বিত করতে পারে।',
+          insightBmiHigh: 'উচ্চ BMI ({bmi}) কিছুটা দীর্ঘ বা পরিবর্তনশীল চক্রের সাথে যুক্ত হতে পারে।',
+          insightBmiNormal: 'BMI {bmi} স্বাভাবিক সীমায় আছে, যা নিয়মিত ওভুলেশনে সহায়ক।',
+          insightBirthControl: 'হরমোনাল জন্মনিয়ন্ত্রণ ব্যবহার করলে প্রাকৃতিক ওভুলেশন অনুমান প্রযোজ্য নাও হতে পারে।',
+          insightLifestyle: 'মানসিক চাপ, অসুস্থতা, ভ্রমণ বা কঠোর ব্যায়াম ওভুলেশন পিছিয়ে দিতে পারে।',
+          savedCycleHistory: 'সংরক্ষিত চক্র ইতিহাস',
+          logCurrentPeriod: 'বর্তমান পিরিয়ড লগ করুন',
+          keepPeriodLog: 'আপনার পিরিয়ড লগ সংরক্ষণ করুন',
+          signInHistoryDesc: 'আপনার প্রোফাইল ও তারিখ সংরক্ষণ করতে ইমেইল দিয়ে সাইন ইন করুন।',
+          signInWithEmail: 'ইমেইল দিয়ে সাইন ইন',
+          noPeriodsLogged: 'এখনো কোনো তথ্য নেই। প্রথম এন্ট্রি সংরক্ষণ করতে উপরে ক্লিক করুন।',
+          flowLabel: 'দিন',
+          cycleLabel: 'চক্র',
+          bmiLabel: 'BMI',
+          loadBtn: 'লোড',
+          deleteBtn: 'মুছুন',
+          medicalNoteTitle: 'চিকিৎসা নোট:',
+          medicalNoteBody: 'পূর্বাভাসগুলো আপনার বয়স, BMI ও চক্রের ইতিহাসের ওপর ভিত্তি করে ক্লিনিক্যাল গড় (ACOG/NHS/FIGO) ব্যবহার করে। এটি শুধুমাত্র তথ্যের জন্য; কোনো চিকিৎসা বা জন্মনিয়ন্ত্রণ পদ্ধতি নয়। চক্র ২১ দিনের কম বা ৩৫–৩৮ দিনের বেশি হলে চিকিৎসকের পরামর্শ নিন।',
+          toastReset: 'নমুনা প্রোফাইলে রিসেট করা হয়েছে',
+          toastSignedInDemo: 'লোকাল ডেমোতে সাইন ইন হয়েছে',
+          toastSignedOut: 'সাইন আউট হয়েছে',
+          toastLoaded: 'তারিখ লোড হয়েছে',
+          toastRemovedCloud: 'ক্লাউড থেকে মুছে ফেলা হয়েছে',
+          toastRemovedHistory: 'ইতিহাস থেকে মুছে ফেলা হয়েছে',
+          toastFirebaseCreated: 'অ্যাকাউন্ট তৈরি হয়েছে!',
+          toastWelcomeBack: 'স্বাগতম, {name}',
+          toastAccountCreated: 'অ্যাকাউন্ট তৈরি হয়েছে',
+          toastPeriodSavedCloud: 'ক্লাউডে সংরক্ষিত হয়েছে!',
+          toastPeriodLogged: 'ইতিহাসে লগ হয়েছে',
+          toastSyncedFirebase: 'ক্লাউডে সিঙ্ক হয়েছে ({email})',
+          toastProfileSaved: '{email}-এ সংরক্ষিত হয়েছে',
+          toastSavedLocally: 'লোকালভাবে সংরক্ষিত — সিঙ্ক করতে সাইন ইন করুন',
+          toastCopied: 'সারাংশ কপি হয়েছে',
+          toastCopyFailed: 'স্বয়ংক্রিয়ভাবে কপি করা যায়নি',
+          toastLangChanged: 'ভাষা পরিবর্তিত হয়েছে',
+          errConsent: 'অ্যাকাউন্ট তৈরির আগে অনুগ্রহ করে গোপনীয়তা নীতিতে সম্মত হন।',
+          errInvalidCreds: 'সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।',
+          errEmailExists: 'এই ইমেইলে ইতিমধ্যে অ্যাকাউন্ট আছে।',
+          errWrongLogin: 'ভুল ইমেইল বা পাসওয়ার্ড।',
+          summaryTitle: 'LunaCycle পিরিয়ড পূর্বাভাস সারাংশ',
+          summaryNextPeriod: 'পরবর্তী পিরিয়ড: {date} (±{w} দিন)',
+          summaryExpectedFlow: 'সম্ভাব্য সময়কাল: {start} – {end}',
+          summaryEstOvulation: 'ওভুলেশন: {date}',
+          summaryFertileWindow: 'ফার্টাইল উইন্ডো: {start} – {end}',
+          summaryDetails: 'চক্রের দৈর্ঘ্য: {days} দিন | বয়স: {age} | BMI: {bmi}'
+        },
+        mr: {
+          pageTitle: 'LunaCycle — मासिक पाळी चक्र आणि पुढील पाळीचा अंदाज',
+          appBadge: 'मासिक पाळी चक्र अंदाजक',
+          signIn: 'साइन इन',
+          signOut: 'साइन आउट',
+          resetSample: 'रीसेट',
+          save: 'जतन करा',
+          copySummary: 'सारांश कॉपी',
+          authTitle: 'तुमचा पाळीचा इतिहास जतन करा',
+          authSubtitle: 'प्रोफाइल आणि मागील तारखा जतन करण्यासाठी ईमेलने साइन इन करा',
+          tabSignIn: 'साइन इन',
+          tabCreateAccount: 'खाते तयार करा',
+          fullNameLabel: 'पूर्ण नाव (ऐच्छिक)',
+          fullNamePlaceholder: 'उदा., माया पाटील',
+          emailLabel: 'ईमेल पत्ता',
+          passwordLabel: 'पासवर्ड',
+          passwordPlaceholder: 'किमान 6 अक्षरे',
+          consentTextPrefix: 'मी',
+          privacyPolicy: 'गोपनीयता धोरण',
+          consentTextSuffix: 'आणि अंदाज देण्यासाठी LunaCycle ला माझे वय, उंची, वजन आणि पाळीच्या तारखा जतन करण्यास संमती देतो.',
+          offlinePrompt: 'ऑफलाइन तपासायचे आहे का?',
+          useLocalDemo: 'लोकल डेमो वापरा',
+          privacyTitle: 'LunaCycle गोपनीयता धोरण',
+          privacySubtitle: 'आम्ही तुमची आरोग्य माहिती कशी हाताळतो',
+          privacySec1Title: '1. आम्ही काय जतन करतो',
+          privacySec1Body: 'तुम्ही खाते तयार केल्यावर तुमचा ईमेल, नाव, वय, उंची, वजन आणि नोंदवलेल्या पाळीच्या तारखा जतन केल्या जातात.',
+          privacySec2Title: '2. आम्ही ते का जतन करतो',
+          privacySec2Body: 'पुढील पाळीची तारीख, फर्टाइल विंडो आणि ओव्हुलेशन अंदाज मोजण्यासाठीच या माहितीचा वापर केला जातो.',
+          privacySec3Title: '3. सुरक्षा',
+          privacySec3Body: 'तुमची माहिती Firebase मध्ये सुरक्षितपणे साठवली जाते.',
+          privacySec4Title: '4. डेटा कसा हटवायचा',
+          privacySec4Body: 'जतन केलेल्या इतिहासातील Delete बटणाने तुम्ही कधीही नोंदी हटवू शकता.',
+          gotIt: 'समजले',
+          heroTitle: 'वैयक्तिक मासिक पाळी व चक्र अंदाजक',
+          heroSubtitle: 'पुढील पाळीची तारीख आणि फर्टाइल विंडोचा अंदाज घेण्यासाठी तुमचे वय, उंची, वजन आणि चक्राचे तपशील भरा.',
+          cloudSyncBadge: 'क्लाउड सिंक सुरू · वैयक्तिक खाते',
+          bodyProfile: 'शरीर व प्रोफाइल',
+          unitMetric: 'सेमी / किलो',
+          unitImperial: 'फूट-इंच / पाउंड',
+          ageLabel: 'वय (वर्षे)',
+          ageNoteAdult: 'प्रौढ श्रेणी (21–35 दिवस)',
+          ageNoteTeen: 'किशोर श्रेणी (21–45 दिवस)',
+          ageNotePeri: 'पेरिमेनोपॉझ श्रेणी',
+          heightCm: 'उंची (सेमी)',
+          weightKg: 'वजन (किलो)',
+          heightFt: 'उंची (फूट)',
+          heightIn: 'इंच (in)',
+          weightLbs: 'वजन (पाउंड)',
+          calculatedBmi: 'गणना केलेला BMI:',
+          bmiUnder: 'कमी वजन',
+          bmiNormal: 'सामान्य श्रेणी',
+          bmiOver: 'जास्त वजन',
+          bmiObese: 'उच्च BMI (≥30)',
+          periodHistory: 'पाळीचा इतिहास',
+          strongestPredictor: 'मुख्य आधार',
+          lastPeriodLabel: 'शेवटच्या पाळीचा पहिला दिवस',
+          bleedingDuration: 'सामान्य रक्तस्राव कालावधी',
+          daysUnit: 'दिवस',
+          min2Days: '2 दिवस',
+          mid5Days: '5 दिवस',
+          max8Days: '8 दिवस',
+          usualCycleLength: 'सामान्य चक्राची लांबी',
+          short21d: '21दि (लहान)',
+          avg28d: '28दि (सरासरी)',
+          long45d: '45दि (मोठे)',
+          addPriorDates: 'अधिक अचूकतेसाठी मागील पाळीच्या तारखा जोडा',
+          priorDatesHelp: '1–3 मागील तारखा दिल्यास तुमची वैयक्तिक सरासरी काढता येते.',
+          secondRecent: '2री अलीकडील सुरुवात',
+          thirdRecent: '3री अलीकडील सुरुवात',
+          computedHistoryNote: 'तुमच्या नोंदी ({lengths}) → सरासरी अंदाज: {days} दिवस.',
+          regularityTitle: 'नियमितता आणि आरोग्य घटक',
+          howRegular: 'तुमचे चक्र किती नियमित आहे?',
+          regRegular: 'नियमित',
+          regRegularSub: '±1–2 दिवस',
+          regVariable: 'थोडे बदलते',
+          regVariableSub: '±3–5 दिवस',
+          regIrregular: 'अनियमित',
+          regIrregularSub: 'PCOS / >7दि',
+          currentFactors: 'सध्याचे घटक? (ऐच्छिक)',
+          factorStress: 'जास्त ताण',
+          factorIllness: 'आजारपण / प्रवास',
+          factorExercise: 'तीव्र व्यायाम / वजन बदल',
+          factorBirthControl: 'हार्मोनल गर्भनिरोधक',
+          factorPostpartum: 'प्रसूतीनंतर / स्तनपान',
+          predictedNextPeriod: 'अंदाजित पुढील पाळी',
+          inXDays: '{n} दिवसांत',
+          tomorrow: 'उद्या',
+          expectedToday: 'आज अपेक्षित',
+          daysPastEst: 'अंदाजापेक्षा {n} दिवस जास्त',
+          confidenceWindow: 'अंदाजित कालावधी: ±{n} दिवस ({start} – {end})',
+          expectedFlow: 'अपेक्षित दिवस',
+          estOvulation: 'अंदाजित ओव्हुलेशन',
+          fertileWindow: 'फर्टाइल विंडो',
+          whereYouAre: 'आजचा टप्पा',
+          phaseDayOf: '{phase} · दिवस {day} / {total}',
+          phaseMenstrual: 'मासिक पाळी टप्पा',
+          badgeMenstrual: 'पाळीचे दिवस',
+          descMenstrual: 'गर्भाशयाचे अस्तर गळते. लोहयुक्त आहार, पाणी आणि विश्रांती उपयुक्त ठरते.',
+          phaseFollicular: 'फॉलिक्युलर टप्पा',
+          badgeFollicular: 'वाढते इस्ट्रोजेन',
+          descFollicular: 'इस्ट्रोजेन हळूहळू वाढते. या टप्प्यात अनेकदा जास्त ऊर्जा आणि उत्साह जाणवतो.',
+          phaseOvulatory: 'ओव्हुलेशन टप्पा',
+          badgeOvulatory: 'उच्च प्रजननक्षमता',
+          descOvulatory: 'अंडबीज बाहेर पडते. या दिवसांत गर्भधारणेची शक्यता सर्वाधिक असते.',
+          phaseLuteal: 'ल्युटियल टप्पा',
+          badgeLuteal: 'पाळीपूर्वीचा टप्पा',
+          descLuteal: 'प्रोजेस्टेरॉन वाढून कमी होते. पाळीपूर्वी थोडा थकवा किंवा पोट फुगणे जाणवू शकते.',
+          phaseOverdue: 'विलंबित ल्युटियल टप्पा',
+          badgeOverdue: 'तपासणी',
+          descOverdue: 'अंदाजित दिवस उलटला आहे. ताण, प्रवास किंवा आजारपणामुळे पाळी लांबू शकते.',
+          legendMenstrual: 'मासिक पाळी',
+          legendFollicular: 'फॉलिक्युलर',
+          legendOvulation: 'ओव्हुलेशन',
+          legendLuteal: 'ल्युटियल',
+          cycleForecastCal: 'चक्र अंदाज कॅलेंडर',
+          calLegendPeriod: 'अंदाजित पाळी',
+          calLegendWindow: 'कालावधी (±दिवस)',
+          calLegendFertile: 'फर्टाइल विंडो',
+          calLegendOvulation: 'ओव्हुलेशन',
+          calLegendToday: 'आज',
+          next3Cycles: 'पुढील 3 चक्रांचा अंदाज',
+          cycleNum: 'चक्र {n}',
+          ovulationShort: 'ओव्हुलेशन',
+          howFactorsShape: 'तुमच्या घटकांचा प्रभाव',
+          insightUsedHistory: 'तुमच्या नोंदवलेल्या इतिहासावर ({days}-दिवसांची सरासरी) अचूक अंदाज आधारित आहे.',
+          insightDefaultCycle: '{days}-दिवसांच्या चक्रावर आधारित. 1–2 मागील तारखा जोडल्यास अचूकता वाढते.',
+          insightAgeTeen: '{age} वयात 21–45 दिवसांचे चक्र आणि ±{w} दिवसांचा फरक सामान्य आहे.',
+          insightAgePeri: '{age} वयात हार्मोनल बदलांमुळे चक्राची लांबी बदलू शकते.',
+          insightAgeAdult: '{age} वय सामान्यतः सर्वात स्थिर चक्र टप्प्यात येते (21–35 दिवस).',
+          insightBmiUnder: 'कमी BMI ({bmi}) मुळे कधीकधी ओव्हुलेशनला उशीर होऊ शकतो.',
+          insightBmiHigh: 'जास्त BMI ({bmi}) थोड्या लांब चक्रांशी संबंधित असू शकतो.',
+          insightBmiNormal: 'BMI {bmi} सामान्य श्रेणीत आहे, ज्यामुळे नियमित चक्र राहते.',
+          insightBirthControl: 'हार्मोनल गर्भनिरोधक वापरत असल्यास नैसर्गिक ओव्हुलेशन अंदाज लागू होणार नाहीत.',
+          insightLifestyle: 'जास्त ताण, आजारपण, प्रवास किंवा तीव्र व्यायामामुळे ओव्हुलेशन लांबू शकते.',
+          savedCycleHistory: 'जतन केलेला चक्र इतिहास',
+          logCurrentPeriod: 'सध्याची पाळी नोंदवा',
+          keepPeriodLog: 'तुमची पाळी नोंद जतन ठेवा',
+          signInHistoryDesc: 'प्रोफाइल आणि तारखा जतन करण्यासाठी ईमेलने साइन इन करा.',
+          signInWithEmail: 'ईमेलने साइन इन करा',
+          noPeriodsLogged: 'अजून नोंदी नाहीत. पहिली नोंद करण्यासाठी वर क्लिक करा.',
+          flowLabel: 'दिवस',
+          cycleLabel: 'चक्र',
+          bmiLabel: 'BMI',
+          loadBtn: 'लोड',
+          deleteBtn: 'हटवा',
+          medicalNoteTitle: 'वैद्यकीय सूचना:',
+          medicalNoteBody: 'अंदाज वय, BMI आणि चक्र इतिहासानुसार क्लिनिकल सरासरी (ACOG/NHS/FIGO) वापरतात. ही केवळ माहितीसाठी आहे; वैद्यकीय निदान नाही. चक्र 21 दिवसांपेक्षा कमी किंवा 35–38 दिवसांपेक्षा जास्त असल्यास डॉक्टरांचा सल्ला घ्या.',
+          toastReset: 'नमुना प्रोफाइलवर रीसेट केले',
+          toastSignedInDemo: 'लोकल डेमोमध्ये साइन इन केले',
+          toastSignedOut: 'साइन आउट झाले',
+          toastLoaded: 'तारीख लोड केली',
+          toastRemovedCloud: 'क्लाउडवरून हटवले',
+          toastRemovedHistory: 'इतिहासातून हटवले',
+          toastFirebaseCreated: 'खाते तयार झाले!',
+          toastWelcomeBack: 'पुन्हा स्वागत आहे, {name}',
+          toastAccountCreated: 'खाते तयार झाले',
+          toastPeriodSavedCloud: 'क्लाउडवर जतन केले!',
+          toastPeriodLogged: 'इतिहासात नोंदवले',
+          toastSyncedFirebase: 'क्लाउडशी सिंक केले ({email})',
+          toastProfileSaved: '{email} वर जतन केले',
+          toastSavedLocally: 'लोकलमध्ये जतन — सिंकसाठी साइन इन करा',
+          toastCopied: 'सारांश कॉपी केला',
+          toastCopyFailed: 'स्वयंचलित कॉपी होऊ शकले नाही',
+          toastLangChanged: 'भाषा बदलली',
+          errConsent: 'खाते तयार करण्यापूर्वी कृपया गोपनीयता धोरण मान्य करा.',
+          errInvalidCreds: 'वैध ईमेल आणि किमान 6 अक्षरांचा पासवर्ड टाका.',
+          errEmailExists: 'या ईमेलवर आधीच खाते आहे.',
+          errWrongLogin: 'चुकीचा ईमेल किंवा पासवर्ड.',
+          summaryTitle: 'LunaCycle पाळी अंदाज सारांश',
+          summaryNextPeriod: 'पुढील पाळी: {date} (±{w} दिवस)',
+          summaryExpectedFlow: 'अपेक्षित दिवस: {start} – {end}',
+          summaryEstOvulation: 'ओव्हुलेशन: {date}',
+          summaryFertileWindow: 'फर्टाइल विंडो: {start} – {end}',
+          summaryDetails: 'चक्र लांबी: {days} दिवस | वय: {age} | BMI: {bmi}'
+        },
+        gu: {
+          pageTitle: 'LunaCycle — માસિક ચક્ર અને આગામી પીરિયડની આગાહી',
+          appBadge: 'માસિક ચક્ર આગાહીકાર',
+          signIn: 'સાઇન ઇન',
+          signOut: 'સાઇન આઉટ',
+          resetSample: 'રીસેટ',
+          save: 'સાચવો',
+          copySummary: 'સારાંશ કૉપિ',
+          authTitle: 'તમારો ચક્ર ઇતિહાસ સાચવો',
+          authSubtitle: 'પ્રોફાઇલ અને જૂની તારીખો સાચવવા ઇમેઇલથી સાઇન ઇન કરો',
+          tabSignIn: 'સાઇન ઇન',
+          tabCreateAccount: 'ખાતું બનાવો',
+          fullNameLabel: 'પૂરું નામ (વૈકલ્પિક)',
+          fullNamePlaceholder: 'દા.ત., માયા પટેલ',
+          emailLabel: 'ઇમેઇલ સરનામું',
+          passwordLabel: 'પાસવર્ડ',
+          passwordPlaceholder: 'ઓછામાં ઓછા 6 અક્ષરો',
+          consentTextPrefix: 'હું',
+          privacyPolicy: 'ગોપનીયતા નીતિ',
+          consentTextSuffix: 'અને આગાહી માટે મારી ઉંમર, ઊંચાઈ, વજન અને પીરિયડની તારીખો સાચવવા સંમત છું.',
+          offlinePrompt: 'ઓફલાઇન ચકાસવું છે?',
+          useLocalDemo: 'લોકલ ડેમો વાપરો',
+          privacyTitle: 'LunaCycle ગોપનીયતા નીતિ',
+          privacySubtitle: 'અમે તમારી આરોગ્ય માહિતી કેવી રીતે સાચવીએ છીએ',
+          privacySec1Title: '1. અમે શું સાચવીએ છીએ',
+          privacySec1Body: 'તમારું ઇમેઇલ, નામ, ઉંમર, ઊંચાઈ, વજન અને નોંધેલી પીરિયડ તારીખો સાચવવામાં આવે છે.',
+          privacySec2Title: '2. શા માટે સાચવીએ છીએ',
+          privacySec2Body: 'ફક્ત આગામી પીરિયડ, ફર્ટાઇલ વિન્ડો અને ઓવ્યુલેશનની ગણતરી માટે જ માહિતી વપરાય છે.',
+          privacySec3Title: '3. સુરક્ષા',
+          privacySec3Body: 'તમારો ડેટા Firebase માં સુરક્ષિત રીતે સંગ્રહિત છે.',
+          privacySec4Title: '4. ડેટા કેવી રીતે કાઢવો',
+          privacySec4Body: 'સાચવેલા ઇતિહાસમાં Delete બટન દ્વારા ગમે ત્યારે કાઢી શકો છો.',
+          gotIt: 'સમજાઈ ગયું',
+          heroTitle: 'વ્યક્તિગત પીરિયડ અને ચક્ર આગાહીકાર',
+          heroSubtitle: 'આગામી પીરિયડની તારીખ અને ફર્ટાઇલ વિન્ડો જાણવા તમારી ઉંમર, ઊંચાઈ, વજન અને ચક્રની વિગતો દાખલ કરો.',
+          cloudSyncBadge: 'ક્લાઉડ સિંક ચાલુ · ખાનગી ખાતું',
+          bodyProfile: 'શરીર અને પ્રોફાઇલ',
+          unitMetric: 'સેમી / કિગ્રા',
+          unitImperial: 'ફૂટ-ઇંચ / પાઉન્ડ',
+          ageLabel: 'ઉંમર (વર્ષ)',
+          ageNoteAdult: 'પુખ્ત શ્રેણી (21–35 દિવસ)',
+          ageNoteTeen: 'કિશોર શ્રેણી (21–45 દિવસ)',
+          ageNotePeri: 'પેરિમેનોપોઝ શ્રેણી',
+          heightCm: 'ઊંચાઈ (સેમી)',
+          weightKg: 'વજન (કિગ્રા)',
+          heightFt: 'ઊંચાઈ (ફૂટ)',
+          heightIn: 'ઇંચ (in)',
+          weightLbs: 'વજન (પાઉન્ડ)',
+          calculatedBmi: 'ગણેલો BMI:',
+          bmiUnder: 'ઓછું વજન',
+          bmiNormal: 'સામાન્ય શ્રેણી',
+          bmiOver: 'વધુ વજન',
+          bmiObese: 'ઊંચો BMI (≥30)',
+          periodHistory: 'પીરિયડ ઇતિહાસ',
+          strongestPredictor: 'મુખ્ય આધાર',
+          lastPeriodLabel: 'છેલ્લા પીરિયડનો પહેલો દિવસ',
+          bleedingDuration: 'સામાન્ય રક્તસ્રાવ સમય',
+          daysUnit: 'દિવસ',
+          min2Days: '2 દિવસ',
+          mid5Days: '5 દિવસ',
+          max8Days: '8 દિવસ',
+          usualCycleLength: 'સામાન્ય ચક્રની લંબાઈ',
+          short21d: '21દિ (ટૂંકું)',
+          avg28d: '28દિ (સરેરાશ)',
+          long45d: '45દિ (લાંબુ)',
+          addPriorDates: 'વધુ ચોકસાઈ માટે અગાઉની તારીખો ઉમેરો',
+          priorDatesHelp: '1–3 અગાઉની તારીખો આપવાથી તમારી વ્યક્તિગત સરેરાશ ગણી શકાય છે.',
+          secondRecent: '2જી તાજેતરની શરૂઆત',
+          thirdRecent: '3જી તાજેતરની શરૂઆત',
+          computedHistoryNote: 'તમારા ચક્રો ({lengths}) → સરેરાશ અંદાજ: {days} દિવસ.',
+          regularityTitle: 'નિયમિતતા અને આરોગ્ય પરિબળો',
+          howRegular: 'તમારું ચક્ર કેટલું નિયમિત છે?',
+          regRegular: 'નિયમિત',
+          regRegularSub: '±1–2 દિવસ',
+          regVariable: 'થોડું બદલાય',
+          regVariableSub: '±3–5 દિવસ',
+          regIrregular: 'અનિયમિત',
+          regIrregularSub: 'PCOS / >7દિ',
+          currentFactors: 'વર્તમાન પરિબળો? (વૈકલ્પિક)',
+          factorStress: 'વધુ તણાવ',
+          factorIllness: 'માંદગી / મુસાફરી',
+          factorExercise: 'ભારે કસરત / વજન ફેરફાર',
+          factorBirthControl: 'હોર્મોનલ ગર્ભનિરોધક',
+          factorPostpartum: 'પ્રસૂતિ પછી / સ્તનપાન',
+          predictedNextPeriod: 'અંદાજિત આગામી પીરિયડ',
+          inXDays: '{n} દિવસમાં',
+          tomorrow: 'આવતીકાલે',
+          expectedToday: 'આજે અપેક્ષિત',
+          daysPastEst: 'અંદાજથી {n} દિવસ વધુ',
+          confidenceWindow: 'અંદાજિત ગાળો: ±{n} દિવસ ({start} – {end})',
+          expectedFlow: 'અપેક્ષિત દિવસો',
+          estOvulation: 'ઓવ્યુલેશન દિવસ',
+          fertileWindow: 'ફર્ટાઇલ વિન્ડો',
+          whereYouAre: 'આજનો તબક્કો',
+          phaseDayOf: '{phase} · દિવસ {day} / {total}',
+          phaseMenstrual: 'માસિક ધર્મ તબક્કો',
+          badgeMenstrual: 'પીરિયડના દિવસો',
+          descMenstrual: 'ગર્ભાશયનું અસ્તર દૂર થાય છે. આયર્નયુક્ત ખોરાક, પાણી અને આરામ મદદરૂપ થાય છે.',
+          phaseFollicular: 'ફોલિક્યુલર તબક્કો',
+          badgeFollicular: 'વધતું ઇસ્ટ્રોજન',
+          descFollicular: 'ઇસ્ટ્રોજન ધીમે ધીમે વધે છે. આ તબક્કામાં વધુ ઊર્જા અને ઉત્સાહ અનુભવાય છે.',
+          phaseOvulatory: 'ઓવ્યુલેશન તબક્કો',
+          badgeOvulatory: 'ઉચ્ચ ફળદ્રુપતા',
+          descOvulatory: 'અંડકોષ મુક્ત થાય છે. આ દિવસોમાં ગર્ભધારણની શક્યતા સૌથી વધુ હોય છે.',
+          phaseLuteal: 'લ્યુટિયલ તબક્કો',
+          badgeLuteal: 'પીરિયડ પહેલાંનો તબક્કો',
+          descLuteal: 'પ્રોજેસ્ટેરોન વધીને ઘટે છે. પીરિયડ પહેલાં થાક કે પેટ ભારે લાગવું સામાન્ય છે.',
+          phaseOverdue: 'વિલંબિત લ્યુટિયલ તબક્કો',
+          badgeOverdue: 'તપાસ',
+          descOverdue: 'અંદાજિત દિવસ વીતી ગયો છે. તણાવ, મુસાફરી કે માંદગીથી પીરિયડ મોડો આવી શકે છે.',
+          legendMenstrual: 'માસિક',
+          legendFollicular: 'ફોલિક્યુલર',
+          legendOvulation: 'ઓવ્યુલેશન',
+          legendLuteal: 'લ્યુટિયલ',
+          cycleForecastCal: 'ચક્ર પૂર્વાનુમાન કેલેન્ડર',
+          calLegendPeriod: 'અંદાજિત પીરિયડ',
+          calLegendWindow: 'ગાળો (±દિવસ)',
+          calLegendFertile: 'ફર્ટાઇલ વિન્ડો',
+          calLegendOvulation: 'ઓવ્યુલેશન',
+          calLegendToday: 'આજે',
+          next3Cycles: 'આગામી 3 ચક્રની આગાહી',
+          cycleNum: 'ચક્ર {n}',
+          ovulationShort: 'ઓવ્યુલેશન',
+          howFactorsShape: 'તમારા પરિબળોની અસર',
+          insightUsedHistory: 'તમારા નોંધાયેલા ઇતિહાસ ({days}-દિવસની સરેરાશ) પર આધારિત ચોક્કસ અંદાજ.',
+          insightDefaultCycle: '{days}-દિવસના ચક્ર પર આધારિત. 1–2 જૂની તારીખો ઉમેરવાથી ચોકસાઈ વધે છે.',
+          insightAgeTeen: '{age} વર્ષની ઉંમરે 21–45 દિવસનું ચક્ર અને ±{w} દિવસનો ફેરફાર સામાન્ય છે.',
+          insightAgePeri: '{age} વર્ષની ઉંમરે હોર્મોનલ ફેરફારથી ચક્ર બદલાઈ શકે છે.',
+          insightAgeAdult: '{age} વર્ષની ઉંમર સામાન્ય રીતે સ્થિર ચક્ર તબક્કામાં આવે છે (21–35 દિવસ).',
+          insightBmiUnder: 'ઓછો BMI ({bmi}) ક્યારેક ઓવ્યુલેશનમાં વિલંબ કરી શકે છે.',
+          insightBmiHigh: 'ઊંચો BMI ({bmi}) થોડા લાંબા ચક્રો સાથે સંકળાયેલો હોઈ શકે છે.',
+          insightBmiNormal: 'BMI {bmi} સામાન્ય શ્રેણીમાં છે, જે નિયમિત ચક્રને ટેકો આપે છે.',
+          insightBirthControl: 'હોર્મોનલ ગર્ભનિરોધક વાપરતા હોવ તો કુદરતી ઓવ્યુલેશન અંદાજ લાગુ ન પણ પડે.',
+          insightLifestyle: 'તણાવ, માંદગી, મુસાફરી કે ભારે કસરત ઓવ્યુલેશનને મોડું કરી શકે છે.',
+          savedCycleHistory: 'સાચવેલો ચક્ર ઇતિહાસ',
+          logCurrentPeriod: 'વર્તમાન પીરિયડ નોંધો',
+          keepPeriodLog: 'તમારો પીરિયડ લોગ સાચવો',
+          signInHistoryDesc: 'પ્રોફાઇલ અને તારીખો સાચવવા ઇમેઇલથી સાઇન ઇન કરો.',
+          signInWithEmail: 'ઇમેઇલથી સાઇન ઇન',
+          noPeriodsLogged: 'હજી કોઈ નોંધ નથી. પહેલી નોંધ માટે ઉપર ક્લિક કરો.',
+          flowLabel: 'દિવસ',
+          cycleLabel: 'ચક્ર',
+          bmiLabel: 'BMI',
+          loadBtn: 'લોડ',
+          deleteBtn: 'કાઢો',
+          medicalNoteTitle: 'તબીબી નોંધ:',
+          medicalNoteBody: 'આગાહીઓ ઉંમર, BMI અને ચક્ર ઇતિહાસ મુજબ ક્લિનિકલ સરેરાશ (ACOG/NHS/FIGO) વાપરે છે. આ માત્ર માહિતી માટે છે; તબીબી નિદાન નથી. ચક્ર 21 દિવસથી ઓછું કે 35–38 દિવસથી વધુ હોય તો ડૉક્ટરની સલાહ લો.',
+          toastReset: 'નમૂના પ્રોફાઇલ પર રીસેટ કર્યું',
+          toastSignedInDemo: 'લોકલ ડેમોમાં સાઇન ઇન થયું',
+          toastSignedOut: 'સાઇન આઉટ થયું',
+          toastLoaded: 'તારીખ લોડ થઈ',
+          toastRemovedCloud: 'ક્લાઉડમાંથી દૂર કર્યું',
+          toastRemovedHistory: 'ઇતિહાસમાંથી દૂર કર્યું',
+          toastFirebaseCreated: 'ખાતું બની ગયું!',
+          toastWelcomeBack: 'સ્વાગત છે, {name}',
+          toastAccountCreated: 'ખાતું બની ગયું',
+          toastPeriodSavedCloud: 'ક્લાઉડમાં સાચવ્યું!',
+          toastPeriodLogged: 'ઇતિહાસમાં નોંધાયું',
+          toastSyncedFirebase: 'ક્લાઉડ સાથે સિંક થયું ({email})',
+          toastProfileSaved: '{email} પર સાચવ્યું',
+          toastSavedLocally: 'લોકલમાં સાચવ્યું — સિંક માટે સાઇન ઇન કરો',
+          toastCopied: 'સારાંશ કૉપિ થયો',
+          toastCopyFailed: 'આપમેળે કૉપિ થઈ શક્યું નહીં',
+          toastLangChanged: 'ભાષા બદલાઈ',
+          errConsent: 'ખાતું બનાવતા પહેલાં કૃપા કરીને ગોપનીયતા નીતિ સ્વીકારો.',
+          errInvalidCreds: 'માન્ય ઇમેઇલ અને ઓછામાં ઓછા 6 અક્ષરોનો પાસવર્ડ દાખલ કરો.',
+          errEmailExists: 'આ ઇમેઇલ સાથે પહેલેથી જ ખાતું છે.',
+          errWrongLogin: 'ખોટો ઇમેઇલ અથવા પાસવર્ડ.',
+          summaryTitle: 'LunaCycle પીરિયડ આગાહી સારાંશ',
+          summaryNextPeriod: 'આગામી પીરિયડ: {date} (±{w} દિવસ)',
+          summaryExpectedFlow: 'અપેક્ષિત દિવસો: {start} – {end}',
+          summaryEstOvulation: 'ઓવ્યુલેશન: {date}',
+          summaryFertileWindow: 'ફર્ટાઇલ વિન્ડો: {start} – {end}',
+          summaryDetails: 'ચક્ર લંબાઈ: {days} દિવસ | ઉંમર: {age} | BMI: {bmi}'
+        },
+        pa: {
+          pageTitle: 'LunaCycle — ਮਾਹਵਾਰੀ ਚੱਕਰ ਅਤੇ ਅਗਲੀ ਮਾਹਵਾਰੀ ਦਾ ਅੰਦਾਜ਼ਾ',
+          appBadge: 'ਮਾਹਵਾਰੀ ਚੱਕਰ ਅੰਦਾਜ਼ਾ',
+          signIn: 'ਸਾਈਨ ਇਨ',
+          signOut: 'ਸਾਈਨ ਆਊਟ',
+          resetSample: 'ਰੀਸੈੱਟ',
+          save: 'ਸੇਵ ਕਰੋ',
+          copySummary: 'ਸਾਰ ਕਾਪੀ ਕਰੋ',
+          authTitle: 'ਆਪਣਾ ਚੱਕਰ ਇਤਿਹਾਸ ਸੇਵ ਕਰੋ',
+          authSubtitle: 'ਪ੍ਰੋਫਾਈਲ ਅਤੇ ਪਿਛਲੀਆਂ ਤਾਰੀਖਾਂ ਸੇਵ ਕਰਨ ਲਈ ਈਮੇਲ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ',
+          tabSignIn: 'ਸਾਈਨ ਇਨ',
+          tabCreateAccount: 'ਖਾਤਾ ਬਣਾਓ',
+          fullNameLabel: 'ਪੂਰਾ ਨਾਮ (ਵਿਕਲਪਿਕ)',
+          fullNamePlaceholder: 'ਜਿਵੇਂ, ਮਾਇਆ',
+          emailLabel: 'ਈਮੇਲ ਪਤਾ',
+          passwordLabel: 'ਪਾਸਵਰਡ',
+          passwordPlaceholder: 'ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰ',
+          consentTextPrefix: 'ਮੈਂ',
+          privacyPolicy: 'ਗੋਪਨੀਯਤਾ ਨੀਤੀ',
+          consentTextSuffix: 'ਅਤੇ ਅੰਦਾਜ਼ੇ ਦੇਣ ਲਈ LunaCycle ਵੱਲੋਂ ਮੇਰੀ ਉਮਰ, ਕੱਦ, ਭਾਰ ਅਤੇ ਮਾਹਵਾਰੀ ਦੀਆਂ ਤਾਰੀਖਾਂ ਸੇਵ ਕਰਨ ਨਾਲ ਸਹਿਮਤ ਹਾਂ।',
+          offlinePrompt: 'ਆਫ਼ਲਾਈਨ ਟੈਸਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?',
+          useLocalDemo: 'ਲੋਕਲ ਡੈਮੋ ਵਰਤੋ',
+          privacyTitle: 'LunaCycle ਗੋਪਨੀਯਤਾ ਨੀਤੀ',
+          privacySubtitle: 'ਅਸੀਂ ਤੁਹਾਡੀ ਸਿਹਤ ਜਾਣਕਾਰੀ ਨੂੰ ਕਿਵੇਂ ਸੰਭਾਲਦੇ ਹਾਂ',
+          privacySec1Title: '1. ਅਸੀਂ ਕੀ ਸੇਵ ਕਰਦੇ ਹਾਂ',
+          privacySec1Body: 'ਖਾਤਾ ਬਣਾਉਣ ਸਮੇਂ ਤੁਹਾਡਾ ਈਮੇਲ, ਨਾਮ, ਉਮਰ, ਕੱਦ, ਭਾਰ ਅਤੇ ਦਰਜ ਕੀਤੀਆਂ ਮਾਹਵਾਰੀ ਤਾਰੀਖਾਂ ਸੇਵ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।',
+          privacySec2Title: '2. ਅਸੀਂ ਇਹ ਕਿਉਂ ਸੇਵ ਕਰਦੇ ਹਾਂ',
+          privacySec2Body: 'ਸਿਰਫ਼ ਅਗਲੀ ਮਾਹਵਾਰੀ, ਫਰਟਾਈਲ ਵਿੰਡੋ ਅਤੇ ਓਵੂਲੇਸ਼ਨ ਦਾ ਅੰਦਾਜ਼ਾ ਲਗਾਉਣ ਲਈ ਹੀ ਇਹ ਜਾਣਕਾਰੀ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।',
+          privacySec3Title: '3. ਸੁਰੱਖਿਆ',
+          privacySec3Body: 'ਤੁਹਾਡਾ ਡੇਟਾ Firebase ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ।',
+          privacySec4Title: '4. ਡੇਟਾ ਕਿਵੇਂ ਮਿਟਾਉਣਾ ਹੈ',
+          privacySec4Body: 'ਸੇਵ ਕੀਤੇ ਇਤਿਹਾਸ ਵਿੱਚ Delete ਬਟਨ ਰਾਹੀਂ ਕਦੇ ਵੀ ਮਿਟਾ ਸਕਦੇ ਹੋ।',
+          gotIt: 'ਸਮਝ ਗਿਆ',
+          heroTitle: 'ਨਿੱਜੀ ਮਾਹਵਾਰੀ ਅਤੇ ਚੱਕਰ ਅੰਦਾਜ਼ਾ',
+          heroSubtitle: 'ਅਗਲੀ ਮਾਹਵਾਰੀ ਦੀ ਤਾਰੀਖ ਅਤੇ ਫਰਟਾਈਲ ਵਿੰਡੋ ਦਾ ਅੰਦਾਜ਼ਾ ਲਗਾਉਣ ਲਈ ਆਪਣੀ ਉਮਰ, ਕੱਦ, ਭਾਰ ਅਤੇ ਚੱਕਰ ਦੇ ਵੇਰਵੇ ਭਰੋ।',
+          cloudSyncBadge: 'ਕਲਾਉਡ ਸਿੰਕ ਚਾਲੂ · ਨਿੱਜੀ ਖਾਤਾ',
+          bodyProfile: 'ਸਰੀਰ ਅਤੇ ਪ੍ਰੋਫਾਈਲ',
+          unitMetric: 'ਸੈ.ਮੀ. / ਕਿ.ਗ੍ਰਾ.',
+          unitImperial: 'ਫੁੱਟ-ਇੰਚ / ਪੌਂਡ',
+          ageLabel: 'ਉਮਰ (ਸਾਲ)',
+          ageNoteAdult: 'ਬਾਲਗ ਸੀਮਾ (21–35 ਦਿਨ)',
+          ageNoteTeen: 'ਕਿਸ਼ੋਰ ਸੀਮਾ (21–45 ਦਿਨ)',
+          ageNotePeri: 'ਪੈਰੀਮੇਨੋਪੌਜ਼ ਸੀਮਾ',
+          heightCm: 'ਕੱਦ (ਸੈ.ਮੀ.)',
+          weightKg: 'ਭਾਰ (ਕਿ.ਗ੍ਰਾ.)',
+          heightFt: 'ਕੱਦ (ਫੁੱਟ)',
+          heightIn: 'ਇੰਚ (in)',
+          weightLbs: 'ਭਾਰ (ਪੌਂਡ)',
+          calculatedBmi: 'ਗਣਿਤ BMI:',
+          bmiUnder: 'ਘੱਟ ਭਾਰ',
+          bmiNormal: 'ਆਮ ਸੀਮਾ',
+          bmiOver: 'ਵੱਧ ਭਾਰ',
+          bmiObese: 'ਉੱਚ BMI (≥30)',
+          periodHistory: 'ਮਾਹਵਾਰੀ ਇਤਿਹਾਸ',
+          strongestPredictor: 'ਮੁੱਖ ਆਧਾਰ',
+          lastPeriodLabel: 'ਪਿਛਲੀ ਮਾਹਵਾਰੀ ਦਾ ਪਹਿਲਾ ਦਿਨ',
+          bleedingDuration: 'ਆਮ ਖੂਨ ਵਗਣ ਦੀ ਮਿਆਦ',
+          daysUnit: 'ਦਿਨ',
+          min2Days: '2 ਦਿਨ',
+          mid5Days: '5 ਦਿਨ',
+          max8Days: '8 ਦਿਨ',
+          usualCycleLength: 'ਆਮ ਚੱਕਰ ਦੀ ਲੰਬਾਈ',
+          short21d: '21ਦਿ (ਛੋਟਾ)',
+          avg28d: '28ਦਿ (ਔਸਤ)',
+          long45d: '45ਦਿ (ਲੰਬਾ)',
+          addPriorDates: 'ਵੱਧ ਸਹੀ ਅੰਦਾਜ਼ੇ ਲਈ ਪਿਛਲੀਆਂ ਤਾਰੀਖਾਂ ਜੋੜੋ',
+          priorDatesHelp: '1–3 ਪਿਛਲੀਆਂ ਤਾਰੀਖਾਂ ਦੇਣ ਨਾਲ ਤੁਹਾਡੀ ਨਿੱਜੀ ਔਸਤ ਕੱਢੀ ਜਾ ਸਕਦੀ ਹੈ।',
+          secondRecent: '2ਜੀ ਤਾਜ਼ਾ ਸ਼ੁਰੂਆਤ',
+          thirdRecent: '3ਜੀ ਤਾਜ਼ਾ ਸ਼ੁਰੂਆਤ',
+          computedHistoryNote: 'ਤੁਹਾਡੇ ਦਰਜ ਚੱਕਰ ({lengths}) → ਔਸਤ ਅੰਦਾਜ਼ਾ: {days} ਦਿਨ।',
+          regularityTitle: 'ਨਿਯਮਤਤਾ ਅਤੇ ਸਿਹਤ ਕਾਰਕ',
+          howRegular: 'ਤੁਹਾਡਾ ਚੱਕਰ ਕਿੰਨਾ ਨਿਯਮਿਤ ਹੈ?',
+          regRegular: 'ਨਿਯਮਿਤ',
+          regRegularSub: '±1–2 ਦਿਨ',
+          regVariable: 'ਥੋੜ੍ਹਾ ਬਦਲਦਾ',
+          regVariableSub: '±3–5 ਦਿਨ',
+          regIrregular: 'ਅਨਿਯਮਿਤ',
+          regIrregularSub: 'PCOS / >7ਦਿ',
+          currentFactors: 'ਮੌਜੂਦਾ ਕਾਰਕ? (ਵਿਕਲਪਿਕ)',
+          factorStress: 'ਵੱਧ ਤਣਾਅ',
+          factorIllness: 'ਬਿਮਾਰੀ / ਯਾਤਰਾ',
+          factorExercise: 'ਭਾਰੀ ਕਸਰਤ / ਭਾਰ ਬਦਲਾਅ',
+          factorBirthControl: 'ਹਾਰਮੋਨਲ ਗਰਭ ਨਿਰੋਧਕ',
+          factorPostpartum: 'ਜਣੇਪੇ ਤੋਂ ਬਾਅਦ / ਦੁੱਧ ਪਿਲਾਉਣਾ',
+          predictedNextPeriod: 'ਅੰਦਾਜ਼ਨ ਅਗਲੀ ਮਾਹਵਾਰੀ',
+          inXDays: '{n} ਦਿਨਾਂ ਵਿੱਚ',
+          tomorrow: 'ਕੱਲ੍ਹ',
+          expectedToday: 'ਅੱਜ ਸੰਭਾਵਿਤ',
+          daysPastEst: 'ਅੰਦਾਜ਼ੇ ਤੋਂ {n} ਦਿਨ ਵੱਧ',
+          confidenceWindow: 'ਅੰਦਾਜ਼ਨ ਸਮਾਂ: ±{n} ਦਿਨ ({start} – {end})',
+          expectedFlow: 'ਸੰਭਾਵਿਤ ਦਿਨ',
+          estOvulation: 'ਓਵੂਲੇਸ਼ਨ ਦਿਨ',
+          fertileWindow: 'ਫਰਟਾਈਲ ਵਿੰਡੋ',
+          whereYouAre: 'ਅੱਜ ਤੁਸੀਂ ਕਿਸ ਪੜਾਅ ਵਿੱਚ ਹੋ',
+          phaseDayOf: '{phase} · ਦਿਨ {day} / {total}',
+          phaseMenstrual: 'ਮਾਹਵਾਰੀ ਪੜਾਅ',
+          badgeMenstrual: 'ਮਾਹਵਾਰੀ ਦੇ ਦਿਨ',
+          descMenstrual: 'ਬੱਚੇਦਾਨੀ ਦੀ ਪਰਤ ਝੜਦੀ ਹੈ। ਆਇਰਨ ਭਰਪੂਰ ਭੋਜਨ, ਪਾਣੀ ਅਤੇ ਆਰਾਮ ਮਦਦਗਾਰ ਹੁੰਦੇ ਹਨ।',
+          phaseFollicular: 'ਫੋਲੀਕੁਲਰ ਪੜਾਅ',
+          badgeFollicular: 'ਵਧਦਾ ਐਸਟ੍ਰੋਜਨ',
+          descFollicular: 'ਐਸਟ੍ਰੋਜਨ ਹੌਲੀ-ਹੌਲੀ ਵਧਦਾ ਹੈ। ਇਸ ਪੜਾਅ ਵਿੱਚ ਵੱਧ ਊਰਜਾ ਮਹਿਸੂਸ ਹੁੰਦੀ ਹੈ।',
+          phaseOvulatory: 'ਓਵੂਲੇਸ਼ਨ ਪੜਾਅ',
+          badgeOvulatory: 'ਸਿਖਰ ਉਪਜਾਊ ਸ਼ਕਤੀ',
+          descOvulatory: 'ਅੰਡਾ ਨਿਕਲਦਾ ਹੈ। ਇਨ੍ਹਾਂ ਦਿਨਾਂ ਵਿੱਚ ਗਰਭ ਧਾਰਨ ਦੀ ਸੰਭਾਵਨਾ ਸਭ ਤੋਂ ਵੱਧ ਹੁੰਦੀ ਹੈ।',
+          phaseLuteal: 'ਲੂਟੀਅਲ ਪੜਾਅ',
+          badgeLuteal: 'ਮਾਹਵਾਰੀ ਤੋਂ ਪਹਿਲਾਂ',
+          descLuteal: 'ਪ੍ਰੋਜੇਸਟ੍ਰੋਨ ਵਧ ਕੇ ਘਟਦਾ ਹੈ। ਮਾਹਵਾਰੀ ਤੋਂ ਪਹਿਲਾਂ ਥਕਾਵਟ ਜਾਂ ਪੇਟ ਭਾਰੀ ਲੱਗ ਸਕਦਾ ਹੈ।',
+          phaseOverdue: 'ਦੇਰੀ ਵਾਲਾ ਲੂਟੀਅਲ ਪੜਾਅ',
+          badgeOverdue: 'ਜਾਂਚ',
+          descOverdue: 'ਅੰਦਾਜ਼ਨ ਦਿਨ ਲੰਘ ਗਿਆ ਹੈ। ਤਣਾਅ, ਯਾਤਰਾ ਜਾਂ ਬਿਮਾਰੀ ਕਾਰਨ ਦੇਰੀ ਹੋ ਸਕਦੀ ਹੈ।',
+          legendMenstrual: 'ਮਾਹਵਾਰੀ',
+          legendFollicular: 'ਫੋਲੀਕੁਲਰ',
+          legendOvulation: 'ਓਵੂਲੇਸ਼ਨ',
+          legendLuteal: 'ਲੂਟੀਅਲ',
+          cycleForecastCal: 'ਚੱਕਰ ਅਨੁਮਾਨ ਕੈਲੰਡਰ',
+          calLegendPeriod: 'ਅੰਦਾਜ਼ਨ ਮਾਹਵਾਰੀ',
+          calLegendWindow: 'ਸਮਾਂ (±ਦਿਨ)',
+          calLegendFertile: 'ਫਰਟਾਈਲ ਵਿੰਡੋ',
+          calLegendOvulation: 'ਓਵੂਲੇਸ਼ਨ',
+          calLegendToday: 'ਅੱਜ',
+          next3Cycles: 'ਅਗਲੇ 3 ਚੱਕਰਾਂ ਦਾ ਅੰਦਾਜ਼ਾ',
+          cycleNum: 'ਚੱਕਰ {n}',
+          ovulationShort: 'ਓਵੂਲੇਸ਼ਨ',
+          howFactorsShape: 'ਤੁਹਾਡੇ ਕਾਰਕਾਂ ਦਾ ਪ੍ਰਭਾਵ',
+          insightUsedHistory: 'ਤੁਹਾਡੇ ਦਰਜ ਇਤਿਹਾਸ ({days}-ਦਿਨ ਦੀ ਔਸਤ) ਦੇ ਆਧਾਰ ਤੇ ਸਹੀ ਅੰਦਾਜ਼ਾ।',
+          insightDefaultCycle: '{days}-ਦਿਨ ਦੇ ਚੱਕਰ ਤੇ ਆਧਾਰਿਤ। 1–2 ਪਿਛਲੀਆਂ ਤਾਰੀਖਾਂ ਜੋੜਨ ਨਾਲ ਸਹੀਪਣ ਵਧਦਾ ਹੈ।',
+          insightAgeTeen: '{age} ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ 21–45 ਦਿਨ ਦਾ ਚੱਕਰ ਅਤੇ ±{w} ਦਿਨ ਦਾ ਫ਼ਰਕ ਆਮ ਹੈ।',
+          insightAgePeri: '{age} ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ ਹਾਰਮੋਨਲ ਬਦਲਾਅ ਕਾਰਨ ਚੱਕਰ ਬਦਲ ਸਕਦਾ ਹੈ।',
+          insightAgeAdult: '{age} ਸਾਲ ਦੀ ਉਮਰ ਆਮ ਤੌਰ ਤੇ ਸਭ ਤੋਂ ਸਥਿਰ ਚੱਕਰ ਪੜਾਅ ਹੁੰਦੀ ਹੈ (21–35 ਦਿਨ)।',
+          insightBmiUnder: 'ਘੱਟ BMI ({bmi}) ਕਦੇ-ਕਦੇ ਓਵੂਲੇਸ਼ਨ ਵਿੱਚ ਦੇਰੀ ਕਰ ਸਕਦਾ ਹੈ।',
+          insightBmiHigh: 'ਉੱਚ BMI ({bmi}) ਥੋੜ੍ਹੇ ਲੰਬੇ ਚੱਕਰਾਂ ਨਾਲ ਜੁੜਿਆ ਹੋ ਸਕਦਾ ਹੈ।',
+          insightBmiNormal: 'BMI {bmi} ਆਮ ਸੀਮਾ ਵਿੱਚ ਹੈ, ਜੋ ਨਿਯਮਿਤ ਚੱਕਰ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।',
+          insightBirthControl: 'ਹਾਰਮੋਨਲ ਗਰਭ ਨਿਰੋਧਕ ਵਰਤਣ ਤੇ ਕੁਦਰਤੀ ਓਵੂਲੇਸ਼ਨ ਅੰਦਾਜ਼ੇ ਲਾਗੂ ਨਹੀਂ ਹੋ ਸਕਦੇ।',
+          insightLifestyle: 'ਤਣਾਅ, ਬਿਮਾਰੀ, ਯਾਤਰਾ ਜਾਂ ਭਾਰੀ ਕਸਰਤ ਓਵੂਲੇਸ਼ਨ ਨੂੰ ਦੇਰ ਕਰ ਸਕਦੀ ਹੈ।',
+          savedCycleHistory: 'ਸੇਵ ਕੀਤਾ ਚੱਕਰ ਇਤਿਹਾਸ',
+          logCurrentPeriod: 'ਮੌਜੂਦਾ ਮਾਹਵਾਰੀ ਦਰਜ ਕਰੋ',
+          keepPeriodLog: 'ਆਪਣਾ ਮਾਹਵਾਰੀ ਲੌਗ ਸੁਰੱਖਿਅਤ ਰੱਖੋ',
+          signInHistoryDesc: 'ਪ੍ਰੋਫਾਈਲ ਅਤੇ ਤਾਰੀਖਾਂ ਸੇਵ ਕਰਨ ਲਈ ਈਮੇਲ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।',
+          signInWithEmail: 'ਈਮੇਲ ਨਾਲ ਸਾਈਨ ਇਨ',
+          noPeriodsLogged: 'ਹਜੇ ਕੋਈ ਇੰਦਰਾਜ਼ ਨਹੀਂ। ਪਹਿਲਾ ਇੰਦਰਾਜ਼ ਸੇਵ ਕਰਨ ਲਈ ਉੱਪਰ ਕਲਿੱਕ ਕਰੋ।',
+          flowLabel: 'ਦਿਨ',
+          cycleLabel: 'ਚੱਕਰ',
+          bmiLabel: 'BMI',
+          loadBtn: 'ਲੋਡ',
+          deleteBtn: 'ਮਿਟਾਓ',
+          medicalNoteTitle: 'ਮੈਡੀਕਲ ਨੋਟ:',
+          medicalNoteBody: 'ਅੰਦਾਜ਼ੇ ਤੁਹਾਡੀ ਉਮਰ, BMI ਅਤੇ ਚੱਕਰ ਇਤਿਹਾਸ ਅਨੁਸਾਰ ਕਲੀਨਿਕਲ ਔਸਤ (ACOG/NHS/FIGO) ਵਰਤਦੇ ਹਨ। ਇਹ ਸਿਰਫ਼ ਜਾਣਕਾਰੀ ਲਈ ਹੈ; ਡਾਕਟਰੀ ਜਾਂਚ ਨਹੀਂ। ਜੇ ਚੱਕਰ 21 ਦਿਨਾਂ ਤੋਂ ਘੱਟ ਜਾਂ 35–38 ਦਿਨਾਂ ਤੋਂ ਵੱਧ ਹੋਵੇ ਤਾਂ ਡਾਕਟਰ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।',
+          toastReset: 'ਸੈਂਪਲ ਪ੍ਰੋਫਾਈਲ ਤੇ ਰੀਸੈੱਟ ਕੀਤਾ',
+          toastSignedInDemo: 'ਲੋਕਲ ਡੈਮੋ ਵਿੱਚ ਸਾਈਨ ਇਨ ਹੋਇਆ',
+          toastSignedOut: 'ਸਾਈਨ ਆਊਟ ਹੋਇਆ',
+          toastLoaded: 'ਤਾਰੀਖ ਲੋਡ ਹੋਈ',
+          toastRemovedCloud: 'ਕਲਾਉਡ ਤੋਂ ਹਟਾਇਆ ਗਿਆ',
+          toastRemovedHistory: 'ਇਤਿਹਾਸ ਤੋਂ ਹਟਾਇਆ ਗਿਆ',
+          toastFirebaseCreated: 'ਖਾਤਾ ਬਣ ਗਿਆ!',
+          toastWelcomeBack: 'ਜੀ ਆਇਆਂ ਨੂੰ, {name}',
+          toastAccountCreated: 'ਖਾਤਾ ਬਣ ਗਿਆ',
+          toastPeriodSavedCloud: 'ਕਲਾਉਡ ਵਿੱਚ ਸੇਵ ਹੋਇਆ!',
+          toastPeriodLogged: 'ਇਤਿਹਾਸ ਵਿੱਚ ਦਰਜ ਹੋਇਆ',
+          toastSyncedFirebase: 'ਕਲਾਉਡ ਨਾਲ ਸਿੰਕ ਹੋਇਆ ({email})',
+          toastProfileSaved: '{email} ਵਿੱਚ ਸੇਵ ਹੋਇਆ',
+          toastSavedLocally: 'ਲੋਕਲ ਵਿੱਚ ਸੇਵ — ਸਿੰਕ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ',
+          toastCopied: 'ਸਾਰ ਕਾਪੀ ਹੋ ਗਿਆ',
+          toastCopyFailed: 'ਆਪਣੇ ਆਪ ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕਿਆ',
+          toastLangChanged: 'ਭਾਸ਼ਾ ਬਦਲ ਗਈ',
+          errConsent: 'ਖਾਤਾ ਬਣਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਕਿਰਪਾ ਕਰਕੇ ਗੋਪਨੀਯਤਾ ਨੀਤੀ ਸਵੀਕਾਰ ਕਰੋ।',
+          errInvalidCreds: 'ਸਹੀ ਈਮੇਲ ਅਤੇ ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਦਾ ਪਾਸਵਰਡ ਭਰੋ।',
+          errEmailExists: 'ਇਸ ਈਮੇਲ ਨਾਲ ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ।',
+          errWrongLogin: 'ਗਲਤ ਈਮੇਲ ਜਾਂ ਪਾਸਵਰਡ।',
+          summaryTitle: 'LunaCycle ਮਾਹਵਾਰੀ ਅੰਦਾਜ਼ਾ ਸਾਰ',
+          summaryNextPeriod: 'ਅਗਲੀ ਮਾਹਵਾਰੀ: {date} (±{w} ਦਿਨ)',
+          summaryExpectedFlow: 'ਸੰਭਾਵਿਤ ਦਿਨ: {start} – {end}',
+          summaryEstOvulation: 'ਓਵੂਲੇਸ਼ਨ: {date}',
+          summaryFertileWindow: 'ਫਰਟਾਈਲ ਵਿੰਡੋ: {start} – {end}',
+          summaryDetails: 'ਚੱਕਰ ਲੰਬਾਈ: {days} ਦਿਨ | ਉਮਰ: {age} | BMI: {bmi}'
+        }
+      };
 
       // Hardcoded Firebase configuration for Luna (luna-ac21c)
       const DEFAULT_FIREBASE_CONFIG = {
@@ -565,7 +2352,45 @@
       let currentUserUid = null;
       let cloudHistory = [];
       let fbConnected = false;
-      let fbApi = null; // { auth, db, fns }
+      let fbApi = null;
+
+      function t(key, vars) {
+        const lang = (state && I18N[state.lang]) ? state.lang : 'en';
+        let str = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+        if (vars) {
+          Object.keys(vars).forEach(k => {
+            str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), vars[k]);
+          });
+        }
+        return str;
+      }
+
+      function getLocale() {
+        return LOCALE_MAP[state.lang] || 'en-IN';
+      }
+
+      function applyStaticTranslations() {
+        const lang = (state && I18N[state.lang]) ? state.lang : 'en';
+        document.documentElement.lang = lang;
+        document.title = t('pageTitle');
+
+        document.querySelectorAll('[data-i18n]').forEach(node => {
+          const key = node.getAttribute('data-i18n');
+          if (key) node.textContent = t(key);
+        });
+
+        el.authName.placeholder = t('fullNamePlaceholder');
+        el.authPassword.placeholder = t('passwordPlaceholder');
+        el.authSubmitBtn.textContent = authMode === 'signin' ? t('tabSignIn') : t('tabCreateAccount');
+
+        // Localize weekday headers (Sun..Sat)
+        const baseSunday = new Date(2026, 11, 6, 12, 0, 0, 0); // Dec 6, 2026 is a Sunday
+        const weekdayNodes = el.calendarWeekdays.children;
+        for (let i = 0; i < 7; i++) {
+          const d = addDays(baseSunday, i);
+          weekdayNodes[i].textContent = d.toLocaleDateString(getLocale(), { weekday: 'short' });
+        }
+      }
 
       // Safe local-noon date helpers to avoid timezone off-by-one bugs
       function parseDateStr(str) {
@@ -592,11 +2417,11 @@
       }
 
       function formatShort(date) {
-        return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+        return date.toLocaleDateString(getLocale(), { month: 'short', day: 'numeric' });
       }
 
       function formatFull(date) {
-        return date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        return date.toLocaleDateString(getLocale(), { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
       }
 
       const today = (() => {
@@ -606,6 +2431,7 @@
 
       function getDefaultState() {
         return {
+          lang: 'en',
           unit: 'metric',
           age: 26,
           heightCm: 162,
@@ -635,6 +2461,7 @@
 
       // DOM elements
       const el = {
+        langSelect: document.getElementById('lang-select'),
         unitMetric: document.getElementById('unit-metric'),
         unitImperial: document.getElementById('unit-imperial'),
         metricFields: document.getElementById('metric-fields'),
@@ -676,6 +2503,7 @@
         calPrev: document.getElementById('cal-prev'),
         calNext: document.getElementById('cal-next'),
         calMonthLabel: document.getElementById('cal-month-label'),
+        calendarWeekdays: document.getElementById('calendar-weekdays'),
         calendarGrid: document.getElementById('calendar-grid'),
         threeMonthList: document.getElementById('three-month-list'),
         insightsList: document.getElementById('insights-list'),
@@ -733,10 +2561,10 @@
       }
 
       function getBMICategory(bmi) {
-        if (bmi < 18.5) return { label: 'Underweight', cls: 'bg-amber-100 text-amber-800', key: 'under' };
-        if (bmi < 25) return { label: 'Normal Range', cls: 'bg-emerald-100 text-emerald-800', key: 'normal' };
-        if (bmi < 30) return { label: 'Overweight', cls: 'bg-amber-100 text-amber-800', key: 'over' };
-        return { label: 'Higher BMI (≥30)', cls: 'bg-rose-100 text-rose-800', key: 'obese' };
+        if (bmi < 18.5) return { label: t('bmiUnder'), cls: 'bg-amber-100 text-amber-800', key: 'under' };
+        if (bmi < 25) return { label: t('bmiNormal'), cls: 'bg-emerald-100 text-emerald-800', key: 'normal' };
+        if (bmi < 30) return { label: t('bmiOver'), cls: 'bg-amber-100 text-amber-800', key: 'over' };
+        return { label: t('bmiObese'), cls: 'bg-rose-100 text-rose-800', key: 'obese' };
       }
 
       function computePrediction() {
@@ -810,6 +2638,7 @@
       }
 
       function syncInputsFromState() {
+        el.langSelect.value = I18N[state.lang] ? state.lang : 'en';
         el.age.value = state.age;
         el.duration.value = state.duration;
         el.durationVal.textContent = state.duration;
@@ -853,14 +2682,15 @@
       }
 
       function renderAll() {
+        applyStaticTranslations();
         const pred = computePrediction();
 
         if (pred.age < 19) {
-          el.ageNote.textContent = 'Adolescent range (21–45d typical)';
+          el.ageNote.textContent = t('ageNoteTeen');
         } else if (pred.age >= 45) {
-          el.ageNote.textContent = 'Perimenopause range (more variable)';
+          el.ageNote.textContent = t('ageNotePeri');
         } else {
-          el.ageNote.textContent = 'Adult range (21–35d typical)';
+          el.ageNote.textContent = t('ageNoteAdult');
         }
 
         el.bmiValue.textContent = pred.bmi.toFixed(1);
@@ -869,22 +2699,29 @@
 
         if (pred.usedHistory) {
           el.computedHistoryNote.classList.remove('hidden');
-          el.computedHistoryNote.textContent = `Using your logged cycle lengths (${pred.observedLengths.join('d, ')}d) → weighted estimate: ${pred.effectiveCycle} days.`;
+          el.computedHistoryNote.textContent = t('computedHistoryNote', {
+            lengths: pred.observedLengths.map(x => `${x}d`).join(', '),
+            days: pred.effectiveCycle
+          });
         } else {
           el.computedHistoryNote.classList.add('hidden');
         }
 
         el.nextPeriodDate.textContent = formatFull(pred.primary.start);
-        el.confidenceWindow.textContent = `Confidence window: ±${pred.windowDays} day${pred.windowDays > 1 ? 's' : ''} (${formatShort(addDays(pred.primary.start, -pred.windowDays))} – ${formatShort(addDays(pred.primary.start, pred.windowDays))})`;
+        el.confidenceWindow.textContent = t('confidenceWindow', {
+          n: pred.windowDays,
+          start: formatShort(addDays(pred.primary.start, -pred.windowDays)),
+          end: formatShort(addDays(pred.primary.start, pred.windowDays))
+        });
 
         if (pred.daysUntilNext > 1) {
-          el.countdownBadge.textContent = `In ${pred.daysUntilNext} days`;
+          el.countdownBadge.textContent = t('inXDays', { n: pred.daysUntilNext });
         } else if (pred.daysUntilNext === 1) {
-          el.countdownBadge.textContent = 'Tomorrow';
+          el.countdownBadge.textContent = t('tomorrow');
         } else if (pred.daysUntilNext === 0) {
-          el.countdownBadge.textContent = 'Expected Today';
+          el.countdownBadge.textContent = t('expectedToday');
         } else {
-          el.countdownBadge.textContent = `${Math.abs(pred.daysUntilNext)} day${Math.abs(pred.daysUntilNext) > 1 ? 's' : ''} past est.`;
+          el.countdownBadge.textContent = t('daysPastEst', { n: Math.abs(pred.daysUntilNext) });
         }
 
         el.flowRange.textContent = `${formatShort(pred.primary.start)} – ${formatShort(pred.primary.end)}`;
@@ -904,34 +2741,38 @@
         const pct = Math.min(98, Math.max(2, ((cycleDay - 0.5) / pred.effectiveCycle) * 100));
         el.todayMarker.style.left = `${pct}%`;
 
-        let phaseName = 'Luteal Phase';
-        let badgeText = 'Pre-menstrual';
+        let phaseName = t('phaseLuteal');
+        let badgeText = t('badgeLuteal');
         let badgeCls = 'bg-amber-100 text-amber-800';
-        let phaseDesc = 'Progesterone rises and then dips if pregnancy does not occur. Common signs include mild bloating, breast tenderness, or lower energy before your period starts.';
+        let phaseDesc = t('descLuteal');
 
         if (cycleDay <= dur) {
-          phaseName = 'Menstrual Phase';
-          badgeText = 'Period Days';
+          phaseName = t('phaseMenstrual');
+          badgeText = t('badgeMenstrual');
           badgeCls = 'bg-rose-100 text-rose-800';
-          phaseDesc = 'The uterine lining sheds. Iron-rich foods, hydration, and gentle movement can help ease cramping and fatigue.';
+          phaseDesc = t('descMenstrual');
         } else if (cycleDay < ovDay - 1) {
-          phaseName = 'Follicular Phase';
-          badgeText = 'Rising Estrogen';
+          phaseName = t('phaseFollicular');
+          badgeText = t('badgeFollicular');
           badgeCls = 'bg-sky-100 text-sky-800';
-          phaseDesc = 'Estrogen steadily climbs as a follicle matures. Many people notice higher energy, clearer focus, and lighter mood during this phase.';
+          phaseDesc = t('descFollicular');
         } else if (cycleDay <= ovDay + 1) {
-          phaseName = 'Ovulatory Phase';
-          badgeText = 'Peak Fertility';
+          phaseName = t('phaseOvulatory');
+          badgeText = t('badgeOvulatory');
           badgeCls = 'bg-emerald-100 text-emerald-800';
-          phaseDesc = 'An LH surge triggers egg release. Cervical mucus often becomes clear and stretchy (like egg whites) around these peak fertile days.';
+          phaseDesc = t('descOvulatory');
         } else if (cycleDay > pred.effectiveCycle) {
-          phaseName = 'Late Luteal / Overdue';
-          badgeText = 'Check-in';
+          phaseName = t('phaseOverdue');
+          badgeText = t('badgeOverdue');
           badgeCls = 'bg-rose-100 text-rose-800';
-          phaseDesc = 'You are past your estimated cycle day. Stress, travel, illness, or weight shifts can delay ovulation and push your period back by several days.';
+          phaseDesc = t('descOverdue');
         }
 
-        el.currentPhaseTitle.textContent = `${phaseName} · Day ${cycleDay} of ${pred.effectiveCycle}`;
+        el.currentPhaseTitle.textContent = t('phaseDayOf', {
+          phase: phaseName,
+          day: cycleDay,
+          total: pred.effectiveCycle
+        });
         el.phaseBadge.textContent = badgeText;
         el.phaseBadge.className = `text-xs font-semibold px-3 py-1 rounded-full ${badgeCls}`;
         el.phaseDescription.textContent = phaseDesc;
@@ -939,11 +2780,11 @@
         el.threeMonthList.innerHTML = pred.cycles.map((c, idx) => `
           <div class="flex items-center justify-between p-3 rounded-xl bg-rose-50/50 border border-rose-100">
             <div>
-              <div class="text-xs font-medium text-slate-500">Cycle ${idx + 1}</div>
+              <div class="text-xs font-medium text-slate-500">${t('cycleNum', { n: idx + 1 })}</div>
               <div class="text-sm font-semibold text-slate-900">${formatShort(c.start)} – ${formatShort(c.end)}</div>
             </div>
             <div class="text-right">
-              <div class="text-[11px] text-slate-500">Ovulation</div>
+              <div class="text-[11px] text-slate-500">${t('ovulationShort')}</div>
               <div class="text-xs font-semibold text-emerald-700">${formatShort(c.ovulation)}</div>
             </div>
           </div>
@@ -951,32 +2792,32 @@
 
         const notes = [];
         if (pred.usedHistory) {
-          notes.push({ icon: 'check-circle', color: 'text-emerald-600', text: `Your prediction uses your actual logged cycle history (${pred.effectiveCycle}-day weighted average), tightening accuracy.` });
+          notes.push({ icon: 'check-circle', color: 'text-emerald-600', text: t('insightUsedHistory', { days: pred.effectiveCycle }) });
         } else {
-          notes.push({ icon: 'sliders', color: 'text-rose-600', text: `Based on a ${pred.effectiveCycle}-day cycle. Adding 1–2 previous period dates above narrows the window.` });
+          notes.push({ icon: 'sliders', color: 'text-rose-600', text: t('insightDefaultCycle', { days: pred.effectiveCycle }) });
         }
 
         if (pred.age < 19) {
-          notes.push({ icon: 'user', color: 'text-amber-600', text: `At age ${pred.age}, cycles commonly range 21–45 days as hormone rhythms mature, so a wider window (±${pred.windowDays}d) is normal.` });
+          notes.push({ icon: 'user', color: 'text-amber-600', text: t('insightAgeTeen', { age: pred.age, w: pred.windowDays }) });
         } else if (pred.age >= 45) {
-          notes.push({ icon: 'user', color: 'text-amber-600', text: `At age ${pred.age}, perimenopausal hormone shifts can lengthen or shorten cycles unpredictably.` });
+          notes.push({ icon: 'user', color: 'text-amber-600', text: t('insightAgePeri', { age: pred.age }) });
         } else {
-          notes.push({ icon: 'user', color: 'text-emerald-600', text: `Age ${pred.age} typically falls in the most consistent adult cycle phase (21–35 days).` });
+          notes.push({ icon: 'user', color: 'text-emerald-600', text: t('insightAgeAdult', { age: pred.age }) });
         }
 
         if (pred.bmiCat.key === 'under') {
-          notes.push({ icon: 'scale', color: 'text-amber-600', text: `BMI ${pred.bmi.toFixed(1)} (Underweight) can occasionally delay ovulation due to lower energy reserves.` });
+          notes.push({ icon: 'scale', color: 'text-amber-600', text: t('insightBmiUnder', { bmi: pred.bmi.toFixed(1) }) });
         } else if (pred.bmiCat.key === 'over' || pred.bmiCat.key === 'obese') {
-          notes.push({ icon: 'scale', color: 'text-amber-600', text: `Higher BMI (${pred.bmi.toFixed(1)}) is linked in studies to slightly longer or more variable cycles.` });
+          notes.push({ icon: 'scale', color: 'text-amber-600', text: t('insightBmiHigh', { bmi: pred.bmi.toFixed(1) }) });
         } else {
-          notes.push({ icon: 'scale', color: 'text-emerald-600', text: `BMI ${pred.bmi.toFixed(1)} is in the normal range, supporting steady ovulatory timing.` });
+          notes.push({ icon: 'scale', color: 'text-emerald-600', text: t('insightBmiNormal', { bmi: pred.bmi.toFixed(1) }) });
         }
 
         if (state.factors.includes('birth_control')) {
-          notes.push({ icon: 'pill', color: 'text-sky-600', text: `Hormonal birth control regulates withdrawal bleeds (or suppresses periods), so natural ovulation estimates may not apply.` });
+          notes.push({ icon: 'pill', color: 'text-sky-600', text: t('insightBirthControl') });
         }
         if (state.factors.includes('stress') || state.factors.includes('illness') || state.factors.includes('exercise')) {
-          notes.push({ icon: 'wind', color: 'text-amber-600', text: `High stress, illness, travel, or intense exercise can temporarily delay ovulation by several days.` });
+          notes.push({ icon: 'wind', color: 'text-amber-600', text: t('insightLifestyle') });
         }
 
         el.insightsList.innerHTML = notes.map(n => `
@@ -995,7 +2836,7 @@
         const year = state.calYear;
         const month = state.calMonth;
         const firstOfMonth = new Date(year, month, 1, 12, 0, 0, 0);
-        el.calMonthLabel.textContent = firstOfMonth.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+        el.calMonthLabel.textContent = firstOfMonth.toLocaleDateString(getLocale(), { month: 'long', year: 'numeric' });
 
         const startWeekday = firstOfMonth.getDay();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -1067,6 +2908,14 @@
 
         el.calendarGrid.innerHTML = html;
       }
+
+      // Language change listener
+      el.langSelect.addEventListener('change', () => {
+        state.lang = el.langSelect.value;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+        renderAll();
+        showToast(t('toastLangChanged'));
+      });
 
       // Event Listeners
       el.unitMetric.addEventListener('click', () => {
@@ -1188,11 +3037,13 @@
       });
 
       el.btnSample.addEventListener('click', () => {
+        const keepLang = state.lang;
         state = getDefaultState();
+        state.lang = keepLang;
         try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
         syncInputsFromState();
         renderAll();
-        showToast('Reset to sample profile');
+        showToast(t('toastReset'));
       });
 
       function loadUsers() {
@@ -1243,14 +3094,14 @@
           el.tabSignup.className = 'py-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
           el.authNameWrap.classList.add('hidden');
           el.authConsentWrap.classList.add('hidden');
-          el.authSubmitBtn.textContent = 'Sign In';
+          el.authSubmitBtn.textContent = t('tabSignIn');
         } else {
           el.tabSignup.className = 'py-2 rounded-lg bg-white text-slate-900 shadow-sm transition';
           el.tabSignin.className = 'py-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
           el.authNameWrap.classList.remove('hidden');
           el.authConsentWrap.classList.remove('hidden');
           el.authConsent.checked = false;
-          el.authSubmitBtn.textContent = 'Create Account';
+          el.authSubmitBtn.textContent = t('tabCreateAccount');
         }
         updateAuthSubmitState();
         el.authModal.classList.remove('hidden');
@@ -1268,7 +3119,9 @@
         const users = loadUsers();
         const user = users[email];
         if (user && user.profile) {
+          const keepLang = state.lang;
           state = { ...getDefaultState(), ...user.profile };
+          if (!state.lang) state.lang = keepLang;
           if (user.history && user.history.length > 0) {
             const sorted = [...user.history].sort((a, b) => b.startDate.localeCompare(a.startDate));
             state.lastPeriod = sorted[0].startDate;
@@ -1313,7 +3166,7 @@
         el.historyCount.classList.remove('hidden');
 
         if (history.length === 0) {
-          el.historyList.innerHTML = `<p class="text-xs text-slate-500 py-2">No periods logged yet. Click "Log Current Period" above to save your first entry.</p>`;
+          el.historyList.innerHTML = `<p class="text-xs text-slate-500 py-2">${t('noPeriodsLogged')}</p>`;
           return;
         }
 
@@ -1326,11 +3179,11 @@
             <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
               <div>
                 <div class="text-sm font-semibold text-slate-900">${dateLabel}</div>
-                <div class="text-xs text-slate-500">Flow: ${item.duration}d · Cycle: ${gap}d · BMI: ${Number(item.bmi || 22).toFixed(1)}</div>
+                <div class="text-xs text-slate-500">${t('flowLabel')}: ${item.duration}d · ${t('cycleLabel')}: ${gap}d · ${t('bmiLabel')}: ${Number(item.bmi || 22).toFixed(1)}</div>
               </div>
               <div class="flex items-center gap-1.5">
-                <button type="button" data-load-id="${item.id}" class="history-load-btn text-xs font-medium px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-rose-300 hover:text-rose-700 transition">Load</button>
-                <button type="button" data-del-id="${item.id}" class="history-del-btn text-xs font-medium px-2.5 py-1 rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-700 transition">Delete</button>
+                <button type="button" data-load-id="${item.id}" class="history-load-btn text-xs font-medium px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-rose-300 hover:text-rose-700 transition">${t('loadBtn')}</button>
+                <button type="button" data-del-id="${item.id}" class="history-del-btn text-xs font-medium px-2.5 py-1 rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-700 transition">${t('deleteBtn')}</button>
               </div>
             </div>
           `;
@@ -1344,7 +3197,7 @@
             state.duration = entry.duration || 5;
             syncInputsFromState();
             renderAll();
-            showToast('Loaded period date into predictor');
+            showToast(t('toastLoaded'));
           });
         });
 
@@ -1355,7 +3208,7 @@
                 cloudHistory = cloudHistory.filter(h => h.id !== btn.dataset.delId);
                 await fbApi.fns.setDoc(fbApi.fns.doc(fbApi.db, 'users', currentUserUid), { profile: state, history: cloudHistory }, { merge: true });
                 renderAuthAndHistory();
-                showToast('Removed from Firebase cloud');
+                showToast(t('toastRemovedCloud'));
               } catch (err) {
                 showToast(err.message);
               }
@@ -1366,7 +3219,7 @@
             usersMap[currentUserEmail].history = (usersMap[currentUserEmail].history || []).filter(h => h.id !== btn.dataset.delId);
             saveUsers(usersMap);
             renderAuthAndHistory();
-            showToast('Removed entry from history');
+            showToast(t('toastRemovedHistory'));
           });
         });
       }
@@ -1398,7 +3251,7 @@
         currentUserUid = null;
         ensureDemoUser();
         signInUser('demo@lunacycle.app');
-        showToast('Signed in to local demo account');
+        showToast(t('toastSignedInDemo'));
       });
 
       async function connectFirebase(cfg) {
@@ -1436,7 +3289,9 @@
                 const snap = await fbApi.fns.getDoc(fbApi.fns.doc(fbApi.db, 'users', currentUserUid));
                 if (snap.exists()) {
                   const data = snap.data();
+                  const keepLang = state.lang;
                   if (data.profile) state = { ...getDefaultState(), ...data.profile };
+                  if (!state.lang) state.lang = keepLang;
                   cloudHistory = data.history || [];
                   if (cloudHistory.length > 0) {
                     const sorted = [...cloudHistory].sort((a, b) => b.startDate.localeCompare(a.startDate));
@@ -1469,7 +3324,7 @@
         cloudHistory = [];
         try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
         renderAuthAndHistory();
-        showToast('Signed out');
+        showToast(t('toastSignedOut'));
       });
 
       el.authForm.addEventListener('submit', async (e) => {
@@ -1479,12 +3334,12 @@
         const pass = el.authPassword.value;
         const name = el.authName.value.trim();
         if (authMode === 'signup' && !el.authConsent.checked) {
-          el.authError.textContent = 'Please agree to the Privacy Policy and data consent before creating an account.';
+          el.authError.textContent = t('errConsent');
           el.authError.classList.remove('hidden');
           return;
         }
         if (!email || !pass || pass.length < 6) {
-          el.authError.textContent = 'Please enter a valid email and a password of at least 6 characters.';
+          el.authError.textContent = t('errInvalidCreds');
           el.authError.classList.remove('hidden');
           return;
         }
@@ -1505,7 +3360,7 @@
               });
               closeAuthModal();
               renderAll();
-              showToast('Firebase account created!');
+              showToast(t('toastFirebaseCreated'));
             } else {
               const cred = await fbApi.fns.signInWithEmailAndPassword(fbApi.auth, email, pass);
               currentUserUid = cred.user.uid;
@@ -1513,7 +3368,9 @@
               const snap = await fbApi.fns.getDoc(fbApi.fns.doc(fbApi.db, 'users', currentUserUid));
               if (snap.exists()) {
                 const data = snap.data();
+                const keepLang = state.lang;
                 if (data.profile) state = { ...getDefaultState(), ...data.profile };
+                if (!state.lang) state.lang = keepLang;
                 cloudHistory = data.history || [];
                 if (cloudHistory.length > 0) {
                   const sorted = [...cloudHistory].sort((a, b) => b.startDate.localeCompare(a.startDate));
@@ -1525,7 +3382,7 @@
               }
               closeAuthModal();
               renderAll();
-              showToast(`Welcome back, ${currentUserEmail}`);
+              showToast(t('toastWelcomeBack', { name: currentUserEmail }));
             }
           } catch (err) {
             el.authError.textContent = err.message;
@@ -1536,7 +3393,7 @@
         const users = loadUsers();
         if (authMode === 'signup') {
           if (users[email]) {
-            el.authError.textContent = 'An account with this email already exists. Please sign in.';
+            el.authError.textContent = t('errEmailExists');
             el.authError.classList.remove('hidden');
             return;
           }
@@ -1548,16 +3405,16 @@
           };
           saveUsers(users);
           signInUser(email);
-          showToast('Account created & signed in');
+          showToast(t('toastAccountCreated'));
         } else {
           const existing = users[email];
           if (!existing || existing.password !== btoa(pass)) {
-            el.authError.textContent = 'Invalid email or password. Try creating an account or use Local Demo.';
+            el.authError.textContent = t('errWrongLogin');
             el.authError.classList.remove('hidden');
             return;
           }
           signInUser(email);
-          showToast(`Welcome back, ${existing.name || email}`);
+          showToast(t('toastWelcomeBack', { name: existing.name || email }));
         }
       });
 
@@ -1581,7 +3438,7 @@
             cloudHistory.unshift(entry);
             await fbApi.fns.setDoc(fbApi.fns.doc(fbApi.db, 'users', currentUserUid), { profile: { ...state }, history: cloudHistory }, { merge: true });
             renderAuthAndHistory();
-            showToast('Period saved to Firebase cloud!');
+            showToast(t('toastPeriodSavedCloud'));
           } catch (err) {
             showToast(err.message);
           }
@@ -1595,7 +3452,7 @@
         user.profile = { ...state };
         saveUsers(users);
         renderAuthAndHistory();
-        showToast('Period logged to your email history');
+        showToast(t('toastPeriodLogged'));
       });
 
       el.btnSave.addEventListener('click', async () => {
@@ -1603,16 +3460,16 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           if (fbConnected && fbApi && currentUserUid) {
             await fbApi.fns.setDoc(fbApi.fns.doc(fbApi.db, 'users', currentUserUid), { profile: { ...state } }, { merge: true });
-            showToast(`Synced to Firebase (${currentUserEmail})`);
+            showToast(t('toastSyncedFirebase', { email: currentUserEmail }));
           } else if (currentUserEmail) {
             const users = loadUsers();
             if (users[currentUserEmail]) {
               users[currentUserEmail].profile = { ...state };
               saveUsers(users);
             }
-            showToast(`Profile saved to ${currentUserEmail}`);
+            showToast(t('toastProfileSaved', { email: currentUserEmail }));
           } else {
-            showToast('Saved locally — sign in to sync across devices');
+            showToast(t('toastSavedLocally'));
           }
         } catch (err) {
           showToast(err.message || 'Unable to save');
@@ -1622,12 +3479,12 @@
       el.btnCopy.addEventListener('click', async () => {
         const pred = computePrediction();
         const summary = [
-          'LunaCycle Period Prediction Summary',
-          `Next Period: ${formatFull(pred.primary.start)} (±${pred.windowDays} days)`,
-          `Expected Flow: ${formatShort(pred.primary.start)} – ${formatShort(pred.primary.end)}`,
-          `Est. Ovulation: ${formatShort(pred.primary.ovulation)}`,
-          `Fertile Window: ${formatShort(pred.primary.fertileStart)} – ${formatShort(pred.primary.fertileEnd)}`,
-          `Cycle Length: ${pred.effectiveCycle} days | Age: ${pred.age} | BMI: ${pred.bmi.toFixed(1)}`
+          t('summaryTitle'),
+          t('summaryNextPeriod', { date: formatFull(pred.primary.start), w: pred.windowDays }),
+          t('summaryExpectedFlow', { start: formatShort(pred.primary.start), end: formatShort(pred.primary.end) }),
+          t('summaryEstOvulation', { date: formatShort(pred.primary.ovulation) }),
+          t('summaryFertileWindow', { start: formatShort(pred.primary.fertileStart), end: formatShort(pred.primary.fertileEnd) }),
+          t('summaryDetails', { days: pred.effectiveCycle, age: pred.age, bmi: pred.bmi.toFixed(1) })
         ].join('\n');
 
         try {
@@ -1641,9 +3498,9 @@
             document.execCommand('copy');
             document.body.removeChild(ta);
           }
-          showToast('Summary copied to clipboard');
+          showToast(t('toastCopied'));
         } catch (_) {
-          showToast('Unable to copy automatically');
+          showToast(t('toastCopyFailed'));
         }
       });
 
